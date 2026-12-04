@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Defesa de doutorado: Milton Miranda Neto</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --navy:#213b44; --ink:#1b2a30; --mut:#50646b; --line:#c8d3d6; --bg:#ececec; --soft:#f7f9f9;
+    --orange:#3c678f; --green:#2b9348; --blue:#78b5c0; --red:#c92a2a; /* paleta do template GRVA/UFU */
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0f1d22;font-family:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+  #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  #stage{width:1280px;height:720px;position:relative;transform-origin:center center;background:var(--bg);box-shadow:0 8px 40px rgba(0,0,0,.45)}
+  .slide{position:absolute;inset:0;padding:30px 72px 66px 118px;display:none;flex-direction:column;background:url(img/fundo_conteudo.png) center/cover no-repeat}
+  .slide.on{display:flex}
+  .slide h1{font-size:44px;line-height:1.12;margin:0 0 18px;color:var(--navy);letter-spacing:-.01em}
+  .slide h2{font-size:34px;line-height:1.15;margin:0 0 6px;color:var(--navy);letter-spacing:-.01em}
+  .kick{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin:0 0 10px}
+  .lead{font-size:23px;color:var(--mut);margin:4px 0 20px;line-height:1.35}
+  ul{margin:0;padding-left:26px;font-size:25px;line-height:1.42}
+  li{margin:7px 0}
+  li b,.hl{color:var(--navy)}
+  .cols{display:flex;gap:36px;flex:1;min-height:0;align-items:stretch}
+  .col{flex:1;min-width:0;display:flex;flex-direction:column}
+  .fig{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+  .fig img,.fig video{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+  .cap{font-size:15px;color:var(--mut);margin-top:8px;text-align:center}
+  .foot{position:absolute;left:118px;right:80px;bottom:11px;display:flex;justify-content:space-between;font-size:13px;color:#d7e6ea}
+  .num{font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--orange);color:var(--orange);border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:middle}
+  .tag.ver{border-color:#b08900;color:#8a6d00;background:#fff8dc}
+  .box{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+  .box.alert{border-left:6px solid var(--orange)}
+  .big{font-size:56px;font-weight:800;color:var(--navy);line-height:1;letter-spacing:-.02em}
+  .big small{font-size:22px;font-weight:600;color:var(--mut);letter-spacing:0}
+  table{border-collapse:collapse;font-size:22px;width:100%}
+  th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:center}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--mut);font-size:16px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+  .t5 td:nth-child(2),.t5 th:nth-child(2){text-align:left}
+  td.good{color:var(--green);font-weight:700} td.bad{color:var(--red);font-weight:700}
+  .bars{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+  .bar{display:flex;align-items:center;gap:14px;font-size:21px}
+  .bar .n{width:300px;color:var(--mut)} .bar .b{height:30px;border-radius:5px;background:var(--blue)} .bar .v{font-weight:700;color:var(--navy)}
+  .title{justify-content:center}
+  .slide.title{background-image:url(img/fundo_titulo.png);padding:40px 80px 190px 80px}
+  .title .foot{display:none}
+  .title h1{font-size:46px;max-width:1080px}
+  .title .who{font-size:24px;margin-top:34px;line-height:1.6;color:var(--ink)}
+  .title .meta{font-size:19px;color:var(--mut);margin-top:26px;line-height:1.6}
+  .idx{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin-top:8px}
+  .idx a{display:block;padding:14px 18px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-size:21px;background:#fff;cursor:pointer}
+  .idx a:hover{border-color:var(--orange);background:#eef5f6}
+  .idx a b{color:var(--orange);margin-right:8px}
+  .back{position:absolute;right:72px;top:22px;font-size:14px;color:var(--mut);cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:3px 10px;background:#fff}
+  .back:hover{border-color:var(--orange);color:var(--orange)}
+  .reserva .kick{color:var(--mut)}
+  .pend{color:#8a6d00;background:#fff8dc;border:1px dashed #d6b800;border-radius:6px;padding:2px 8px;font-size:.78em}
+  aside.notes{display:none}
+  /* HUD do apresentador */
+  #notes{position:absolute;left:0;right:0;bottom:0;background:rgba(33,59,68,.96);color:#fff;font-size:17px;line-height:1.45;padding:14px 72px 16px;display:none;z-index:5}
+  #notes.on{display:block} #notes b{color:#ffd8a8}
+  #timer{position:absolute;right:18px;top:14px;background:rgba(33,59,68,.9);color:#fff;font-size:15px;padding:4px 10px;border-radius:6px;display:none;z-index:6;font-variant-numeric:tabular-nums}
+  #timer.on{display:block}
+  #help{position:absolute;left:18px;top:14px;background:rgba(33,59,68,.9);color:#fff;font-size:14px;padding:8px 12px;border-radius:6px;display:none;z-index:6;line-height:1.5}
+  #help.on{display:block}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- ============ 1 ============ -->
+<section class="slide title" data-id="1" data-min="0.5">
+  <p class="kick">Defesa de doutorado · PPGEE/UFU</p>
+  <h1>Arquitetura Deliberativo-Reativa de Duas Camadas para Inspeção de Subestações Elétricas</h1>
+  <p style="font-size:27px;line-height:1.3;color:var(--mut);margin:0;max-width:1080px">Campo de Atração–Repulsão Acionado por Limiar e Atribuição Experimental de Efeitos a Mecanismos</p>
+  <div class="who"><b>Milton Miranda Neto</b><br>Orientador: Prof. Dr. Alexandre Cardoso</div>
+  <div class="meta">Programa de Pós-Graduação em Engenharia Elétrica · Universidade Federal de Uberlândia<br>10 de dezembro de 2026</div>
+  <aside class="notes"><b>0:30</b> Agradecer à banca; anunciar que a fala segue uma pergunta só: "o que cada mecanismo entrega?".</aside>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="slide" data-id="2" data-min="1.5">
+  <p class="kick">Contexto</p>
+  <h2>Inspecionar uma subestação sem perder a ronda</h2>
+  <div class="cols">
+    <div class="col" style="flex:1.1">
+      <ul>
+        <li>A ronda precisa <b>cobrir o pátio</b> de forma previsível.</li>
+        <li>Ao mesmo tempo, deve <b>reagir</b>: aproximar-se de uma anomalia e afastar-se de um risco.</li>
+        <li>Reagir bem exige decidir <b>quando</b> e <b>com que prioridade</b>.</li>
+      </ul>
+      <div class="box alert" style="margin-top:22px;font-size:21px">Pergunta de projeto: qual parte do comportamento de segurança vem de qual mecanismo?</div>
+    </div>
+    <div class="col" style="flex:.7"><div class="fig"><img src="img/contextualizacao.jpg" alt="Robô quadrúpede em subestação"></div>
+      <div class="cap">Cenário de aplicação. A plataforma da foto não é a avaliada nesta tese.</div></div>
+  </div>
+  <aside class="notes"><b>1:30</b> Problema em 3 frases. Ainda sem arquitetura. Terminar na pergunta de projeto, que o slide 3 formaliza.</aside>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="slide" data-id="3" data-min="1.5">
+  <p class="kick">Pergunta de pesquisa</p>
+  <h2>Do framework amplo à arquitetura focada</h2>
+  <div class="cols" style="margin-top:14px">
+    <div class="col">
+      <div class="box"><p class="kick" style="color:var(--mut)">Qualificação</p>
+        <p style="font-size:22px;margin:0;line-height:1.4">Framework de cinco módulos: fusão sensorial heterogênea, aprendizado por reforço e visão computacional.</p></div>
+      <div style="text-align:center;font-size:34px;color:var(--orange);margin:8px 0">↓ os resultados redirecionaram</div>
+      <div class="box alert"><p class="kick">Tese</p>
+        <p style="font-size:22px;margin:0;line-height:1.4">Arquitetura de <b>duas camadas</b> e um <b>estudo de atribuição</b>: o que cada mecanismo da camada reativa entrega.</p></div>
+    </div>
+    <div class="col" style="justify-content:center">
+      <p class="lead" style="margin-top:0">Pergunta central</p>
+      <p style="font-size:32px;line-height:1.3;color:var(--navy);font-weight:700;margin:0">Quais efeitos se atribuem ao campo, ao limiar, à seleção e à precedência de segurança?</p>
+      <p class="lead" style="margin-top:22px">Resposta dada com <b>contrastes de um fator</b>, em simulação, com dados e código reproduzíveis.</p>
+    </div>
+  </div>
+  <aside class="notes"><b>1:30</b> Gancho que responde à pergunta sobre a qualificação (Cap. 1, escopo). A tese diz que dois achados redirecionaram o trabalho: o ganho de segurança vem da zona de exclusão, e a tabela de valor não seleciona as ações executadas.</aside>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="slide" data-id="4" data-min="1.5">
+  <p class="kick">Método</p>
+  <h2>Arquitetura de duas camadas</h2>
+  <div class="cols">
+    <div class="col" style="flex:.9;justify-content:center">
+      <ul>
+        <li><b>Deliberativa:</b> ronda de sensoriamento ativo sobre ROS 2 + Nav2/MPPI.</li>
+        <li><b>Reativa (Stay Alert):</b> campo Φ e máquina de estados que preempta a ronda.</li>
+        <li>Um <b>canal de keepout</b> leva o risco ao planejador.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:1.3"><div class="fig"><img src="img/arquitetura_pt.png" alt="Arquitetura"></div></div>
+  </div>
+  <aside class="notes"><b>1:30</b> Apontar as setas "FSM → patrol" e "FSM → Nav2 (preempt)". A pilha é madura (ROS 2, Nav2/MPPI, Gazebo Fortress); a novidade está no que a camada reativa acrescenta e no que se mediu dela.</aside>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="slide" data-id="5" data-min="1.5">
+  <p class="kick">Método</p>
+  <h2>Campo Φ, acionamento por limiar e precedência de segurança</h2>
+  <div class="cols">
+    <div class="col" style="flex:.85;justify-content:center">
+      <ul style="font-size:23px">
+        <li><b>Φ é um escalar</b>: decide qual canal governa. A direção vem da meta enviada ao Nav2.</li>
+        <li><b>Φ ≥ θ<sub>in</sub></b>: a atração governa e o robô investiga.</li>
+        <li><b>Φ ≤ −θ<sub>in</sub></b>: a repulsão governa e o robô recua.</li>
+        <li><b>Limiar</b>: entra acima de 0,45 e sai abaixo de 0,25.</li>
+        <li><b>Precedência categórica:</b> o risco vence a anomalia, mesmo mais saliente.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:1.15"><div class="fig"><img src="img/stay_alert_fsm_pt.png" alt="Máquina de estados Stay Alert"></div></div>
+  </div>
+  <aside class="notes"><b>1:30</b> Os limiares 0,45/0,25 vêm do log do nó stay_alert (enter/exit). Não se toma o gradiente de Φ: não é campo potencial espacial (§4.2). O custo dessa precedência aparece no slide 10.</aside>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="slide" data-id="6" data-min="1.5">
+  <p class="kick">Stay Alert em ação</p>
+  <h2>Patrulha, investigação e recuo</h2>
+  <div class="cols">
+    <div class="col"><div class="fig"><video data-clip src="videos/clipe_A.mp4" muted loop playsinline preload="auto"></video></div>
+      <div class="cap">Episódio ilustrativo no cenário <i>default</i>: Gazebo + sobreposição gráfica</div></div>
+  </div>
+  <aside class="notes"><b>1:30</b> Deixar o clipe rodar em loop e narrar: ronda → Φ cruza o limiar → investiga → volta à patrulha. O vídeo é um episódio típico (3 de 3 anomalias, 1 recuo, 0 colisões).</aside>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="slide" data-id="7" data-min="1.5">
+  <p class="kick">Protocolo experimental</p>
+  <h2>Contrastes de um fator, medidos em simulação</h2>
+  <div class="cols">
+    <div class="col" style="flex:1.1;justify-content:center">
+      <ul>
+        <li><b>32 pares configuração–cenário</b> × 10 repetições: 320 tentativas, 311 válidas.</li>
+        <li>Cenários: <i>default</i>, <i>adverse</i>, <i>route_hazard</i>, <i>conflict</i>, risco marginal.</li>
+        <li>Métricas: inspeções concluídas, afastamento mínimo ao risco, recuos, duração.</li>
+        <li>Estatística: Holm, <i>δ</i> de Cliff, IC <i>bootstrap</i>.</li>
+      </ul>
+      <p class="cap" style="text-align:left">Percepção abstraída em eventos-oráculo; localização fixa.</p>
+    </div>
+    <div class="col" style="flex:.9"><div class="fig"><img src="img/world_map_pt.png" alt="Mapa do cenário"></div></div>
+  </div>
+  <aside class="notes"><b>1:30</b> Contagem: 32 configurações, 320 tentativas, 311 válidas (302 concluídas). Dizer logo que "repetição não é amostra de instalações" (slide 12). Detalhe do censo está na reserva R3.</aside>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="slide" data-id="8" data-min="1.5">
+  <p class="kick">Atribuição 1</p>
+  <h2>O ganho de segurança no risco estático vem da zona de exclusão</h2>
+  <div class="cols" style="margin-top:12px">
+    <div class="col" style="flex:1.1;justify-content:center">
+      <p class="lead" style="margin:0 0 14px">Afastamento mínimo mediano ao risco (m), cenário <i>route_hazard</i></p>
+      <div class="bars">
+        <div class="bar"><span class="n">Só zona de exclusão (KOF)</span><span class="b" style="width:173px"></span><span class="v">1,73</span></div>
+        <div class="bar"><span class="n">Zona, sem recuo (KOa)</span><span class="b" style="width:171px"></span><span class="v">1,71</span></div>
+        <div class="bar"><span class="n">Método completo (RHM)</span><span class="b" style="width:171px;background:var(--navy)"></span><span class="v">1,71</span></div>
+      </div>
+      <p class="cap" style="text-align:left;margin-top:16px">Sem diferença detectável: <i>p</i><sub>Holm</sub> = 0,42. Não é prova de equivalência.</p>
+    </div>
+    <div class="col" style="justify-content:center">
+      <div class="box alert">
+        <p style="font-size:22px;margin:0 0 10px;line-height:1.4"><b>O que a camada reativa acrescenta:</b> as inspeções em si (3 contra 0 de 3).</p>
+        <p style="font-size:22px;margin:0;line-height:1.4"><b>Ao custo de</b> ~31 s de missão a mais (KOa).</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><b>1:30</b> Vale para o cenário e as configurações estudadas; para risco emergente a resposta reativa acrescenta margem (Seção do risco emergente). Ausência de diferença detectável não é equivalência.</aside>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="slide" data-id="9" data-min="2">
+  <p class="kick">Atribuição 2</p>
+  <h2>A seleção não mudou o desfecho; o modo de disparo mudou</h2>
+  <div class="cols" style="margin-top:10px">
+    <div class="col" style="flex:.8;justify-content:center">
+      <ul style="font-size:22px">
+        <li><b>Saliência × proximidade:</b> mesmos desfechos nas dez execuções; nenhuma diferença detectada.</li>
+        <li><b>Heurística genérica</b> (detecção bruta, sem manter o canal de risco aberto): no conflito, margem mínima <b>4,84 → 2,23 m</b>, recuos <b>1 → 4</b>, +106 s de missão.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:1.3"><div class="fig"><video data-clip src="videos/clipe_B.mp4" muted loop playsinline preload="auto"></video></div>
+      <div class="cap">Cenário <i>conflict</i>, 1,5×. Esquerda: camada proposta. Direita: heurística genérica. Episódio ilustrativo.</div></div>
+  </div>
+  <aside class="notes"><b>2:00</b> Não falar "4 de 4 inspeções": no episódio gravado a heurística adiou a anomalia colocalizada 3 vezes por causa do risco e não a inspecionou. A margem de 2,2 m, os 4 recuos e +105 s reproduzem a tese. Sinal e persistência mudam juntos: não são separáveis com as 32 configurações.</aside>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="slide" data-id="10" data-min="1.5">
+  <p class="kick">O resultado que não favorece a proposta</p>
+  <h2>A precedência de segurança tem custo medido</h2>
+  <div class="cols" style="margin-top:10px">
+    <div class="col" style="flex:.85;justify-content:center">
+      <div class="big">3 <small>de 4 inspeções</small></div>
+      <p class="lead" style="margin:10px 0 18px">com um risco marginalmente elegível: 10/10 execuções, e 20/20 sob os dois relógios.</p>
+      <div class="box alert" style="font-size:20px;line-height:1.4"><b>Resultado repetido não identifica mecanismo:</b> sob o relógio especificado, duas das investigações terminaram por aborto de navegação.</div>
+    </div>
+    <div class="col" style="flex:1.2"><div class="fig"><video data-clip src="videos/clipe_C.mp4" muted loop playsinline preload="auto"></video></div>
+      <div class="cap">Risco marginal, 2×. Episódio ilustrativo.</div></div>
+  </div>
+  <aside class="notes"><b>1:30</b> A janela de ~70 s de supressão e o recuo que a abre pertencem ao relógio histórico; sob o período especificado o recuo não dispara. O desfecho se repete, a causa não é a mesma. Detalhe na reserva R1.</aside>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="slide" data-id="11" data-min="1">
+  <p class="kick">Aprendizado</p>
+  <h2>O que aprende no sistema avaliado?</h2>
+  <div class="cols" style="margin-top:14px">
+    <div class="col" style="justify-content:center">
+      <ul>
+        <li>O <b>método principal não é aprendido</b>: a tabela Q não seleciona as ações executadas.</li>
+        <li>O baseline <b>Q-driven</b> (movimento controlado por tabela de valor) tem a <b>mesma completude</b> e <b>mais tempo em investigação</b> nos três cenários (35,1 → 48,6 s no <i>default</i>).</li>
+        <li>Não mostra superioridade geral de regras sobre aprendizado, nem o inverso.</li>
+      </ul>
+    </div>
+    <div class="col" style="justify-content:center"><div class="box alert" style="font-size:22px;line-height:1.45">Aprender a <b>deferência ao risco</b> seria outra pergunta, deixada como trabalho futuro.</div></div>
+  </div>
+  <aside class="notes"><b>1:00</b> Dizer a frase "a tabela Q não seleciona as ações" logo no início. A contribuição está na supervisão e na análise de atribuição. Contrastes exploratórios (família própria de 24 testes, Holm interno). Detalhe na reserva R6.</aside>
+</section>
+
+<!-- ============ 12 ============ -->
+<section class="slide" data-id="12" data-min="1.5">
+  <p class="kick">Limites da evidência</p>
+  <h2>O que os resultados não permitem afirmar</h2>
+  <div class="cols" style="margin-top:12px">
+    <div class="col" style="justify-content:center">
+      <ul style="font-size:23px">
+        <li><b>Simulação</b>, percepção por eventos-oráculo, localização fixa.</li>
+        <li><b>Repetibilidade</b>, não amostra de instalações: dez repetições do mesmo arranjo.</li>
+        <li><b>Zero entradas</b> na região de contato: limite superior de 95% entre 25,9% e 31,2%. Não é garantia de segurança.</li>
+        <li><b>Relógio da implementação:</b> período realizado de ~1,6 s onde a especificação pede 1 s; três configurações reexecutadas, vinte e nove não.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes"><b>1:30</b> Uma frase sobre o relógio e passar adiante; o slide R1 está pronto. Se perguntarem: houve erro, foi medido, foi corrigido, e a reexecução está no pacote.</aside>
+</section>
+
+<!-- ============ 13 ============ -->
+<section class="slide" data-id="13" data-min="1">
+  <p class="kick">Valor e continuidade</p>
+  <h2>O que isso permite decidir hoje</h2>
+  <div class="cols" style="margin-top:12px">
+    <div class="col">
+      <p class="lead" style="margin-top:0">Para projeto</p>
+      <ul style="font-size:23px">
+        <li>Qual mecanismo compra qual benefício, e a que custo.</li>
+        <li>Onde a precedência de segurança custa inspeções.</li>
+        <li>Pacote de código e dados conferível.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <p class="lead" style="margin-top:0">Trabalhos futuros</p>
+      <ul style="font-size:23px">
+        <li>Percepção real e localização com incerteza.</li>
+        <li>Hardware e condições de operação.</li>
+        <li>Aprender a deferência ao risco.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes"><b>1:00</b> Sem prometer retorno econômico nem segurança operacional certificada: a implantação real é uma etapa própria.</aside>
+</section>
+
+<!-- ============ 14 ============ -->
+<section class="slide" data-id="14" data-min="0.5">
+  <p class="kick">Conclusões</p>
+  <h2>Três atribuições, delimitadas</h2>
+  <div class="cols" style="margin-top:14px">
+    <div class="col" style="justify-content:center">
+      <ul>
+        <li>O ganho de segurança no risco estático vem da <b>zona de exclusão</b>.</li>
+        <li>O <b>modo de disparo</b>, não o critério de seleção, mudou o desfecho.</li>
+        <li>A <b>precedência</b> tem custo medido: 3 de 4 inspeções.</li>
+      </ul>
+      <p class="lead" style="margin-top:26px">Obrigado. Perguntas?</p>
+    </div>
+    <div class="col" style="justify-content:flex-end;align-items:flex-end">
+      <a class="back" style="position:static;font-size:16px;padding:8px 14px" data-go="r0">Slides de reserva →</a>
+    </div>
+  </div>
+  <aside class="notes"><b>0:30</b> Fechar nas três atribuições. Tecla R abre o índice de reserva; Backspace volta ao slide anterior.</aside>
+</section>
+
+<!-- ============ RESERVA ============ -->
+<section class="slide reserva" data-id="r0" data-reserve="1">
+  <p class="kick">Reserva</p>
+  <h2>Índice dos slides de reserva</h2>
+  <div class="idx">
+    <a data-go="r1"><b>R1</b>Defeito temporal e Tabela 20</a>
+    <a data-go="r2"><b>R2</b>Estimador e o viés</a>
+    <a data-go="r3"><b>R3</b>Censo e reprodução</a>
+    <a data-go="r4"><b>R4</b>Estatística e contato zero</a>
+    <a data-go="r5"><b>R5</b>"Inspecionar" e o limiar de 3,3 m</a>
+    <a data-go="r6"><b>R6</b>Q-driven e o papel do aprendizado</a>
+    <a data-go="r7"><b>R7</b>Artigo × tese</a>
+    <a data-go="r8"><b>R8</b>Da qualificação à tese</a>
+  </div>
+  <span class="back" data-go="back">← voltar</span>
+</section>
+
+<section class="slide reserva" data-id="r1" data-reserve="1">
+  <p class="kick">Reserva R1</p>
+  <h2>Defeito temporal: o que se manteve e o que não</h2>
+  <div class="cols" style="margin-top:6px;gap:28px">
+    <div class="col" style="flex:.85">
+      <ul style="font-size:19px">
+        <li>A guarda de decaimento comparava relógio de parede; os temporizadores seguiam o simulado. Período realizado <b>~1,6 s</b> contra 1 s; corrigido, <b>1,016–1,017 s</b>.</li>
+        <li>Reexecutadas: <b>HEU, E3 e CM</b>, 10 vezes cada. As outras 29 configurações, não.</li>
+        <li><b>Mantido:</b> CM termina com 3 de 4 inspeções (20/20).</li>
+        <li><b>Não mantido:</b> a janela de ~70 s e o recuo que a abre (recuos 1 → 0).</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:1.15">
+      <table class="t5" style="font-size:17px">
+        <tr><th>Config.</th><th>Desfecho</th><th>Parede</th><th>Simulado</th><th>δ</th></tr>
+        <tr><td>HEU</td><td>Tempo em investigação (s)</td><td>41,14</td><td>41,22</td><td>+0,32</td></tr>
+        <tr><td></td><td>Afastamento mínimo (m)</td><td>4,90</td><td>4,91</td><td>+0,26</td></tr>
+        <tr><td>E3</td><td>Tempo em investigação (s)</td><td>35,00</td><td>29,54</td><td class="bad">−1,00</td></tr>
+        <tr><td>CM</td><td>Tempo em investigação (s)</td><td>34,58</td><td>29,06</td><td class="bad">−1,00</td></tr>
+        <tr><td></td><td>Afastamento mínimo (m)</td><td>4,01</td><td>3,71</td><td class="bad">−1,00</td></tr>
+        <tr><td></td><td>Recuos</td><td>1,00</td><td>0,00</td><td class="bad">−1,00</td></tr>
+        <tr><td></td><td>Inspeções</td><td>3,00</td><td>3,00</td><td>0,00</td></tr>
+      </table>
+      <p class="cap" style="text-align:left">Tabela 19 da tese (médias, <i>n</i> = 10 por célula; |δ| = 1 é separação completa). Quadro de afirmações: Tabela 20.</p>
+    </div>
+  </div>
+  <span class="back" data-go="back">← voltar</span>
+  <aside class="notes">HEU não separa completamente em nenhum desfecho, mas δ não nulo não é efeito nulo nem equivalência. Em CM o desfecho se repete; a causa não: sob o relógio especificado, duas investigações terminaram por aborto de navegação. Os contrastes reexecutados não validam automaticamente os demais braços.</aside>
+</section>
+
+<section class="slide reserva" data-id="r2" data-reserve="1">
+  <p class="kick">Reserva R2</p>
+  <h2>Estimador do decaimento</h2>
+  <ul style="font-size:23px">
+    <li>A análise anterior incluía amostras inadequadas; a direção do viés estava <b>invertida</b>.</li>
+    <li>O novo script separa as publicações periódicas do campo das mensagens de transição; a aferição reproduz viés <b>negativo</b>.</li>
+    <li>Janela medida: <b>69,5 s</b>. Previsão por decaimento puro: <b>38 s</b> ao período nominal (55%) e <b>~61 s</b> ao realizado de ~1,60 s (88%).</li>
+    <li>É previsão condicionada, <b>não decomposição causal</b>: não estima a fração da janela produzida pelo defeito. Sobre os ~8 s finais nada se afirma.</li>
+    <li>A contagem direta continua sendo a referência.</li>
+  </ul>
+  <span class="back" data-go="back">← voltar</span>
+</section>
+
+<section class="slide reserva" data-id="r3" data-reserve="1">
+  <p class="kick">Reserva R3</p>
+  <h2>Censo e reprodução</h2>
+  <div class="cols" style="margin-top:10px">
+    <div class="col">
+      <table>
+        <tr><th>Conjunto</th><th>Registro</th></tr>
+        <tr><td>Pares configuração–cenário</td><td>32</td></tr>
+        <tr><td>Execuções tentadas (10 por par)</td><td>320</td></tr>
+        <tr><td>Válidas (movimento &gt; 1 m)</td><td>311</td></tr>
+        <tr><td>&nbsp;&nbsp;concluídas / interrompidas pelo limite</td><td>302 / 9 (todas KOb)</td></tr>
+        <tr><td>Imóveis (falha de inicialização)</td><td>9</td></tr>
+        <tr><td>Verificação temporal (à parte)</td><td>60</td></tr>
+      </table>
+    </div>
+    <div class="col" style="justify-content:center">
+      <p style="font-size:20px;line-height:1.5;margin:0 0 12px"><b>685 lançamentos</b> nos <i>logs</i>: 320 da matriz + 60 da verificação + 305 excedentes, preservados em 16 diretórios (estado arquivado, baterias descartadas por causa identificada, ensaios de fumaça, instrumento defeituoso).</p>
+      <p style="font-size:20px;line-height:1.5;margin:0">Entrega: etiqueta <b>tese-defesa-v6</b> (184 pp). Integridade 323/323 e 61/61; manifestos regenerados idênticos byte a byte.</p>
+    </div>
+  </div>
+  <span class="back" data-go="back">← voltar</span>
+</section>
+
+<section class="slide reserva" data-id="r4" data-reserve="1">
+  <p class="kick">Reserva R4</p>
+  <h2>Estatística e contato zero</h2>
+  <ul style="font-size:23px">
+    <li>Família primária de <b>15 testes</b> com correção de Holm; linhas exploratórias sem correção, e indicadas.</li>
+    <li><b>TOST</b> e repontuamento retrospectivo delimitados: não foram especificadas margens de equivalência.</li>
+    <li>Nenhuma entrada na região de contato (0,5 m). Com 8 a 10 execuções por grupo, o limite superior exato de 95% fica entre <b>25,9% e 31,2%</b>.</li>
+    <li>Diferenças pequenas podem ter separação estatística completa sem relevância operacional: magnitudes ao lado dos valores de <i>p</i>.</li>
+  </ul>
+  <span class="back" data-go="back">← voltar</span>
+</section>
+
+<section class="slide reserva" data-id="r5" data-reserve="1">
+  <p class="kick">Reserva R5</p>
+  <h2>O que significa "inspecionar"</h2>
+  <ul style="font-size:23px">
+    <li>Inspeção concluída = robô dentro de <b>standoff + margem</b> (2,0 + 0,8 m) por <b>3 s</b> contínuos, medida pelo ambiente.</li>
+    <li>Confirmação pelo avaliador independente a <b>3,3 m</b> (standoff + margem + folga de 0,5 m).</li>
+    <li>Não há diagnóstico sensorial real: é chegada creditada.</li>
+    <li>O critério é sensível ao limiar, e a aproximação também se degrada sob ruído. Elevar o limiar não corrige a segunda.</li>
+  </ul>
+  <span class="back" data-go="back">← voltar</span>
+</section>
+
+<section class="slide reserva" data-id="r6" data-reserve="1">
+  <p class="kick">Reserva R6</p>
+  <h2>Q-driven e o papel do aprendizado</h2>
+  <div class="cols" style="margin-top:6px;gap:28px">
+    <div class="col" style="flex:.8">
+      <ul style="font-size:19px">
+        <li>Estado aprendido: tipo, distância e rumo de <b>um evento relevante</b>; ações são movimentos.</li>
+        <li>Não testa arbitragem aprendida entre anomalia e risco simultâneos.</li>
+        <li>Camada de eventos e controlador não são compartilhados: compara duas implementações, não isola o aprendizado.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:1.2">
+      <table class="t5" style="font-size:17px">
+        <tr><th>Cenário</th><th>Métrica</th><th>Método</th><th>Q-driven</th><th>δ</th></tr>
+        <tr><td><i>default</i></td><td>Inspeções</td><td>3</td><td>3</td><td>0,00</td></tr>
+        <tr><td></td><td>Tempo em investigação (s)</td><td>35,10</td><td>48,60</td><td>+1,00</td></tr>
+        <tr><td></td><td>Afastamento mínimo (m)</td><td>4,85</td><td>4,98</td><td>+1,00</td></tr>
+        <tr><td><i>conflict</i></td><td>Tempo em investigação (s)</td><td>34,80</td><td>48,50</td><td>+1,00</td></tr>
+        <tr><td><i>adverse</i></td><td>Inspeções</td><td>5</td><td>5</td><td>+0,10</td></tr>
+        <tr><td></td><td>Duração da missão (s)</td><td>397,7</td><td>502,8</td><td>+1,00</td></tr>
+        <tr><td></td><td>Tempo em investigação (s)</td><td>61,70</td><td>82,75</td><td>+1,00</td></tr>
+      </table>
+      <p class="cap" style="text-align:left">Tabela 13 da tese (medianas, <i>n</i> = 10). Exploratório: Holm interno a uma família de 24 testes.</p>
+    </div>
+  </div>
+  <span class="back" data-go="back">← voltar</span>
+</section>
+
+<section class="slide reserva" data-id="r7" data-reserve="1">
+  <p class="kick">Reserva R7</p>
+  <h2>Artigo × tese</h2>
+  <ul style="font-size:23px">
+    <li>Artigo publicado no <b>IEEE Access</b> (DOI 10.1109/ACCESS.2026.3753770).</li>
+    <li>A janela medida de <b>69,5 s</b> é a mesma nos dois documentos.</li>
+    <li>O artigo a comparava com uma previsão ao período <b>nominal</b> de 1 s: excesso de ~30 s, atribuído à reobservação.</li>
+    <li>A medição do período realizado, <b>posterior à aceitação do artigo</b>, reduz o excesso para ~8 s.</li>
+    <li>A direção da explicação do artigo (reobservação) segue admissível para esse resíduo; a <b>magnitude</b> não se sustenta.</li>
+  </ul>
+  <span class="back" data-go="back">← voltar</span>
+</section>
+
+<section class="slide reserva" data-id="r8" data-reserve="1">
+  <p class="kick">Reserva R8</p>
+  <h2>Da qualificação à tese</h2>
+  <ul style="font-size:23px">
+    <li>Previsto: framework de cinco módulos (fusão sensorial, RL, visão).</li>
+    <li>Entregue: arquitetura de duas camadas e estudo de atribuição.</li>
+    <li>Motivos: a atribuição do afastamento à <b>zona de exclusão</b>, e a constatação de que a <b>tabela de valor não seleciona as ações executadas</b>.</li>
+    <li>Abstração da percepção e fixação da localização foram adotadas como <b>controles de confundimento</b>.</li>
+  </ul>
+  <span class="back" data-go="back">← voltar</span>
+</section>
+
+<div id="notes"></div>
+<div id="timer"></div>
+<div id="help">← → navegar · R reserva · Backspace voltar · N notas · T cronômetro · F tela cheia · H ajuda</div>
+</div></div>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const stage = document.getElementById('stage');
+  const notes = document.getElementById('notes');
+  const timer = document.getElementById('timer');
+  const help = document.getElementById('help');
+  const mains = slides.filter(s => !s.dataset.reserve);
+  const byId = id => slides.find(s => s.dataset.id === id);
+  let cur = mains[0], hist = [], t0 = null;
+  const mainTotal = mains.length;
+
+  function fit() {
+    const k = Math.min(innerWidth / 1280, innerHeight / 720);
+    stage.style.transform = `scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // rodapé numerado
+  slides.forEach(s => {
+    const f = document.createElement('div'); f.className = 'foot';
+    const isRes = !!s.dataset.reserve;
+    const n = isRes ? 'Reserva' : `${mains.indexOf(s) + 1} / ${mainTotal}`;
+    f.innerHTML = `<span>Milton Miranda Neto · Defesa de doutorado · PPGEE/UFU</span><span class="num">${n}</span>`;
+    s.appendChild(f);
+  });
+
+  function show(s, push = true) {
+    if (!s) return;
+    if (push && cur && cur !== s) hist.push(cur);
+    slides.forEach(x => {
+      const on = x === s; x.classList.toggle('on', on);
+      x.querySelectorAll('video[data-clip]').forEach(v => { if (on) { v.currentTime = 0; v.play().catch(()=>{}); } else v.pause(); });
+    });
+    cur = s;
+    const n = s.querySelector('.notes');
+    notes.innerHTML = n ? n.innerHTML : '';
+    if (!t0 && !s.dataset.reserve && mains.indexOf(s) >= 0) t0 = Date.now();
+    history.replaceState(null, '', '#' + s.dataset.id);
+  }
+  function step(d) {
+    if (cur.dataset.reserve) return;
+    const i = mains.indexOf(cur) + d;
+    if (i >= 0 && i < mains.length) show(mains[i]);
+  }
+  function go(id) {
+    if (id === 'back') { const p = hist.pop(); if (p) show(p, false); return; }
+    show(byId(id));
+  }
+  document.addEventListener('click', e => {
+    const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
+  });
+  addEventListener('keydown', e => {
+    const k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') { step(1); e.preventDefault(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { step(-1); e.preventDefault(); }
+    else if (k === 'Home') show(mains[0]);
+    else if (k === 'End') show(mains[mains.length - 1]);
+    else if (k === 'Backspace' || k === 'b' || k === 'B') { go('back'); e.preventDefault(); }
+    else if (k === 'r' || k === 'R') go('r0');
+    else if (k === 'n' || k === 'N') notes.classList.toggle('on');
+    else if (k === 't' || k === 'T') timer.classList.toggle('on');
+    else if (k === 'h' || k === 'H' || k === '?') help.classList.toggle('on');
+    else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  });
+  setInterval(() => {
+    if (!t0) { timer.textContent = '0:00 / 20:00'; return; }
+    const s = Math.floor((Date.now() - t0) / 1000);
+    timer.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} / 20:00`;
+  }, 500);
+
+  const h = location.hash.slice(1);
+  show(byId(h) || mains[0], false);
+})();
+</script>
+</body>
+</html>
