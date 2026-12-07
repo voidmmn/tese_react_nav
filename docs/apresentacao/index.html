@@ -97,28 +97,27 @@
     <div class="col" style="flex:.7"><div class="fig"><img src="img/contextualizacao.jpg" alt="Robô quadrúpede em subestação"></div>
       <div class="cap">Cenário de aplicação. A plataforma da foto não é a avaliada nesta tese.</div></div>
   </div>
-  <aside class="notes"><b>1:30</b> Problema em 3 frases. Ainda sem arquitetura. Terminar na pergunta de projeto, que o slide 3 formaliza.</aside>
+  <aside class="notes"><b>1:30</b> Problema em 3 frases. Ainda sem arquitetura. Terminar na necessidade de coordenar as três demandas; o slide 3 apresenta a resposta.</aside>
 </section>
 
 <!-- ============ 3 ============ -->
 <section class="slide" data-id="3" data-min="1.5">
-  <p class="kick">Pergunta de pesquisa</p>
-  <h2>Do framework amplo à arquitetura focada</h2>
+  <p class="kick">Proposta e escopo</p>
+  <h2>Uma arquitetura que integra ronda planejada e supervisão reativa</h2>
   <div class="cols" style="margin-top:14px">
     <div class="col">
-      <div class="box"><p class="kick" style="color:var(--mut)">Qualificação</p>
-        <p style="font-size:22px;margin:0;line-height:1.4">Framework de cinco módulos: fusão sensorial heterogênea, aprendizado por reforço e visão computacional.</p></div>
-      <div style="text-align:center;font-size:34px;color:var(--orange);margin:8px 0">↓ os resultados redirecionaram</div>
-      <div class="box alert"><p class="kick">Tese</p>
-        <p style="font-size:22px;margin:0;line-height:1.4">Arquitetura de <b>duas camadas</b> e um <b>estudo de atribuição</b>: o que cada mecanismo da camada reativa entrega.</p></div>
+      <div class="box alert"><p class="kick">O que foi desenvolvido</p>
+        <p style="font-size:22px;margin:0;line-height:1.4">Arquitetura de <b>duas camadas</b>: a ronda planejada e uma supervisão reativa com <b>memória temporal</b> e <b>prioridade para riscos</b>.</p></div>
+      <div class="box" style="margin-top:14px"><p class="kick" style="color:var(--mut)">Objeto da tese</p>
+        <p style="font-size:22px;margin:0;line-height:1.4">Supervisão da decisão, <b>em simulação</b>. Arbitragem por regras; o aprendizado por reforço é avaliado à parte, como comparação.</p></div>
     </div>
     <div class="col" style="justify-content:center">
-      <p class="lead" style="margin-top:0">Pergunta central</p>
-      <p style="font-size:32px;line-height:1.3;color:var(--navy);font-weight:700;margin:0">Quais efeitos se atribuem ao campo, ao limiar, à seleção e à precedência de segurança?</p>
-      <p class="lead" style="margin-top:22px">Resposta dada com <b>contrastes de um fator</b>, em simulação, com dados e código reproduzíveis.</p>
+      <p class="lead" style="margin-top:0">O que se avaliou</p>
+      <p style="font-size:32px;line-height:1.3;color:var(--navy);font-weight:700;margin:0">O que essa integração acrescenta, de onde vêm os efeitos e a que custo.</p>
+      <p class="lead" style="margin-top:22px">Resposta dada com <b>ablações e comparações controladas</b>, com dados e código reproduzíveis.</p>
     </div>
   </div>
-  <aside class="notes"><b>1:30</b> Gancho que responde à pergunta sobre a qualificação (Cap. 1, escopo). A tese diz que dois achados redirecionaram o trabalho: o ganho de segurança vem da zona de exclusão, e a tabela de valor não seleciona as ações executadas.</aside>
+  <aside class="notes"><b>1:30</b> Dizer primeiro a realização, depois o escopo. Mantém a resposta ao parecer sobre a qualificação (Cap. 1, escopo) sem abrir pela mudança de percurso: dois achados redirecionaram o trabalho (o ganho de segurança vem da zona de exclusão; a tabela de valor não seleciona as ações executadas). A trajetória completa está na reserva R8.</aside>
 </section>
 
 <!-- ============ 4 ============ -->
@@ -138,8 +137,19 @@
   <aside class="notes"><b>1:30</b> Apontar as setas "FSM → patrol" e "FSM → Nav2 (preempt)". A pilha é madura (ROS 2, Nav2/MPPI, Gazebo Fortress); a novidade está no que a camada reativa acrescenta e no que se mediu dela.</aside>
 </section>
 
-<!-- ============ 5 ============ -->
+<!-- ============ 6 ============ -->
 <section class="slide" data-id="5" data-min="1.5">
+  <p class="kick">Demonstração</p>
+  <h2>Patrulha, investigação e recuo</h2>
+  <div class="cols">
+    <div class="col"><div class="fig"><video data-clip src="videos/clipe_A.mp4" muted loop playsinline preload="auto"></video></div>
+      <div class="cap">Episódio ilustrativo no cenário <i>default</i>: Gazebo + sobreposição gráfica</div></div>
+  </div>
+  <aside class="notes"><b>1:30</b> Deixar o clipe rodar em loop e narrar: ronda → Φ cruza o limiar → investiga → volta à patrulha. Antes de explicar o mecanismo, mostrar o comportamento. O vídeo é um episódio típico (3 de 3 anomalias, 1 recuo; colisão física não é medida).</aside>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="slide" data-id="6" data-min="1.5">
   <p class="kick">Método</p>
   <h2>Campo Φ, acionamento por limiar e precedência de segurança</h2>
   <div class="cols">
@@ -148,7 +158,7 @@
         <li><b>Φ é um escalar</b>: decide qual canal governa. A direção vem da meta enviada ao Nav2.</li>
         <li><b>Φ ≥ θ<sub>in</sub></b>: a atração governa e o robô investiga.</li>
         <li><b>Φ ≤ −θ<sub>in</sub></b>: a repulsão governa e o robô recua.</li>
-        <li><b>Limiar</b>: entra acima de 0,45 e sai abaixo de 0,25.</li>
+        <li><b>Histerese</b>: ambos os modos disparam em |Φ| ≥ 0,45; o recuo termina quando Φ &gt; −0,25, quando a pose de recuo é alcançada ou quando o orçamento de tempo se esgota.</li>
         <li><b>Precedência categórica:</b> o risco vence a anomalia, mesmo mais saliente.</li>
       </ul>
     </div>
@@ -157,21 +167,10 @@
   <aside class="notes"><b>1:30</b> Os limiares 0,45/0,25 vêm do log do nó stay_alert (enter/exit). Não se toma o gradiente de Φ: não é campo potencial espacial (§4.2). O custo dessa precedência aparece no slide 10.</aside>
 </section>
 
-<!-- ============ 6 ============ -->
-<section class="slide" data-id="6" data-min="1.5">
-  <p class="kick">Stay Alert em ação</p>
-  <h2>Patrulha, investigação e recuo</h2>
-  <div class="cols">
-    <div class="col"><div class="fig"><video data-clip src="videos/clipe_A.mp4" muted loop playsinline preload="auto"></video></div>
-      <div class="cap">Episódio ilustrativo no cenário <i>default</i>: Gazebo + sobreposição gráfica</div></div>
-  </div>
-  <aside class="notes"><b>1:30</b> Deixar o clipe rodar em loop e narrar: ronda → Φ cruza o limiar → investiga → volta à patrulha. O vídeo é um episódio típico (3 de 3 anomalias, 1 recuo, 0 colisões).</aside>
-</section>
-
 <!-- ============ 7 ============ -->
 <section class="slide" data-id="7" data-min="1.5">
   <p class="kick">Protocolo experimental</p>
-  <h2>Contrastes de um fator, medidos em simulação</h2>
+  <h2>Ablações e comparações controladas, em simulação</h2>
   <div class="cols">
     <div class="col" style="flex:1.1;justify-content:center">
       <ul>
@@ -214,7 +213,7 @@
 <!-- ============ 9 ============ -->
 <section class="slide" data-id="9" data-min="2">
   <p class="kick">Atribuição 2</p>
-  <h2>A seleção não mudou o desfecho; o modo de disparo mudou</h2>
+  <h2>Sem diferença detectável na seleção; disparo e persistência mudaram o desfecho</h2>
   <div class="cols" style="margin-top:10px">
     <div class="col" style="flex:.8;justify-content:center">
       <ul style="font-size:22px">
@@ -306,12 +305,13 @@
 <!-- ============ 14 ============ -->
 <section class="slide" data-id="14" data-min="0.5">
   <p class="kick">Conclusões</p>
-  <h2>Três atribuições, delimitadas</h2>
+  <h2>O que a tese entrega</h2>
   <div class="cols" style="margin-top:14px">
     <div class="col" style="justify-content:center">
+      <p class="lead" style="margin:0 0 14px">Uma <b>arquitetura de supervisão</b> para inspeção e evidências que orientam o seu projeto:</p>
       <ul>
         <li>O ganho de segurança no risco estático vem da <b>zona de exclusão</b>.</li>
-        <li>O <b>modo de disparo</b>, não o critério de seleção, mudou o desfecho.</li>
+        <li>Sem diferença detectável entre critérios de seleção; o conjunto <b>disparo–persistência</b> mudou o desfecho.</li>
         <li>A <b>precedência</b> tem custo medido: 3 de 4 inspeções.</li>
       </ul>
       <p class="lead" style="margin-top:26px">Obrigado. Perguntas?</p>
@@ -320,7 +320,7 @@
       <a class="back" style="position:static;font-size:16px;padding:8px 14px" data-go="r0">Slides de reserva →</a>
     </div>
   </div>
-  <aside class="notes"><b>0:30</b> Fechar nas três atribuições. Tecla R abre o índice de reserva; Backspace volta ao slide anterior.</aside>
+  <aside class="notes"><b>0:30</b> Fechar na contribuição: a arquitetura e as três atribuições, já delimitadas no slide anterior. Tecla R abre o índice de reserva; Backspace volta ao slide anterior.</aside>
 </section>
 
 <!-- ============ RESERVA ============ -->
@@ -411,7 +411,7 @@
   <h2>Estatística e contato zero</h2>
   <ul style="font-size:23px">
     <li>Família primária de <b>15 testes</b> com correção de Holm; linhas exploratórias sem correção, e indicadas.</li>
-    <li><b>TOST</b> e repontuamento retrospectivo delimitados: não foram especificadas margens de equivalência.</li>
+    <li><b>TOST</b> (Welch) com margens de ±5 s na duração e ±0,5 anomalia, definidas <b>retrospectivamente</b>: fixadas antes de chamar o teste, não antes de conhecer os dados. Resultados de equivalência são exploratórios.</li>
     <li>Nenhuma entrada na região de contato (0,5 m). Com 8 a 10 execuções por grupo, o limite superior exato de 95% fica entre <b>25,9% e 31,2%</b>.</li>
     <li>Diferenças pequenas podem ter separação estatística completa sem relevância operacional: magnitudes ao lado dos valores de <i>p</i>.</li>
   </ul>
@@ -422,8 +422,8 @@
   <p class="kick">Reserva R5</p>
   <h2>O que significa "inspecionar"</h2>
   <ul style="font-size:23px">
-    <li>Inspeção concluída = robô dentro de <b>standoff + margem</b> (2,0 + 0,8 m) por <b>3 s</b> contínuos, medida pelo ambiente.</li>
-    <li>Confirmação pelo avaliador independente a <b>3,3 m</b> (standoff + margem + folga de 0,5 m).</li>
+    <li>O supervisor encerra a investigação após <b>sucesso da navegação</b> e <b>permanência comandada de 3 s</b>.</li>
+    <li>O avaliador independente concede o crédito <b>pontualmente</b>, no instante de encerramento, se o robô está a ≤ <b>3,3 m</b> do alvo verdadeiro (2,0 + 0,8 + 0,5 m de folga). Não há verificação contínua.</li>
     <li>Não há diagnóstico sensorial real: é chegada creditada.</li>
     <li>O critério é sensível ao limiar, e a aproximação também se degrada sob ruído. Elevar o limiar não corrige a segunda.</li>
   </ul>
@@ -483,16 +483,14 @@
   <span class="back" data-go="back">← voltar</span>
 </section>
 
-<div id="notes"></div>
 <div id="timer"></div>
-<div id="help">← → navegar · R reserva · Backspace voltar · N notas · T cronômetro · F tela cheia · H ajuda</div>
+<div id="help">← → navegar · R reserva · Backspace voltar · T cronômetro · F tela cheia · H ajuda</div>
 </div></div>
 
 <script>
 (() => {
   const slides = [...document.querySelectorAll('.slide')];
   const stage = document.getElementById('stage');
-  const notes = document.getElementById('notes');
   const timer = document.getElementById('timer');
   const help = document.getElementById('help');
   const mains = slides.filter(s => !s.dataset.reserve);
@@ -523,8 +521,6 @@
       x.querySelectorAll('video[data-clip]').forEach(v => { if (on) { v.currentTime = 0; v.play().catch(()=>{}); } else v.pause(); });
     });
     cur = s;
-    const n = s.querySelector('.notes');
-    notes.innerHTML = n ? n.innerHTML : '';
     if (!t0 && !s.dataset.reserve && mains.indexOf(s) >= 0) t0 = Date.now();
     history.replaceState(null, '', '#' + s.dataset.id);
   }
@@ -548,7 +544,6 @@
     else if (k === 'End') show(mains[mains.length - 1]);
     else if (k === 'Backspace' || k === 'b' || k === 'B') { go('back'); e.preventDefault(); }
     else if (k === 'r' || k === 'R') go('r0');
-    else if (k === 'n' || k === 'N') notes.classList.toggle('on');
     else if (k === 't' || k === 'T') timer.classList.toggle('on');
     else if (k === 'h' || k === 'H' || k === '?') help.classList.toggle('on');
     else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
