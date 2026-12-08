@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Sobrepoe ao video do Gazebo: halo no robo + trilha, estado do Stay Alert e rotulos dos eventos.
-Uso: sobrepor.py BRUTO.mp4 TELE.csv T0 H.json CENARIO SAIDA.mp4 [--rotulo-esq TEXTO]
+Uso: sobrepor.py BRUTO.mp4 TELE.csv T0 H.json CENARIO SAIDA.mp4 [--rotulo-esq TEXTO] [--recorte X0 LARG] [--pos-px CSV INI]
 T0 = instante de parede (s) em que o ffmpeg comecou a gravar (arquivo NOME.t0).
 """
 import csv
@@ -28,6 +28,11 @@ def main():
         j = sys.argv.index('--recorte')
         rec = (int(sys.argv[j + 1]), int(sys.argv[j + 2]))
     import os
+    pxs = None
+    if '--pos-px' in sys.argv:  # posicao real no video (rastrear.py), em vez da telemetria
+        j = sys.argv.index('--pos-px')
+        ini = float(sys.argv[j + 2])
+        pxs = np.array([(float(q['t']) - ini, float(q['px']), float(q['py'])) for q in csv.DictReader(open(sys.argv[j + 1]))])
     t0 = float(open(t0).read().strip()) if os.path.exists(t0) else float(t0)
     H = np.array(json.load(open(hjson))['H'])
     poses, modos = [], []
@@ -64,7 +69,11 @@ def main():
                 modo = m
         cor, nome = COR.get(modo, COR['PATROL'])
         trilha = []
-        if len(poses):
+        if pxs is not None:
+            sel = pxs[(pxs[:, 0] <= t) & (pxs[:, 0] > t - 45.0)]
+            if len(sel):
+                trilha = [(int(a), int(b)) for a, b in sel[:, 1:3]]
+        elif len(poses):
             sel = poses[(poses[:, 0] <= t) & (poses[:, 0] > t - 45.0)]
             if len(sel) and t - sel[-1, 0] < 1.0:
                 pp = cv2.perspectiveTransform(sel[None, :, 1:3].astype(np.float32), H.astype(np.float32))[0]

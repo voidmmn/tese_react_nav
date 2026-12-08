@@ -13,7 +13,9 @@ vel() { # entrada fator saida
   ffmpeg -y -loglevel error -i "$1" -vf "setpts=PTS/$2" -r 30 -an -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -movflags +faststart "$3"
 }
 # A: reacao do Stay Alert (investigacao inicia em 148,6 s)
-cort videoA_E3 143 20; sobre videoA_E3 143 default "Camada proposta, cenário default"
+# A: a pose da telemetria diverge da posicao real no video (~3 m); o halo segue o robo rastreado no proprio video
+python3 "$D/rastrear.py" "$B/videoA_E3.mp4" 98 165 20 "$T/A_pos.csv" 555 487 30
+cort videoA_E3 143 20; sobre videoA_E3 143 default "Camada proposta, cenário default" --pos-px "$T/A_pos.csv" 143
 vel "$T/videoA_E3_ov.mp4" 1 "$D/clipe_A.mp4"
 # C: risco marginal (recuo em 13 s; a anomalia perto do risco nao e inspecionada)
 cort videoC_CMw 7 36; sobre videoC_CMw 7 conflict_marginal "Risco marginal: velocidade 2x"
