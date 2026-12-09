@@ -82,7 +82,7 @@
 </section>
 
 <!-- ============ 2 ============ -->
-<section class="slide" data-id="2" data-min="1.5">
+<section class="slide" data-id="2" data-min="0.9">
   <p class="kick">Contexto</p>
   <h2>Inspecionar uma subestação sem perder a ronda</h2>
   <div class="cols">
@@ -97,31 +97,88 @@
     <div class="col" style="flex:.7"><div class="fig"><img src="img/contextualizacao.jpg" alt="Robô quadrúpede em subestação"></div>
       <div class="cap">Cenário de aplicação. A plataforma da foto não é a avaliada nesta tese.</div></div>
   </div>
-  <aside class="notes"><b>1:30</b> Problema em 3 frases. Ainda sem arquitetura. Terminar na necessidade de coordenar as três demandas; o slide 3 apresenta a resposta.</aside>
+  <aside class="notes"><b>1:30</b> Problema em 3 frases. Ainda sem arquitetura. Terminar na necessidade de coordenar as três demandas; o slide 3 mostra o que a literatura deixa em aberto.</aside>
 </section>
 
 <!-- ============ 3 ============ -->
-<section class="slide" data-id="3" data-min="1.5">
-  <p class="kick">Proposta e escopo</p>
-  <h2>Uma arquitetura que integra ronda planejada e supervisão reativa</h2>
+<section class="slide" data-id="3" data-min="1.3">
+  <p class="kick">Trabalhos correlatos e lacuna</p>
+  <h2>A literatura relata ganhos agregados; raramente diz qual mecanismo os produz</h2>
+  <div class="cols" style="margin-top:14px">
+    <div class="col" style="justify-content:center">
+      <ul style="font-size:23px">
+        <li><b>Fusão de sensores heterogêneos</b> (LiDAR, visão, térmica, áudio) para percepção robusta sob oclusão <span class="cap">(Alatise 2020; Ou 2024)</span>.</li>
+        <li><b>Políticas aprendidas</b> para decidir como reagir ao que se percebe <span class="cap">(Zhu 2017; Kahn 2021)</span>.</li>
+        <li><b>Planejamento puro × controle puramente reativo</b>, as duas pontas que uma arquitetura de duas camadas procura combinar <span class="cap">(Wijayathunga 2023)</span>.</li>
+      </ul>
+    </div>
+    <div class="col" style="justify-content:center">
+      <div class="box alert"><p class="kick">Lacuna: atribuição</p>
+        <p style="font-size:24px;margin:0;line-height:1.4">Um sistema que percebe, decide e desvia melhora a inspeção por <b>várias razões simultâneas</b>. Qual mecanismo produz cada ganho raramente se estabelece.</p></div>
+      <p class="lead" style="margin-top:18px">Contra uma ronda fixa, o ganho é vencido por construção: ela não tem mecanismo para deixar a rota.</p>
+    </div>
+  </div>
+  <aside class="notes"><b>1:30</b> Tese, Cap. 1, Justificativa. Correlatos em duas frentes (fusão sensorial e políticas aprendidas) mais a tensão entre planejar e reagir. A lacuna é de atribuição, não de desempenho.</aside>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="slide" data-id="4" data-min="0.9">
+  <p class="kick">Objetivos</p>
+  <h2>Uma arquitetura de duas camadas, e a atribuição de efeitos a mecanismos</h2>
   <div class="cols" style="margin-top:14px">
     <div class="col">
-      <div class="box alert"><p class="kick">O que foi desenvolvido</p>
-        <p style="font-size:22px;margin:0;line-height:1.4">Arquitetura de <b>duas camadas</b>: a ronda planejada e uma supervisão reativa com <b>memória temporal</b> e <b>prioridade para riscos</b>.</p></div>
+      <div class="box alert"><p class="kick">Objetivo geral</p>
+        <p style="font-size:22px;margin:0;line-height:1.4">Projetar, implementar e avaliar uma arquitetura em que a <b>ronda planejada</b> e uma <b>supervisão reativa</b> (memória temporal, prioridade para riscos) se integram, atribuindo a cada mecanismo o efeito que ele produz.</p></div>
       <div class="box" style="margin-top:14px"><p class="kick" style="color:var(--mut)">Objeto da tese</p>
         <p style="font-size:22px;margin:0;line-height:1.4">Supervisão da decisão, <b>em simulação</b>. Arbitragem por regras; o aprendizado por reforço é avaliado à parte, como comparação.</p></div>
     </div>
     <div class="col" style="justify-content:center">
-      <p class="lead" style="margin-top:0">O que se avaliou</p>
-      <p style="font-size:32px;line-height:1.3;color:var(--navy);font-weight:700;margin:0">O que essa integração acrescenta, de onde vêm os efeitos e a que custo.</p>
+      <p class="lead" style="margin-top:0">Objetivo específico central</p>
+      <p style="font-size:32px;line-height:1.3;color:var(--navy);font-weight:700;margin:0">Dizer o que essa integração acrescenta, de onde vêm os efeitos e a que custo.</p>
       <p class="lead" style="margin-top:22px">Resposta dada com <b>ablações e comparações controladas</b>, com dados e código reproduzíveis.</p>
     </div>
   </div>
-  <aside class="notes"><b>1:30</b> Dizer primeiro a realização, depois o escopo. Mantém a resposta ao parecer sobre a qualificação (Cap. 1, escopo) sem abrir pela mudança de percurso: dois achados redirecionaram o trabalho (o ganho de segurança vem da zona de exclusão; a tabela de valor não seleciona as ações executadas). A trajetória completa está na reserva R8.</aside>
+  <aside class="notes"><b>1:00</b> Objetivo geral e escopo. A trajetória desde a qualificação está na reserva R8.</aside>
 </section>
 
-<!-- ============ 4 ============ -->
-<section class="slide" data-id="4" data-min="1.5">
+<!-- ============ 5 ============ -->
+<section class="slide" data-id="5" data-min="0.8">
+  <p class="kick">Metodologia</p>
+  <h2>Ablações e comparações controladas, em simulação</h2>
+  <div class="cols">
+    <div class="col" style="flex:1.1;justify-content:center">
+      <ul>
+        <li><b>32 pares configuração–cenário</b> × 10 repetições: 320 tentativas, 311 válidas.</li>
+        <li><b>Seis cenários:</b> <i>default</i> (padrão), <i>adverse</i> (adverso), <i>route_hazard</i> (risco na rota), <i>conflict</i> (conflito), <i>dyn_hazard</i> (risco dinâmico) e <i>conflict_marginal</i> (risco marginal).</li>
+        <li>Métricas: inspeções concluídas, afastamento mínimo ao risco, recuos, duração.</li>
+        <li>Estatística: Holm, <i>δ</i> de Cliff, IC <i>bootstrap</i>.</li>
+      </ul>
+      <p class="cap" style="text-align:left">Percepção abstraída em eventos-oráculo; localização fixa.</p>
+    </div>
+    <div class="col" style="flex:.9"><div class="fig"><img src="img/world_map_pt.png" alt="Mapa do cenário"></div></div>
+  </div>
+  <aside class="notes"><b>1:30</b> Contagem: 32 configurações, 320 tentativas, 311 válidas (302 concluídas). Dizer logo que "repetição não é amostra de instalações" (slide 14). Detalhe do censo está na reserva R3.</aside>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="slide" data-id="6" data-min="1.1">
+  <p class="kick">Hipóteses de trabalho</p>
+  <h2>Seis perguntas, cada uma amarrada a um contraste executado</h2>
+  <table style="font-size:19px;margin-top:6px">
+    <tr><th></th><th>Hipótese de trabalho</th><th>Contraste</th></tr>
+    <tr><td><b>H1</b></td><td style="text-align:left">O afastamento do risco estático vem da ponderação reativa ou da zona de exclusão?</td><td style="text-align:left">Ronda fixa × sem recuo × sem zona</td></tr>
+    <tr><td><b>H2</b></td><td style="text-align:left">Selecionar por saliência muda o desfecho em relação a selecionar por proximidade?</td><td style="text-align:left">Só a regra de seleção varia</td></tr>
+    <tr><td><b>H3</b></td><td style="text-align:left">Trocar campo com limiar e decaimento por detecção bruta muda a segurança no conflito?</td><td style="text-align:left">Heurística genérica sobre o mesmo Nav2/MPPI</td></tr>
+    <tr><td><b>H4</b></td><td style="text-align:left">Qual o custo, em inspeções e tempo, da precedência categórica de segurança?</td><td style="text-align:left">Risco marginalmente elegível</td></tr>
+    <tr><td><b>H5</b></td><td style="text-align:left">Em que difere uma tabela de valor treinada da regra que ela substitui?</td><td style="text-align:left">Baseline Q-driven</td></tr>
+    <tr><td><b>H6</b></td><td style="text-align:left">Quanto da completude de inspeção é do comportamento e quanto do critério de confirmação?</td><td style="text-align:left">Ruído e repontuamento do limiar</td></tr>
+  </table>
+  <p class="cap" style="text-align:left;margin-top:10px">Formuladas como subperguntas na tese (Cap. 1, Problema de Pesquisa).</p>
+  <aside class="notes"><b>1:12</b> As hipóteses são as seis subperguntas da tese, na ordem em que os resultados as respondem. Não anunciar o resultado aqui. H6 fica na reserva R5.</aside>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="slide" data-id="7" data-min="0.8">
   <p class="kick">Método</p>
   <h2>Arquitetura de duas camadas</h2>
   <div class="cols">
@@ -137,8 +194,8 @@
   <aside class="notes"><b>1:30</b> Apontar as setas "FSM → patrol" e "FSM → Nav2 (preempt)". A pilha é madura (ROS 2, Nav2/MPPI, Gazebo Fortress); a novidade está no que a camada reativa acrescenta e no que se mediu dela.</aside>
 </section>
 
-<!-- ============ 6 ============ -->
-<section class="slide" data-id="5" data-min="1.5">
+<!-- ============ 8 ============ -->
+<section class="slide" data-id="8" data-min="1.1">
   <p class="kick">Demonstração</p>
   <h2>Patrulha, investigação e recuo</h2>
   <div class="cols">
@@ -148,8 +205,8 @@
   <aside class="notes"><b>1:30</b> Deixar o clipe rodar em loop e narrar: ronda → Φ cruza o limiar → investiga → volta à patrulha. Antes de explicar o mecanismo, mostrar o comportamento. O vídeo é um episódio típico (3 de 3 anomalias, 1 recuo; colisão física não é medida).</aside>
 </section>
 
-<!-- ============ 5 ============ -->
-<section class="slide" data-id="6" data-min="1.5">
+<!-- ============ 9 ============ -->
+<section class="slide" data-id="9" data-min="1.1">
   <p class="kick">Método</p>
   <h2>Campo Φ, acionamento por limiar e precedência de segurança</h2>
   <div class="cols">
@@ -164,30 +221,11 @@
     </div>
     <div class="col" style="flex:1.15"><div class="fig"><img src="img/stay_alert_fsm_pt.png" alt="Máquina de estados Stay Alert"></div></div>
   </div>
-  <aside class="notes"><b>1:30</b> Os limiares 0,45/0,25 vêm do log do nó stay_alert (enter/exit). Não se toma o gradiente de Φ: não é campo potencial espacial (§4.2). O custo dessa precedência aparece no slide 10.</aside>
+  <aside class="notes"><b>1:30</b> Os limiares 0,45/0,25 vêm do log do nó stay_alert (enter/exit). Não se toma o gradiente de Φ: não é campo potencial espacial (§4.2). O custo dessa precedência aparece no slide 12.</aside>
 </section>
 
-<!-- ============ 7 ============ -->
-<section class="slide" data-id="7" data-min="1.5">
-  <p class="kick">Protocolo experimental</p>
-  <h2>Ablações e comparações controladas, em simulação</h2>
-  <div class="cols">
-    <div class="col" style="flex:1.1;justify-content:center">
-      <ul>
-        <li><b>32 pares configuração–cenário</b> × 10 repetições: 320 tentativas, 311 válidas.</li>
-        <li>Cenários: <i>default</i>, <i>adverse</i>, <i>route_hazard</i>, <i>conflict</i>, risco marginal.</li>
-        <li>Métricas: inspeções concluídas, afastamento mínimo ao risco, recuos, duração.</li>
-        <li>Estatística: Holm, <i>δ</i> de Cliff, IC <i>bootstrap</i>.</li>
-      </ul>
-      <p class="cap" style="text-align:left">Percepção abstraída em eventos-oráculo; localização fixa.</p>
-    </div>
-    <div class="col" style="flex:.9"><div class="fig"><img src="img/world_map_pt.png" alt="Mapa do cenário"></div></div>
-  </div>
-  <aside class="notes"><b>1:30</b> Contagem: 32 configurações, 320 tentativas, 311 válidas (302 concluídas). Dizer logo que "repetição não é amostra de instalações" (slide 12). Detalhe do censo está na reserva R3.</aside>
-</section>
-
-<!-- ============ 8 ============ -->
-<section class="slide" data-id="8" data-min="1.5">
+<!-- ============ 10 ============ -->
+<section class="slide" data-id="10" data-min="1.1">
   <p class="kick">Atribuição 1</p>
   <h2>O ganho de segurança no risco estático vem da zona de exclusão</h2>
   <div class="cols" style="margin-top:12px">
@@ -210,8 +248,8 @@
   <aside class="notes"><b>1:30</b> Vale para o cenário e as configurações estudadas; para risco emergente a resposta reativa acrescenta margem (Seção do risco emergente). Ausência de diferença detectável não é equivalência.</aside>
 </section>
 
-<!-- ============ 9 ============ -->
-<section class="slide" data-id="9" data-min="2">
+<!-- ============ 11 ============ -->
+<section class="slide" data-id="11" data-min="1.7">
   <p class="kick">Atribuição 2</p>
   <h2>Sem diferença detectável na seleção; disparo e persistência mudaram o desfecho</h2>
   <div class="cols" style="margin-top:10px">
@@ -227,8 +265,8 @@
   <aside class="notes"><b>2:00</b> Não falar "4 de 4 inspeções": no episódio gravado a heurística adiou a anomalia colocalizada 3 vezes por causa do risco e não a inspecionou. A margem de 2,2 m, os 4 recuos e +105 s reproduzem a tese. Sinal e persistência mudam juntos: não são separáveis com as 32 configurações.</aside>
 </section>
 
-<!-- ============ 10 ============ -->
-<section class="slide" data-id="10" data-min="1.5">
+<!-- ============ 12 ============ -->
+<section class="slide" data-id="12" data-min="1.2">
   <p class="kick">O resultado que não favorece a proposta</p>
   <h2>A precedência de segurança tem custo medido</h2>
   <div class="cols" style="margin-top:10px">
@@ -243,8 +281,8 @@
   <aside class="notes"><b>1:30</b> A janela de ~70 s de supressão e o recuo que a abre pertencem ao relógio histórico; sob o período especificado o recuo não dispara. O desfecho se repete, a causa não é a mesma. Detalhe na reserva R1.</aside>
 </section>
 
-<!-- ============ 11 ============ -->
-<section class="slide" data-id="11" data-min="1">
+<!-- ============ 13 ============ -->
+<section class="slide" data-id="13" data-min="0.9">
   <p class="kick">Aprendizado</p>
   <h2>O que aprende no sistema avaliado?</h2>
   <div class="cols" style="margin-top:14px">
@@ -260,8 +298,8 @@
   <aside class="notes"><b>1:00</b> Dizer a frase "a tabela Q não seleciona as ações" logo no início. A contribuição está na supervisão e na análise de atribuição. Contrastes exploratórios (família própria de 24 testes, Holm interno). Detalhe na reserva R6.</aside>
 </section>
 
-<!-- ============ 12 ============ -->
-<section class="slide" data-id="12" data-min="1.5">
+<!-- ============ 14 ============ -->
+<section class="slide" data-id="14" data-min="1.1">
   <p class="kick">Limites da evidência</p>
   <h2>O que os resultados não permitem afirmar</h2>
   <div class="cols" style="margin-top:12px">
@@ -277,50 +315,31 @@
   <aside class="notes"><b>1:30</b> Uma frase sobre o relógio e passar adiante; o slide R1 está pronto. Se perguntarem: houve erro, foi medido, foi corrigido, e a reexecução está no pacote.</aside>
 </section>
 
-<!-- ============ 13 ============ -->
-<section class="slide" data-id="13" data-min="1">
-  <p class="kick">Valor e continuidade</p>
-  <h2>O que isso permite decidir hoje</h2>
-  <div class="cols" style="margin-top:12px">
-    <div class="col">
-      <p class="lead" style="margin-top:0">Para projeto</p>
-      <ul style="font-size:23px">
-        <li>Qual mecanismo compra qual benefício, e a que custo.</li>
-        <li>Onde a precedência de segurança custa inspeções.</li>
-        <li>Pacote de código e dados conferível.</li>
-      </ul>
-    </div>
-    <div class="col">
-      <p class="lead" style="margin-top:0">Trabalhos futuros</p>
-      <ul style="font-size:23px">
-        <li>Percepção real e localização com incerteza.</li>
-        <li>Hardware e condições de operação.</li>
-        <li>Aprender a deferência ao risco.</li>
-      </ul>
-    </div>
-  </div>
-  <aside class="notes"><b>1:00</b> Sem prometer retorno econômico nem segurança operacional certificada: a implantação real é uma etapa própria.</aside>
-</section>
-
-<!-- ============ 14 ============ -->
-<section class="slide" data-id="14" data-min="0.5">
+<!-- ============ 15 ============ -->
+<section class="slide" data-id="15" data-min="1.1">
   <p class="kick">Conclusões</p>
   <h2>O que a tese entrega</h2>
-  <div class="cols" style="margin-top:14px">
+  <div class="cols" style="margin-top:12px">
     <div class="col" style="justify-content:center">
-      <p class="lead" style="margin:0 0 14px">Uma <b>arquitetura de supervisão</b> para inspeção e evidências que orientam o seu projeto:</p>
-      <ul>
+      <p class="lead" style="margin:0 0 10px">Uma <b>arquitetura de supervisão</b> para inspeção, e evidências que orientam o seu projeto:</p>
+      <ul style="font-size:23px">
         <li>O ganho de segurança no risco estático vem da <b>zona de exclusão</b>.</li>
         <li>Sem diferença detectável entre critérios de seleção; o conjunto <b>disparo–persistência</b> mudou o desfecho.</li>
         <li>A <b>precedência</b> tem custo medido: 3 de 4 inspeções.</li>
       </ul>
-      <p class="lead" style="margin-top:26px">Obrigado. Perguntas?</p>
     </div>
-    <div class="col" style="justify-content:flex-end;align-items:flex-end">
-      <a class="back" style="position:static;font-size:16px;padding:8px 14px" data-go="r0">Slides de reserva →</a>
+    <div class="col" style="justify-content:center">
+      <p class="lead" style="margin-top:0">Trabalhos futuros</p>
+      <ul style="font-size:22px">
+        <li>Percepção real e localização com incerteza.</li>
+        <li>Hardware e condições reais de operação.</li>
+        <li>Aprender a deferência ao risco.</li>
+      </ul>
+      <p class="lead" style="margin-top:20px">Obrigado. Perguntas?</p>
+      <a class="back" style="position:static;align-self:flex-end;font-size:16px;padding:8px 14px" data-go="r0">Slides de reserva →</a>
     </div>
   </div>
-  <aside class="notes"><b>0:30</b> Fechar na contribuição: a arquitetura e as três atribuições, já delimitadas no slide anterior. Tecla R abre o índice de reserva; Backspace volta ao slide anterior.</aside>
+  <aside class="notes"><b>1:18</b> Fechar na contribuição e nos limites já dados. Sem prometer retorno econômico nem segurança operacional certificada. Tecla R abre o índice de reserva.</aside>
 </section>
 
 <!-- ============ RESERVA ============ -->

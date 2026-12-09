@@ -164,7 +164,7 @@ def desenhar(destino):
 
     # ------------------------------------------------------ reativa: conteudo
     caixa(ax, 24, 12.5, 49, 33, LARANJA, '#ffffff', z=3)
-    texto(ax, 36.5, 30.4, r'Campo $\Phi$ — atração e repulsão', PRETO, 7.0,
+    texto(ax, 36.5, 30.4, r'Campo $\Phi$ — atração e repulsão', PRETO, 5.9,
           'bold')
     texto(ax, 36.5, 27.4, r'leitura e publicação a $1$ Hz', CINZA, 6.2)
 
@@ -182,12 +182,12 @@ def desenhar(destino):
     texto(ax, (x0 + x1b) / 2, y0 - 1.7, 'tempo', CINZA, 5.9)
 
     ax.plot([25.6], [14.7], marker='o', ms=2.8, color=VERDE, zorder=6)
-    texto(ax, 26.5, 14.7, 'decaimento: relógio DE PAREDE', VERDE, 6.1, ha='left')
+    texto(ax, 26.5, 14.7, 'decaimento: relógio DE PAREDE', VERDE, 5.6, ha='left')
 
     caixa(ax, 24, 5.5, 49, 11.3, CINZA, CINZA_C, lw=0.9, r=0.6, ls=(0, (3, 2)),
           z=3)
     texto(ax, 36.5, 9.4, r'tabela $Q(s,a)$ com termo $\eta\Phi$', CINZA, 6.6)
-    texto(ax, 36.5, 7.0, 'passiva: não atua no comportamento', CINZA, 6.1,
+    texto(ax, 36.5, 7.0, 'passiva: não atua no comportamento', CINZA, 5.5,
           it=True)
     seta(ax, [(36.5, 12.5), (36.5, 11.3)], CINZA, lw=0.9, ls=(0, (2.5, 1.6)),
          z=5, cabeca=6)
@@ -196,7 +196,7 @@ def desenhar(destino):
     texto(ax, 63.7, 30.4, 'Supervisor Stay Alert', PRETO, 7.2, 'bold')
     texto(ax, 63.7, 27.4, r'$5$ Hz · guardas em ordem', CINZA, 6.2)
     caixa(ax, 53.3, 21.2, 74.2, 25.2, LARANJA, LARANJA_C, lw=0.9, r=0.5, z=4)
-    texto(ax, 63.7, 23.2, 'precedência CATEGÓRICA', LARANJA, 6.3, 'bold')
+    texto(ax, 63.7, 23.2, 'precedência CATEGÓRICA', LARANJA, 5.7, 'bold')
     texto(ax, 63.7, 18.3, 'risco acima do limiar domina', PRETO, 6.3)
     texto(ax, 63.7, 15.8, 'qualquer atração, sem soma', PRETO, 6.3)
     seta(ax, [(49, 23.2), (52.5, 23.2)], LARANJA, lw=1.2, z=5, cabeca=6.5)
@@ -204,7 +204,7 @@ def desenhar(destino):
 
     # ---------------------------------------------------------- o ambiente
     caixa(ax, 85, 22, 99.5, 84, CINZA, '#ffffff', lw=1.0, r=1.0, z=2)
-    texto(ax, 92.2, 80.3, 'Gazebo Fortress', PRETO, 7.4, 'bold')
+    texto(ax, 92.2, 80.3, 'Gazebo Fortress', PRETO, 6.3, 'bold')
     texto(ax, 92.2, 76.9, 'mundo e robô', CINZA, 6.5)
     ax.add_patch(Circle((92.2, 55), 4.0, facecolor='#f2f2f2', edgecolor=CINZA,
                         lw=1.0, zorder=3))
@@ -216,8 +216,8 @@ def desenhar(destino):
                 [55 + 4.4 * np.sin(a), 55 + 7.2 * np.sin(a)],
                 color='#c9d9e8', lw=0.8, zorder=2)
     texto(ax, 92.2, 41.5, 'LiDAR e odometria', CINZA, 6.3)
-    texto(ax, 92.2, 33.5, r'$\mathtt{map}\!\to\!\mathtt{odom}$ fixa:', CINZA, 6.1)
-    texto(ax, 92.2, 30.4, 'deriva de localização', CINZA, 6.1)
+    texto(ax, 92.2, 33.5, r'$\mathtt{map}\!\to\!\mathtt{odom}$ fixa:', CINZA, 5.7)
+    texto(ax, 92.2, 30.4, 'deriva de localização', CINZA, 5.7)
     texto(ax, 92.2, 27.3, 'não é modelada', CINZA, 6.1)
 
     # ------------------------------------------------- setas entre as camadas
@@ -241,8 +241,8 @@ def desenhar(destino):
     # ----------------------------------------------------- ambiente: ida/volta
     seta(ax, [(75, 74), (85, 74)], AZUL, lw=1.7, cabeca=8.5)
     texto(ax, 80, 77.6, r'$\mathtt{/cmd\_vel}$', AZUL, 6.8, 'bold')
-    texto(ax, 79.8, 70.6, 'o Nav2 é o', AZUL, 5.9)
-    texto(ax, 79.8, 68.4, 'único produtor', AZUL, 5.9)
+    texto(ax, 79.6, 70.6, 'o Nav2 é o', AZUL, 5.6)
+    texto(ax, 79.6, 68.4, 'único produtor', AZUL, 5.6)
 
     seta(ax, [(92.2, 22), (92.2, 1.6), (10, 1.6), (10, 13)], CINZA, lw=1.2)
     texto(ax, 51, 2.8, 'leituras e pose do robô', CINZA, 6.2)
