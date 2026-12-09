@@ -185,8 +185,8 @@
     <div class="col" style="flex:.9;justify-content:center">
       <ul>
         <li><b>Deliberativa:</b> ronda de sensoriamento ativo sobre ROS 2 + Nav2/MPPI.</li>
-        <li><b>Reativa (Stay Alert):</b> campo Φ e máquina de estados que preempta a ronda.</li>
-        <li>Um <b>canal de keepout</b> leva o risco ao planejador.</li>
+        <li><b>Reativa (Stay Alert):</b> campo Φ (escalar de atração e repulsão) e máquina de estados que preempta a ronda.</li>
+        <li>Um <b>canal de <i>keepout</i> (zona de exclusão)</b> leva o risco ao planejador.</li>
       </ul>
     </div>
     <div class="col" style="flex:1.3"><div class="fig"><img src="img/arquitetura_pt.png" alt="Arquitetura"></div></div>
@@ -285,15 +285,27 @@
 <section class="slide" data-id="13" data-min="0.9">
   <p class="kick">Aprendizado</p>
   <h2>O que aprende no sistema avaliado?</h2>
-  <div class="cols" style="margin-top:14px">
-    <div class="col" style="justify-content:center">
-      <ul>
-        <li>O <b>método principal não é aprendido</b>: a tabela Q não seleciona as ações executadas.</li>
-        <li>O baseline <b>Q-driven</b> (movimento controlado por tabela de valor) tem a <b>mesma completude</b> e <b>mais tempo em investigação</b> nos três cenários (35,1 → 48,6 s no <i>default</i>).</li>
-        <li>Não mostra superioridade geral de regras sobre aprendizado, nem o inverso.</li>
-      </ul>
+  <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:22px;flex:1;min-height:0;margin-top:16px">
+    <div class="box alert" style="display:flex;flex-direction:column;justify-content:center;padding:20px 26px">
+      <p class="kick" style="margin:0 0 8px">Método principal</p>
+      <p style="font-size:28px;font-weight:700;color:var(--navy);margin:0 0 10px;line-height:1.2">Não é aprendido</p>
+      <p style="font-size:22px;margin:0;line-height:1.4">A tabela Q não seleciona as ações executadas: quem as seleciona são as regras da máquina de estados.</p>
     </div>
-    <div class="col" style="justify-content:center"><div class="box alert" style="font-size:22px;line-height:1.45">Aprender a <b>deferência ao risco</b> seria outra pergunta, deixada como trabalho futuro.</div></div>
+    <div class="box alert" style="display:flex;flex-direction:column;justify-content:center;padding:20px 26px">
+      <p class="kick" style="margin:0 0 8px">Baseline Q-driven</p>
+      <p style="margin:0 0 8px"><span class="big" style="font-size:44px">35,1 → 48,6 s</span></p>
+      <p style="font-size:22px;margin:0;line-height:1.4">Movimento controlado por tabela de valor: <b>mesma completude</b> e <b>mais tempo em investigação</b> nos três cenários (valores do <i>default</i>).</p>
+    </div>
+    <div class="box alert" style="display:flex;flex-direction:column;justify-content:center;padding:20px 26px">
+      <p class="kick" style="margin:0 0 8px">Leitura</p>
+      <p style="font-size:28px;font-weight:700;color:var(--navy);margin:0 0 10px;line-height:1.2">Sem superioridade geral</p>
+      <p style="font-size:22px;margin:0;line-height:1.4">Não mostra que regras superam o aprendizado, nem o inverso: compara dois desenhos específicos, neste ambiente.</p>
+    </div>
+    <div class="box alert" style="display:flex;flex-direction:column;justify-content:center;padding:20px 26px">
+      <p class="kick" style="margin:0 0 8px">Trabalho futuro</p>
+      <p style="font-size:28px;font-weight:700;color:var(--navy);margin:0 0 10px;line-height:1.2">Aprender a deferência ao risco</p>
+      <p style="font-size:22px;margin:0;line-height:1.4">Aprender quando ceder à segurança seria outra pergunta, deixada como trabalho futuro.</p>
+    </div>
   </div>
   <aside class="notes"><b>1:00</b> Dizer a frase "a tabela Q não seleciona as ações" logo no início. A contribuição está na supervisão e na análise de atribuição. Contrastes exploratórios (família própria de 24 testes, Holm interno). Detalhe na reserva R6.</aside>
 </section>
@@ -302,14 +314,26 @@
 <section class="slide" data-id="14" data-min="1.1">
   <p class="kick">Limites da evidência</p>
   <h2>O que os resultados não permitem afirmar</h2>
-  <div class="cols" style="margin-top:12px">
-    <div class="col" style="justify-content:center">
-      <ul style="font-size:23px">
-        <li><b>Simulação</b>, percepção por eventos-oráculo, localização fixa.</li>
-        <li><b>Repetibilidade</b>, não amostra de instalações: dez repetições do mesmo arranjo.</li>
-        <li><b>Zero entradas</b> na região de contato: limite superior de 95% entre 25,9% e 31,2%. Não é garantia de segurança.</li>
-        <li><b>Relógio da implementação:</b> período realizado de ~1,6 s onde a especificação pede 1 s; três configurações reexecutadas, vinte e nove não.</li>
-      </ul>
+  <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:22px;flex:1;min-height:0;margin-top:16px">
+    <div class="box alert" style="display:flex;flex-direction:column;justify-content:center;padding:20px 26px">
+      <p class="kick" style="margin:0 0 8px">Limite 1</p>
+      <p style="font-size:28px;font-weight:700;color:var(--navy);margin:0 0 10px;line-height:1.2">Simulação</p>
+      <p style="font-size:22px;margin:0;line-height:1.4">Percepção por eventos-oráculo e localização fixa. Os resultados falam da decisão, não do robô real.</p>
+    </div>
+    <div class="box alert" style="display:flex;flex-direction:column;justify-content:center;padding:20px 26px">
+      <p class="kick" style="margin:0 0 8px">Limite 2</p>
+      <p style="font-size:28px;font-weight:700;color:var(--navy);margin:0 0 10px;line-height:1.2">Repetibilidade</p>
+      <p style="font-size:22px;margin:0;line-height:1.4">Dez repetições do mesmo arranjo: não é amostra de instalações.</p>
+    </div>
+    <div class="box alert" style="display:flex;flex-direction:column;justify-content:center;padding:20px 26px">
+      <p class="kick" style="margin:0 0 8px">Limite 3</p>
+      <p style="font-size:28px;font-weight:700;color:var(--navy);margin:0 0 10px;line-height:1.2">Zero entradas no contato</p>
+      <p style="font-size:22px;margin:0;line-height:1.4">Limite superior de 95% entre 25,9% e 31,2%. Não é garantia de segurança.</p>
+    </div>
+    <div class="box alert" style="display:flex;flex-direction:column;justify-content:center;padding:20px 26px">
+      <p class="kick" style="margin:0 0 8px">Limite 4</p>
+      <p style="font-size:28px;font-weight:700;color:var(--navy);margin:0 0 10px;line-height:1.2">Relógio da implementação</p>
+      <p style="font-size:22px;margin:0;line-height:1.4">Período realizado de ~1,6 s onde a especificação pede 1 s. Três configurações reexecutadas, vinte e nove não.</p>
     </div>
   </div>
   <aside class="notes"><b>1:30</b> Uma frase sobre o relógio e passar adiante; o slide R1 está pronto. Se perguntarem: houve erro, foi medido, foi corrigido, e a reexecução está no pacote.</aside>
@@ -335,8 +359,6 @@
         <li>Hardware e condições reais de operação.</li>
         <li>Aprender a deferência ao risco.</li>
       </ul>
-      <p class="lead" style="margin-top:20px">Obrigado. Perguntas?</p>
-      <a class="back" style="position:static;align-self:flex-end;font-size:16px;padding:8px 14px" data-go="r0">Slides de reserva →</a>
     </div>
   </div>
   <aside class="notes"><b>1:18</b> Fechar na contribuição e nos limites já dados. Sem prometer retorno econômico nem segurança operacional certificada. Tecla R abre o índice de reserva.</aside>
