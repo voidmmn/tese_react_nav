@@ -31,7 +31,6 @@ O aprendizado por reforço é um paradigma onde um agente aprende a tomar decis�
 \end{figure}
 
 
-\subsubsection{Elementos Fundamentais}
 
 O framework do aprendizado por reforço é composto por cinco elementos
 \cite{Sutton2018}. O \emph{agente} é a entidade que decide e aprende, um robô autônomo
@@ -42,7 +41,6 @@ subestação. O \emph{estado} $s \in S$ representa a situação corrente de ambo
 executada. Toda a dificuldade do paradigma está nesse último elemento, porque um escalar
 por passo é um canal estreito para comunicar o que se quer de um comportamento.
 
-\subsubsection{Processo de Decisão de Markov}
 
 O aprendizado por reforço é frequentemente formalizado como um Processo de Decisão de Markov (MDP), definido pela tupla $(S, A, P, R, \gamma)$ \cite{Puterman2014}:
 
@@ -56,7 +54,6 @@ O aprendizado por reforço é frequentemente formalizado como um Processo de Dec
 
 A propriedade de Markov estabelece que o próximo estado e a recompensa dependem apenas do estado atual e da ação tomada, não da história completa de estados e ações anteriores.
 
-\subsubsection{Política e Função Valor}
 
 O objetivo do agente é aprender uma política ótima $\pi^*: S \rightarrow A$ que maximize a recompensa cumulativa esperada. A política $\pi$ mapeia estados para ações (ou distribuições de probabilidade sobre ações) \cite{Sutton2018}.
 
@@ -87,7 +84,6 @@ decidir uma ação sem conhecer a dinâmica do ambiente.
 
 O Q-Learning é um dos algoritmos mais fundamentais e amplamente utilizados no aprendizado por reforço, especialmente em aplicações robóticas \cite{Watkins1992}.
 
-\subsubsection{Q-Learning Clássico}
 
 O Q-Learning é um algoritmo livre de modelo (\textit{model-free}) que aprende diretamente a função valor ótima $Q^*$ sem necessidade de conhecer a dinâmica do ambiente \cite{Watkins1992}.
 
@@ -129,7 +125,6 @@ atualização sem alterar a identidade que ela persegue.
 
 Uma característica importante do Q-Learning é o dilema exploração-explotação: o agente precisa balancear entre explorar novas ações (para descobrir melhores estratégias) e explotar o conhecimento atual (para maximizar recompensas). A estratégia $\epsilon$-greedy é comumente utilizada, onde com probabilidade $\epsilon$, escolhe-se uma ação aleatória (exploração); caso contrário, escolhe-se a ação com maior valor Q (explotação).
 
-\subsubsection{Variantes do Q-Learning}
 
 \paragraph{SARSA}
 
@@ -226,7 +221,6 @@ dessa segunda espécie.
 
 O aprendizado por reforço tem sido aplicado em robótica autônoma sobretudo em percepção, navegação e manipulação \cite{Kober2013}.
 
-\subsubsection{Navegação Autônoma}
 
 A navegação autônoma é uma das aplicações mais relevantes do aprendizado por reforço em robótica, especialmente em ambientes dinâmicos e não estruturados como subestações elétricas \cite{Faria2002}.
 
@@ -253,7 +247,6 @@ controle reativo de baixo nível \cite{Kulkarni2016}, e é a essa terceira famí
 arquitetura desta tese se filia, com a diferença de que a camada de alto nível aqui não
 é aprendida.
 
-\subsubsection{Inspeção Autônoma}
 
 %% Reescrito em 13/11/2026 (auditoria bibliografica): a referencia anterior desta
 %% frase nao foi localizada em nenhuma base. A alegacao de aplicacao bem-sucedida de
@@ -273,9 +266,8 @@ da missão, a segunda durante, e a terceira ao longo de missões sucessivas.
 %% Reescrito em 15/11/2026. A frase abria por "Apesar de seu potencial" e terminava em
 %% dois-pontos, mas o que vinha depois era um \subsubsection: os dois-pontos nao
 %% anunciavam nada. As tres restricoes nomeadas sao exatamente as tres subsecoes.
-A transposição do aprendizado por reforço de jogos e de ambientes de teste simulados para o robô físico esbarra em três restrições operacionais \cite{Kober2013, Arulkumaran2017DeepRL}, tratadas nas três subseções seguintes.
+A transposição do aprendizado por reforço de jogos e de ambientes de teste simulados para o robô físico esbarra em três restrições operacionais \cite{Kober2013, Arulkumaran2017DeepRL}, tratadas a seguir.
 
-\subsubsection{Eficiência de Amostra}
 
 O aprendizado por reforço frequentemente requer um grande número de interações com o
 ambiente para aprender políticas eficazes, o que é impraticável em robótica real pelo
@@ -286,7 +278,6 @@ humanas ou de outro sistema troca-as pela qualidade do que se demonstrou; e reut
 conhecimento de tarefas anteriores troca-as pela semelhança entre as tarefas, que precisa
 ser verdadeira.
 
-\subsubsection{Exploração Segura}
 
 Em robótica, a exploração aleatória pode levar a comportamentos que danificam o robô ou o
 ambiente, e os métodos de exploração segura diferem em onde colocam a restrição. A
@@ -297,7 +288,6 @@ colocam no critério otimizado, que passa a penalizar explicitamente a cauda rui
 da média. Nesta tese a restrição está em outro lugar ainda: fora da política, numa regra
 de precedência que o aprendizado não pode negociar.
 
-\subsubsection{Generalização e Transferência}
 
 Políticas aprendidas em um ambiente ou configuração específica frequentemente não
 generalizam para novos, e os três obstáculos reconhecidos são de naturezas distintas. A
@@ -309,9 +299,8 @@ simulação parecer uma garantia de campo.
 
 \subsection{Integração com Outros Paradigmas}
 
-Para superar as limitações do aprendizado por reforço puro, abordagens híbridas que integram outros paradigmas têm sido propostas \cite{Kober2013}:
+Para superar as limitações do aprendizado por reforço puro, abordagens híbridas que integram outros paradigmas têm sido propostas \cite{Kober2013}, com o controle clássico ou com o planejamento simbólico.
 
-\subsubsection{Integração com Controle Clássico}
 
 A combinação de aprendizado por reforço com controle clássico admite três arranjos, que
 diferem em qual dos dois tem a palavra final. Modelos aprendidos podem alimentar
@@ -322,7 +311,6 @@ críticas de segurança ao controlador clássico e deixar à política aprendida
 otimização de desempenho, que é a divisão de responsabilidade mais próxima da adotada no
 Capítulo~\ref{cap:proposta}.
 
-\subsubsection{Integração com Planejamento Simbólico}
 
 A integração de aprendizado por reforço com planejamento simbólico atende a tarefas de
 longo prazo por três vias. Hierarquias de abstração reservam o alto nível ao planejamento

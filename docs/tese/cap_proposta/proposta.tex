@@ -11,18 +11,14 @@ e avaliado, cujos resultados são relatados no Capítulo~\ref{cap:resultados}.
 Convém delimitar, antes da descrição técnica, o que esta arquitetura se propõe a
 resolver e o que deliberadamente deixa de fora.
 
-\subsection{O Problema Atacado}
-
 Robôs de inspeção de subestações tipicamente seguem uma patrulha fixa, sem adaptar o
 percurso ao que percebem. Um controlador puramente reativo, no extremo oposto,
 responde apenas a estímulos já dentro do alcance sensorial: e, portanto, nada
 garante que os sensores cheguem aonde os eventos ocorrem. A arquitetura proposta faz
 a ponte entre esses dois regimes.
 
-\subsection{Aspectos Não Abordados}
 \label{sec:prop-nao-abordado}
-
-A percepção é abstraída em \emph{eventos}: modalidade, intensidade e posição,
+O que fica deliberadamente de fora começa pela percepção, abstraída em \emph{eventos}: modalidade, intensidade e posição,
 fornecidos sem incerteza associada. Trata-se de simplificação deliberada e
 delimitada, apropriada a uma contribuição \emph{algorítmica}: ela isola o
 comportamento de navegação e decisão do problema (ortogonal) de percepção e mantém a
@@ -512,8 +508,6 @@ Esta seção fixa o que falta para reimplementar o supervisor sem inferir regras
 estado inicial, a ordem das operações, as taxas e os relógios, o vínculo entre valor
 retido e identidade de evento, o ciclo de vida de um alvo e o comportamento nos casos
 difíceis. Os rastros ao final são extraídos de \textit{logs} de execuções reais.
-
-\subsection{Inicialização}
 
 Ao subir, o supervisor assume modo \textsc{Patrol}; ambos os acumuladores são nulos
 ($h=0$, $a=0$, logo $\Phi=0$); nenhuma pose de inspeção ou de recuo está recebida (as

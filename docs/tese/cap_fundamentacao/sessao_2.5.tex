@@ -29,7 +29,6 @@ A \autoref{fig:paradigmas_navegacao} mostra como a navegação robótica pode se
 \end{figure}
 
 
-\subsubsection{Navegação Deliberativa}
 
 A navegação deliberativa segue o paradigma \textit{Sense-Plan-Act}, em que o robô
 percebe o ambiente, constrói um modelo interno, planeja uma trajetória completa e só
@@ -39,7 +38,6 @@ em mapas detalhados, o planejamento global de trajetórias inteiras e a busca de
 sensibilidade a incerteza: o plano vale o quanto vale o modelo que o gerou, e um modelo
 discrepante produz um plano inexecutável sem que nada no plano o denuncie.
 
-\subsubsection{Navegação Reativa}
 
 Em contraste, a navegação reativa baseia-se no paradigma \textit{Sense-Act} e elimina a
 fase explícita de planejamento \cite{Brooks1986, Arkin1998}. O robô responde diretamente
@@ -49,7 +47,6 @@ incerteza, já que não há modelo a ficar obsoleto. Em troca, a solução pode 
 ou travar num mínimo local, porque decidir sem horizonte é decidir sem saber para onde a
 decisão leva.
 
-\subsubsection{Navegação Híbrida}
 \label{sec:fund-navhibrida}
 
 A navegação híbrida combina elementos das abordagens deliberativa e reativa
@@ -65,7 +62,6 @@ Exemplos incluem a arquitetura 3T \cite{Bonasso1997}, AuRA \cite{Arkin1987} e Sa
 
 A navegação baseada em comportamentos é uma abordagem reativa que organiza o controle do robô em módulos comportamentais simples e independentes \cite{Arkin1998, Brooks1986}.
 
-\subsubsection{Arquitetura de Subsunção}
 
 A Arquitetura de Subsunção, proposta por Rodney Brooks \cite{Brooks1986}, organiza os
 comportamentos em camadas hierárquicas, nas quais as de nível superior podem suprimir ou
@@ -77,7 +73,6 @@ Capítulo~\ref{cap:proposta} é, em essência, uma supressão nesse sentido.
 
 Uma implementação típica inclui comportamentos como evitar obstáculos (nível básico), vagar, explorar, construir mapas e identificar objetos (níveis superiores) \cite{Brooks1986}.
 
-\subsubsection{Esquemas Motores}
 
 A abordagem de Esquemas Motores, proposta por Ronald Arkin \cite{Arkin1989}, funde
 comportamentos por soma vetorial. Cada comportamento é representado como um vetor, todos
@@ -98,7 +93,6 @@ onde $\vec{v}$ é o vetor resultante, $\vec{v_i}$ é o vetor gerado pelo comport
 %% estados finitos (6 ocorrencias do termo nos Capitulos 4 a 7) e o capitulo nao tinha
 %% onde o leitor aprendesse o que isso significa. Subsuncao e vizinha, nao a mesma
 %% coisa: numa, a precedencia e por camada permanente; na outra, por estado corrente.
-\subsubsection{Arbitragem por Máquina de Estados}
 \label{sec:fund-fsm}
 
 Tanto a subsunção quanto os esquemas motores arbitram entre comportamentos que estão
@@ -124,7 +118,6 @@ guardas consultam o campo escalar da seção anterior.
 
 O método de Campos Potenciais, introduzido por Oussama Khatib \cite{Khatib1986}, representa o ambiente como um campo de forças, onde o robô é atraído pelo objetivo e repelido por obstáculos.
 
-\subsubsection{Princípios Fundamentais}
 
 No método de Campos Potenciais, o robô é tratado como uma partícula sob influência de um campo potencial artificial $U(q)$, que é a soma de um potencial atrativo $U_{att}(q)$ gerado pelo objetivo e potenciais repulsivos $U_{rep}(q)$ gerados pelos obstáculos \cite{Khatib1986, Siegwart2011}:
 
@@ -156,7 +149,6 @@ U_{rep}(q) =
 
 onde $\eta$ é um fator de escala, $\rho(q)$ é a distância ao obstáculo mais próximo e $\rho_0$ é a distância de influência do obstáculo \cite{Khatib1986, Siegwart2011}.
 
-\subsubsection{Limitações e Extensões}
 
 O cálculo do gradiente é local, o que torna o método barato e também cego ao que está
 além da vizinhança imediata. Daí vêm as duas primeiras de quatro limitações conhecidas
@@ -170,7 +162,6 @@ executa o campo.
 
 Diversas extensões foram propostas para superar estas limitações, incluindo Campos Potenciais Harmônicos \cite{Connolly1990}, combinação com navegação em grafo \cite{Barraquand1992}, e abordagens evolutivas \cite{Vadakkepat2000}.
 
-\subsubsection{Aplicações em Robótica Móvel}
 
 O método de Campos Potenciais tem sido aplicado em domínios de dimensionalidade distinta
 \cite{Siegwart2011, Arkin1998}: robôs móveis terrestres em ambientes internos e externos,
@@ -338,7 +329,6 @@ Seção~\ref{sec:prop-stayalert} se vale.
 
 A navegação reativa em robótica móvel, especialmente para aplicações em subestações elétricas, enfrenta diversos desafios e apresenta tendências emergentes \cite{Cadena2016, Lactec2022, Iberdrola2022}.
 
-\subsubsection{Desafios Atuais}
 
 Quatro desafios são recorrentes nessa literatura. A robustez à interferência
 eletromagnética exige que sensores e algoritmos de navegação continuem funcionando sob
@@ -348,7 +338,6 @@ responde a mudança de iluminação, de clima e da própria configuração da su
 segurança exige evitar colisão com equipamento crítico e manter distância de afastamento,
 que é o desafio sobre o qual esta tese produz medida.
 
-\subsubsection{Tendências Emergentes}
 
 Quatro tendências emergentes acompanham esses desafios. A navegação \emph{semântica}
 incorpora o significado e a função dos objetos à decisão, em vez de tratá-los como
