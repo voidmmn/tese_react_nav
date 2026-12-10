@@ -224,6 +224,33 @@ destinam-se a impedir que ela produza disparos repetidos: a histerese, com limia
 distintos de entrada e saída (Seção~\ref{sec:prop-stayalert}), e o compromisso, pois
 uma vez comprometido um evento ele não é reselecionado até o fim do episódio.
 
+A intensidade ponderada pela modalidade, $c_e=w_m\,i_e$, é o que esta tese chama de
+\emph{saliência} do evento, e ela cumpre três papéis distintos na arquitetura, que
+convém separar desde já porque os resultados os tratam de modo diferente. O primeiro é
+decidir \emph{se} o robô reage: um evento só entra no campo quando sua saliência
+supera o limiar da própria modalidade, de modo que uma leitura fraca, distante ou
+espúria é descartada antes de chegar a qualquer canal. O segundo é decidir \emph{por
+quanto tempo} a reação se sustenta: é a magnitude retida em $h$ ou em $a$ que decai
+período a período, e uma saliência maior mantém o canal aberto por mais tempo. O
+terceiro, e só ele, é decidir \emph{qual} anomalia atender quando várias competem no
+alcance. Um supervisor sem saliência --- que reage a qualquer detecção e esquece o
+evento assim que ele sai do alcance --- perde os dois primeiros papéis, e é
+exatamente esse o contraste da heurística genérica na Seção~\ref{sec:res-heu}. A
+variante que troca apenas o critério de escolha do alvo testa somente o terceiro.
+
+Um exemplo de pátio torna a distinção concreta. Uma chave seccionadora com ponto
+quente, vista pela câmera térmica, gera um evento de atração de saliência alta; um
+reflexo térmico passageiro numa estrutura metálica gera um evento de saliência baixa;
+e uma poça de óleo isolante ao pé da mesma chave gera um evento de risco. O reflexo
+fica abaixo do limiar e não provoca desvio algum (primeiro papel). O ponto quente
+cruza o limiar e, se a câmera o perde por um instante atrás de um isolador, o valor
+retido em $a$ sustenta a investigação em vez de abandoná-la (segundo papel). Se houver
+duas chaves aquecidas no alcance, a mais quente é atendida primeiro (terceiro papel).
+E a poça, por estar acima do limiar de risco, governa o campo enquanto estiver no
+alcance, por mais saliente que seja o ponto quente: o robô recua e a inspeção da chave
+fica adiada, e não esquecida, até que o canal de risco decaia
+(Seção~\ref{sec:prop-falso-positivo}).
+
 \subsection{Canais com Memória e Precedência Categórica}
 
 Cada modalidade possui um peso $w_m$ (com $w_{\text{risco}}<0$, para repulsão) e um
@@ -931,6 +958,49 @@ travamento da zona de exclusão e a entrega são eventos \emph{distintos}: o tra
 ocorre na primeira detecção dentro do raio de projeção, acionado por detecção; a entrega
 --- e portanto a supressão --- ocorre na entrada em \textsc{Avoid}, e somente onde o
 canal de exclusão está habilitado.
+
+\subsection{Falsos Positivos: O Que Acontece e o Que Limita o Custo}
+\label{sec:prop-falso-positivo}
+
+A avaliação desta tese não injeta eventos espúrios (Seção~\ref{sec:prop-nao-abordado}),
+mas a arquitetura tem resposta definida para eles, e convém dizê-la com o exemplo do
+pátio usado na Seção~\ref{sec:prop-campo}: uma chave seccionadora, um ponto quente
+nela e uma poça de óleo ao seu pé.
+
+Suponha-se primeiro que o ponto quente seja falso, por exemplo um reflexo do sol
+numa superfície metálica lido como anomalia térmica. Se a sua saliência ficar abaixo
+do limiar da modalidade, nada acontece: o evento não entra no campo. Se ficar acima,
+o robô entra em \textsc{Investigate}, deixa a ronda, vai até a pose de inspeção e
+permanece ali por $t_{\text{dwell}}=3$~s. O custo é um desvio, e ele é limitado por
+construção de três maneiras. O episódio termina por sucesso, por falha de navegação
+ou pelo orçamento $t_{\max}=40$~s, e nas três saídas a ronda é retomada do ponto em
+que foi pausada. Encerrado o episódio, o alvo deixa de ser publicado à camada reativa
+(Tabela~\ref{tab:prop-ciclo}), de modo que o mesmo falso positivo não volta a ser
+oferecido a cada passagem; o valor ainda retido pode provocar um redisparo enquanto
+não decai, e esse é o caso que o orçamento de tempo limita. Se o reflexo desaparece,
+o valor retido decai e o campo volta a zero sem intervenção. Num
+sistema real, o desvio teria ainda um efeito útil: a permanência na pose de
+inspeção é o momento em que um sensor dedicado confirmaria ou descartaria a
+anomalia.
+
+Suponha-se agora que a poça seja falsa, por exemplo uma sombra lida como risco. O
+custo é maior, e é bom não escondê-lo. Acima do limiar de risco, o robô recua até a
+pose de recuo, e o período refratário $t_{\text{ref}}=8$~s impede um novo recuo
+imediato. Onde a zona de exclusão está habilitada, a posição percebida da falsa poça
+fica travada no \textit{costmap} pelo resto da missão: o planejador passa a contornar
+uma região que não oferece perigo, o que alonga a rota e pode adiar a inspeção da
+chave ao lado, exatamente como no cenário de risco marginal
+(Seção~\ref{sec:res-custo-precedencia}). A precedência categórica faz o sistema errar
+para o lado seguro: um falso risco custa tempo e, no pior caso, uma inspeção; um
+falso negativo de risco é que custaria segurança, e é contra esse que a arquitetura
+foi desenhada.
+
+O que limita a sensibilidade a falsos positivos são, portanto, os mesmos mecanismos
+que os resultados avaliam: o limiar de elegibilidade de cada modalidade, a histerese
+entre os limiares de entrada e de saída, o compromisso com o alvo, o orçamento de
+tempo e o decaimento. O que \emph{não} foi medido é a taxa de falsos alarmes de um
+detector real e o tempo de retomada da inspeção depois deles; a
+Seção~\ref{sec:conc-futuro} registra esse ensaio como trabalho futuro.
 
 \subsection{A Descontinuidade na Borda do Alcance}
 

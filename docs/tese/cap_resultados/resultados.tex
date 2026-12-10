@@ -433,6 +433,18 @@ $239{,}9$~s na térmica; $387{,}6$ contra $283{,}1$~s na acústica). Para o HEU-
 novamente, nenhuma diferença em relação à camada proposta foi detectada em qualquer
 desfecho relatado.
 
+Os dois contrastes, lidos juntos, dizem onde a saliência importa e onde não. O
+HEU-sel troca só o \emph{terceiro} papel da saliência, a escolha entre anomalias
+concorrentes (Seção~\ref{sec:prop-campo}), e não produziu diferença detectável no
+cenário padrão nem no de conflito: nos arranjos testados, a ordem de atendimento não muda o desfecho. O
+HEU retira os dois \emph{primeiros} papéis, o filtro por limiar e a persistência da
+magnitude retida, e é aí que o desfecho muda, com o afastamento caindo à metade no
+conflito. O resultado nulo, portanto, não diz que a saliência é dispensável; diz que,
+nestes cenários, o seu valor está em decidir \emph{se} e \emph{por quanto tempo} o
+robô reage, e não em ordenar os alvos. Com a ressalva já registrada de que limiar e
+persistência variam juntos entre o HEU e a camada proposta
+(Seção~\ref{sec:res-ameacas}).
+
 \paragraph*{Exploratório, cenário \texttt{adverse}.}
 As três configurações alcançaram mediana de cinco anomalias inspecionadas, com
 contagens por execução entre quatro e cinco (proposta $9/10$ execuções com cinco,
@@ -551,6 +563,53 @@ leitura: a manipulação \emph{encurta} a persistência em vez de removê-la, e 
 executada no cenário \texttt{default}, não no de conflito. Ela sustenta que a
 persistência participa onde é consultada; não quantifica que fração do efeito no
 cenário de conflito lhe pertence.
+
+\paragraph*{Limiar e memória: o que cada contraste isola.} Como a chave entre HEU e
+HEU-sel agrupa limiar e memória, convém reunir aqui o que o restante da tese consegue
+separar. Três limiares distintos atuam no sistema, e é fácil confundi-los: o limiar de
+\emph{elegibilidade} de cada modalidade, $\theta_m$, que decide se uma leitura entra
+no campo; os limiares de \emph{entrada e saída} do supervisor, $\theta_{\text{in}}$ e
+$\theta_{\text{out}}$, que decidem quando um modo começa e termina; e a
+\emph{distância de confirmação}, que não atua no comportamento e só credita a
+inspeção. A memória, por sua vez, é o decaimento dos valores retidos em $h$ e $a$. A
+Tabela~\ref{tab:res-isola} indica qual contraste varia cada um com os demais fixos.
+
+\begin{table}[htb]
+\centering
+\caption{O que cada contraste varia, mantendo o resto fixo. Os efeitos de limiar foram
+medidos com a memória intacta; o de memória, com os limiares intactos; o contraste
+contra a heurística genérica varia os dois juntos.}
+\label{tab:res-isola}
+\footnotesize
+\begin{tabular}{p{0.30\textwidth}p{0.22\textwidth}p{0.38\textwidth}}
+\hline
+\textbf{Contraste} & \textbf{O que varia} & \textbf{O que se observou}\\
+\hline
+Varredura de $\theta_{\mathcal{H}}$ (Seção~\ref{sec:res-sens-limiar}) &
+limiar de elegibilidade do risco &
+$0{,}40$ degrada o afastamento ($4{,}83\rightarrow3{,}78$~m); $0{,}20$ sem diferença\\
+\hline
+Largura e posição da histerese (Seção~\ref{sec:res-histerese}) &
+limiares de entrada e saída &
+largura sem efeito detectável; deslocar a entrada dobra os desvios de rota\\
+\hline
+Período do decaimento (Seção~\ref{sec:res-relogio-consistente}) &
+persistência da memória &
+encurta o tempo em investigação no braço que consulta o campo; sem efeito no que não
+consulta\\
+\hline
+HEU contra a camada proposta (esta seção) &
+limiar \emph{e} memória, juntos &
+no conflito, afastamento $4{,}84\rightarrow2{,}23$~m e recuos $1\rightarrow4$\\
+\hline
+\end{tabular}
+\end{table}
+
+A leitura conjunta é que limiar e memória têm, cada um, efeito próprio medido, mas a
+\emph{parcela} de cada um no efeito do conflito não está quantificada. Isolá-la
+exigiria uma variante que dispare por limiar sem reter o valor, ou que retenha o
+valor e dispare por detecção bruta. Essa variante não foi executada, e a
+Seção~\ref{sec:conc-futuro} a registra como o próximo contraste a rodar.
 
 %% Secao escrita em 13/11/2026, a partir da bateria qdriven de 12/11/2026
 %% (QDRVd/QDRVc/QDRVa, 10 execucoes cada, 30/30 COMPLETE, zero timeouts).
@@ -714,6 +773,25 @@ contribua para a margem sob outras parametrizações. A afirmação é de explic
 suficiente nas configurações rodadas, não de exclusão causal do mecanismo. A atribuição da
 Seção~\ref{sec:res-ablacao}, que envolve a zona de exclusão, refere-se ao cenário de
 risco \emph{sobre a rota} e não é reforçada nem contestada por este contraste.
+
+\paragraph*{O que este contraste estabelece} Dentro das condições rodadas, o
+resultado é claro e merece ser dito sem rodeios: a máquina de estados com disparo por
+limiar \emph{superou} a política aprendida. Nos três cenários, as duas chegaram à
+mesma completude de inspeção e a margens de segurança que diferem em menos de $0{,}15$~m, mas a política aprendida
+gastou mais tempo em investigação em todos eles ($35{,}1$ contra $48{,}6$~s no cenário
+padrão) e, no cenário adverso, alongou a missão em $26\%$. A regra determinística
+entrega, além disso, o que a política tabular não entrega: decisões verificáveis por
+inspeção do código, que um engenheiro consegue auditar antes de levar o robô a uma
+instalação energizada. Para a arquitetura avaliada, portanto, a arbitragem por regra
+é a escolha recomendada. Isso não diminui o papel do aprendizado na evolução da
+arquitetura. A própria estrutura de duas camadas lhe reserva lugar: a tabela de valor
+já roda em paralelo, passiva, e uma política aprendida pode assumir a escolha entre
+anomalias, ou o ajuste dos limiares a cada instalação, sem tocar na precedência de
+segurança, que permanece regra. Aprender \emph{quando} ceder à segurança, e não apenas
+como se mover, é o passo seguinte natural (Seção~\ref{sec:conc-futuro}). Por ser este
+um contraste exploratório, com família própria de testes, a afirmação vale para os
+cenários e a política testados, e não como superioridade geral de regras sobre
+aprendizado.
 
 \paragraph*{O que este contraste não estabelece} A tabela $Q$ foi treinada em um
 simulador cinemático rápido, que representa posição e evento mas não a geometria dos
