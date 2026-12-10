@@ -7,7 +7,7 @@
 %% no determinismo de temporizacao, que e o ponto desta secao com consequencia
 %% no restante do trabalho: um temporizador em tempo simulado chamando codigo
 %% que consulta o relogio de parede, conforme a Secao de relogios do Cap. 4.
-\section{Sistemas Robóticos e ROS/ROS2}
+\section{Sistemas Robóticos e \acs{ROS}/ROS~2}
 
 Um robô autônomo coordena dezenas de processos que leem sensores, estimam estado e comandam atuadores em taxas distintas, e é o \textit{middleware} que define como esses processos trocam dados e como o tempo é contado entre eles. Esta seção trata do \ac{ROS} e de sua segunda versão, sobre os quais a implementação avaliada nesta tese foi construída.
 
@@ -36,7 +36,7 @@ duas, tipicamente em camadas, e é a família a que pertence a proposta do
 Capítulo~\ref{cap:proposta}.
 
 Fora desse eixo está a arquitetura \emph{baseada em componentes}, que organiza o sistema
-em módulos reutilizáveis com interfaces bem definidas e fundamenta o ROS
+em módulos reutilizáveis com interfaces bem definidas e fundamenta o \ac{ROS}
 \cite{Brugali2009ComponentI}. Ela não é uma forma de encadear percepção e ação, e por
 isso não figura na comparação da figura: é ortogonal às outras três, e um sistema
 deliberativo, reativo ou híbrido pode ser construído sobre ela indiferentemente.
@@ -65,27 +65,27 @@ Os principais desafios arquiteturais incluem heterogeneidade de componentes, dis
     Capítulo~\ref{cap:proposta} segue esse paradigma em um sentido mais restrito, que
     convém fixar desde já: a camada reativa \emph{preempta a decisão} da patrulha sobre
     qual meta perseguir, mas não contorna o planejamento nem o controle de movimento ---
-    ela envia metas ao Nav2, que permanece o único produtor de comandos de velocidade.}
+    ela envia metas ao \acs{Nav2}, que permanece o único produtor de comandos de velocidade.}
     \legend{Fonte: Adaptado de \citeonline{Kortenkamp2016} e
     \citeonline{Brugali2009ComponentI}.}
     \label{fig:arquiteturas_roboticas}
 \end{figure}
 
 
-\subsection{Introdução ao ROS e ROS2}
+\subsection{Introdução ao \acs{ROS} e \acs{ROS}~2}
 
-O Robot Operating System (ROS) surgiu como uma resposta aos desafios arquiteturais dos sistemas robóticos, oferecendo um framework flexível e ferramentas para o desenvolvimento de software robótico \cite{Quigley2009}.
-
-
-Contrariamente ao que o nome sugere, o ROS não é um sistema operacional no sentido tradicional, mas sim um middleware que fornece serviços de comunicação, abstração de hardware, gerenciamento de pacotes e ferramentas para desenvolvimento de aplicações robóticas \cite{Quigley2009, Joseph2018}.
-
-Os principais objetivos do ROS incluem abstração de hardware, computação distribuída, reutilização de código, ferramentas para testes e depuração, e criação de um ecossistema de software para a comunidade robótica \cite{Quigley2009}.
+O Robot Operating System (\acs{ROS})\acused{ROS} surgiu como uma resposta aos desafios arquiteturais dos sistemas robóticos, oferecendo um framework flexível e ferramentas para o desenvolvimento de software robótico \cite{Quigley2009}.
 
 
-Apesar do sucesso do ROS, limitações em seu design original levaram ao desenvolvimento do ROS2, uma reimplementação completa que visa abordar essas limitações e adaptar-se às novas tendências em robótica \cite{Macenski2022}.
+Contrariamente ao que o nome sugere, o \ac{ROS} não é um sistema operacional no sentido tradicional, mas sim um middleware que fornece serviços de comunicação, abstração de hardware, gerenciamento de pacotes e ferramentas para desenvolvimento de aplicações robóticas \cite{Quigley2009, Joseph2018}.
 
-As motivações declaradas para o desenvolvimento do ROS2
-\cite{Macenski2022, ROS2Design2024} dividem-se entre garantias que o ROS original não
+Os principais objetivos do \ac{ROS} incluem abstração de hardware, computação distribuída, reutilização de código, ferramentas para testes e depuração, e criação de um ecossistema de software para a comunidade robótica \cite{Quigley2009}.
+
+
+Apesar do sucesso do \ac{ROS}, limitações em seu design original levaram ao desenvolvimento do \ac{ROS}~2, uma reimplementação completa que visa abordar essas limitações e adaptar-se às novas tendências em robótica \cite{Macenski2022}.
+
+As motivações declaradas para o desenvolvimento do \ac{ROS}~2
+\cite{Macenski2022, ROS2Design2024} dividem-se entre garantias que o \ac{ROS} original não
 dava e contextos que ele não atendia. Do primeiro grupo são o suporte a tempo real, os
 mecanismos de segurança de autenticação, autorização e criptografia, a robustez em redes
 não ideais e a confiabilidade exigida por aplicação industrial. Do segundo, a otimização
@@ -94,14 +94,14 @@ múltiplos robôs. A primeira dessas garantias é a que importa ao Capítulo~\re
 e a Seção~\ref{sec:prop-relogios} mostra que tê-la disponível não equivale a tê-la
 usada corretamente.
 
-\subsection{Arquitetura e Componentes do ROS/ROS2}
+\subsection{Arquitetura e Componentes do \acs{ROS}/ROS~2}
 
-Tanto o ROS quanto o ROS2 seguem uma arquitetura baseada em componentes, com alguns conceitos fundamentais compartilhados, embora com implementações diferentes \cite{Quigley2009, Macenski2022}.
+Tanto o \ac{ROS} quanto o \ac{ROS}~2 seguem uma arquitetura baseada em componentes, com alguns conceitos fundamentais compartilhados, embora com implementações diferentes \cite{Quigley2009, Macenski2022}.
 
 
 \paragraph{Nós}
 
-Os nós são os processos computacionais básicos no ROS/ROS2, responsáveis por realizar computações específicas \cite{Quigley2009, Joseph2018}. Em ROS, os nós são processos independentes que se comunicam através do ROS Master. Em ROS2, os nós podem ser processos independentes ou componentes dentro de um mesmo processo, com comunicação gerenciada pelo middleware DDS \cite{Macenski2022}.
+Os nós são os processos computacionais básicos no \ac{ROS}/ROS~2, responsáveis por realizar computações específicas \cite{Quigley2009, Joseph2018}. Em \ac{ROS}, os nós são processos independentes que se comunicam através do \ac{ROS} Master. Em \ac{ROS}~2, os nós podem ser processos independentes ou componentes dentro de um mesmo processo, com comunicação gerenciada pelo middleware \ac{DDS} \cite{Macenski2022}.
 
 \paragraph{Tópicos}
 
@@ -115,12 +115,12 @@ As ações são uma extensão dos serviços para operações de longa duração,
 
 \paragraph{Parâmetros e Bags}
 
-Os parâmetros são valores de configuração que podem ser acessados e modificados pelos nós \cite{Quigley2009, Joseph2018}. Em ROS, são gerenciados pelo Parameter Server; em ROS2, pelos próprios nós.
+Os parâmetros são valores de configuração que podem ser acessados e modificados pelos nós \cite{Quigley2009, Joseph2018}. Em \ac{ROS}, são gerenciados pelo Parameter Server; em \ac{ROS}~2, pelos próprios nós.
 
-Os bags são um formato de arquivo para armazenar e reproduzir mensagens ROS/ROS2, úteis para gravar dados durante a execução e reproduzi-los posteriormente para análise ou teste \cite{Quigley2009, Joseph2018}.
+Os bags são um formato de arquivo para armazenar e reproduzir mensagens \ac{ROS}/ROS~2, úteis para gravar dados durante a execução e reproduzi-los posteriormente para análise ou teste \cite{Quigley2009, Joseph2018}.
 
 
-Uma das principais diferenças entre ROS e ROS2 está na camada de middleware que gerencia a comunicação entre os componentes do sistema \cite{Macenski2022, ROS2Design2024}. A \autoref{fig:ros_vs_ros2} contrasta as duas arquiteturas de descoberta, separando o que é registro do que é tráfego de dados.
+Uma das principais diferenças entre \ac{ROS} e \ac{ROS}~2 está na camada de middleware que gerencia a comunicação entre os componentes do sistema \cite{Macenski2022, ROS2Design2024}. A \autoref{fig:ros_vs_ros2} contrasta as duas arquiteturas de descoberta, separando o que é registro do que é tráfego de dados.
 
 \paragraph{ROS Master vs. DDS}
 \begin{figure}[h]
@@ -132,41 +132,41 @@ Uma das principais diferenças entre ROS e ROS2 está na camada de middleware qu
 %% ligacoes passavam pelo Master, reproduzindo o equivoco de que os dados trafegam por
 %% ele. A fonte tambem nao citava nada ("documentacao oficial", sem referencia).
     \includegraphics[width=0.8\textwidth]{figuras/fig_ros_vs_ros2.pdf}
-    \caption{Arquiteturas de descoberta no ROS e no ROS~2, com os nós nas mesmas
-    posições nos dois painéis. À esquerda, o registro (tracejado) é centralizado no ROS
+    \caption{Arquiteturas de descoberta no \acs{ROS} e no \acs{ROS}~2, com os nós nas mesmas
+    posições nos dois painéis. À esquerda, o registro (tracejado) é centralizado no \acs{ROS}
     Master, enquanto os dados (linha cheia) trafegam ponto a ponto. À direita não há
-    elemento central: o DDS reside dentro de cada nó e a descoberta é distribuída.}
+    elemento central: o \acs{DDS} reside dentro de cada nó e a descoberta é distribuída.}
     \legend{Fonte: Elaborada pelo autor com base em \citeonline{Macenski2022} e na
-    documentação de projeto do ROS~2 \cite{ROS2Design2024}.}
+    documentação de projeto do \ac{ROS}~2 \cite{ROS2Design2024}.}
     \label{fig:ros_vs_ros2}
 \end{figure}
 
 %% Precisado em 14/11/2026, junto com a figura: dizer que "a comunicacao e gerenciada
 %% pelo ROS Master" induz a ideia de que os dados trafegam por ele, o que a figura nova
 %% desmente explicitamente ao separar registro (tracejado) de dados (linha cheia).
-No ROS original, é a \emph{descoberta} entre nós que é gerenciada pelo ROS Master, um serviço centralizado que mantém o registro de todos os nós, tópicos e serviços ativos \cite{Quigley2009, Joseph2018}. Concluída a negociação, os nós trocam mensagens diretamente entre si, ponto a ponto, sem que os dados passem pelo Master. Esta centralização da descoberta simplifica a implementação, mas introduz um ponto único de falha: sem o Master, nenhum nó novo encontra os demais.
+No \ac{ROS} original, é a \emph{descoberta} entre nós que é gerenciada pelo \ac{ROS} Master, um serviço centralizado que mantém o registro de todos os nós, tópicos e serviços ativos \cite{Quigley2009, Joseph2018}. Concluída a negociação, os nós trocam mensagens diretamente entre si, ponto a ponto, sem que os dados passem pelo Master. Esta centralização da descoberta simplifica a implementação, mas introduz um ponto único de falha: sem o Master, nenhum nó novo encontra os demais.
 
-O ROS2 substitui o ROS Master por uma arquitetura baseada em DDS (Data Distribution Service), um padrão aberto para comunicação publicador/assinante em sistemas distribuídos \cite{Macenski2022, ROS2Design2024}. O DDS oferece recursos avançados como descoberta distribuída, qualidade de serviço (QoS), segurança, persistência e filtragem de conteúdo.
+O \ac{ROS}~2 substitui o \ac{ROS} Master por uma arquitetura baseada em \ac{DDS} (Data Distribution Service), um padrão aberto para comunicação publicador/assinante em sistemas distribuídos \cite{Macenski2022, ROS2Design2024}. O \ac{DDS} oferece recursos avançados como descoberta distribuída, qualidade de serviço (QoS), segurança, persistência e filtragem de conteúdo.
 
 \paragraph{Modelo de Computação}
 
-No ROS original, cada nó é tipicamente um processo independente \cite{Quigley2009, Joseph2018}. O ROS2 introduz o conceito de composição de nós, permitindo que múltiplos nós sejam executados dentro do mesmo processo \cite{Macenski2022, ROS2Design2024}, reduzindo a sobrecarga de comunicação e permitindo compartilhamento mais eficiente de recursos.
+No \ac{ROS} original, cada nó é tipicamente um processo independente \cite{Quigley2009, Joseph2018}. O \ac{ROS}~2 introduz o conceito de composição de nós, permitindo que múltiplos nós sejam executados dentro do mesmo processo \cite{Macenski2022, ROS2Design2024}, reduzindo a sobrecarga de comunicação e permitindo compartilhamento mais eficiente de recursos.
 
-Os executores em ROS2 gerenciam a execução de callbacks associados a tópicos, serviços, ações e timers, com diferentes tipos disponíveis (SingleThreadedExecutor, MultiThreadedExecutor, StaticSingleThreadedExecutor) para diferentes necessidades \cite{Macenski2022, ROS2Design2024}.
+Os executores em \ac{ROS}~2 gerenciam a execução de callbacks associados a tópicos, serviços, ações e timers, com diferentes tipos disponíveis (SingleThreadedExecutor, MultiThreadedExecutor, StaticSingleThreadedExecutor) para diferentes necessidades \cite{Macenski2022, ROS2Design2024}.
 
 \subsection{Simulação e Validação}
 
 A simulação é essencial no desenvolvimento de sistemas robóticos, permitindo testar algoritmos em ambientes virtuais antes da implementação em hardware real \cite{Siegwart2011}.
 
 
-O ROS/ROS2 integra-se com diversos simuladores \cite{Joseph2018, Macenski2022}. O
+O \ac{ROS}/ROS~2 integra-se com diversos simuladores \cite{Joseph2018, Macenski2022}. O
 \textbf{Gazebo} foi desenvolvido especificamente para robótica e oferece simulação de
 física, de sensores, ambientes personalizáveis e extensibilidade por \textit{plugins}; é
 o usado nesta tese. Webots, CoppeliaSim (V-REP), CARLA, voltado a veículos autônomos, e
-Isaac Sim, da NVIDIA, também se integram ao ROS/ROS2.
+Isaac Sim, da NVIDIA, também se integram ao \ac{ROS}/ROS~2.
 
 
-O ROS/ROS2 oferece ferramentas como URDF/XACRO para descrição de robôs, RViz para visualização 3D, e rqt para interfaces gráficas \cite{Joseph2018, Macenski2022}. Para validação, integra-se com frameworks de teste unitário (GTest, pytest) e oferece ferramentas para testes de integração e integração contínua \cite{Joseph2018, Macenski2022}.
+O \ac{ROS}/ROS~2 oferece ferramentas como \ac{URDF}/XACRO para descrição de robôs, RViz para visualização 3D, e rqt para interfaces gráficas \cite{Joseph2018, Macenski2022}. Para validação, integra-se com frameworks de teste unitário (GTest, pytest) e oferece ferramentas para testes de integração e integração contínua \cite{Joseph2018, Macenski2022}.
 
 %% Subsecao NOVA em 15/11/2026, construida em torno do paragrafo que antes era a cauda
 %% orfa de "Tendencias e Desenvolvimentos Futuros". O determinismo de temporizacao e a

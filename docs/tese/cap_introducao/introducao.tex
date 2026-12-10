@@ -44,7 +44,7 @@ O desenvolvimento de sistemas de navegação autônoma para esses robôs é um c
 As soluções de inspeção robótica hoje implantadas em subestações operam, em sua maioria, sobre rotas pré-definidas ou otimizadas para cobertura de área \cite{TJH2b2023Trends}. Essa abordagem, embora útil para tarefas de monitoramento rotineiro (ronda), pode não ser a mais eficiente ou eficaz para uma inspeção verdadeiramente investigativa. Eventos anômalos ou condições que exigem atenção imediata podem ocorrer fora da rota planejada ou exigir uma resposta dinâmica que vai além do simples seguimento de um caminho. Direcionar a atenção do robô para onde ela é mais necessária exige que ele interprete o que percebe e altere a rota em consequência, e é esse acoplamento entre percepção e decisão que permanece em aberto.
 
 A ronda pré-programada cobre o pátio de forma sistemática e não prevê resposta ao evento que surge fora da rota \cite{TJH2b2023Trends}. É uma restrição de projeto, não de implementação: um robô que executa uma sequência fixa de poses não dispõe de mecanismo para deixá-la, por mais saliente que seja o que ele detecte no caminho \cite{Wei2024Advancements}. Uma inspeção investigativa exige o oposto, que a trajetória e o foco se alterem em função do que se observa em tempo real.
-A navegação autônoma robusta neste ambiente é particularmente desafiadora devido a uma confluência de fatores ambientais e operacionais. Primeiramente, a presença de altos níveis de interferência eletromagnética ou \ac{EMI}, inerente às operações de alta tensão, pode afetar severamente o funcionamento de sensores eletrônicos e sistemas de comunicação do robô, comprometendo a aquisição de dados e a própria capacidade de navegação \cite{He2007EMCSubstation,tdworld2024Challenges}. Sensores de localização como GPS podem ser indisponíveis ou imprecisos, a ponto de os sistemas de navegação relatados para inspeção de subestação recorrerem à combinação de DGPS com odometria \cite{Yan2024CombinedNav}, e até mesmo sensores como \ac{LiDAR} e câmeras podem sofrer interferências ou degradação de desempenho.
+A navegação autônoma robusta neste ambiente é particularmente desafiadora devido a uma confluência de fatores ambientais e operacionais. Primeiramente, a presença de altos níveis de interferência eletromagnética ou \ac{EMI}, inerente às operações de alta tensão, pode afetar severamente o funcionamento de sensores eletrônicos e sistemas de comunicação do robô, comprometendo a aquisição de dados e a própria capacidade de navegação \cite{He2007EMCSubstation,tdworld2024Challenges}. Sensores de localização como \ac{GPS} podem ser indisponíveis ou imprecisos, a ponto de os sistemas de navegação relatados para inspeção de subestação recorrerem à combinação de \ac{DGPS} com odometria \cite{Yan2024CombinedNav}, e até mesmo sensores como \ac{LiDAR} e câmeras podem sofrer interferências ou degradação de desempenho.
 Adicionalmente, o ambiente físico das subestações impõe obstáculos consideráveis. A abundância de estruturas metálicas (equipamentos, grades, postes) pode causar múltiplas reflexões e oclusões para sensores baseados em ondas, como \ac{LiDAR} e radar, além de dificultar a interpretação de dados visuais \cite{Wijayathunga2023Challenges, Cai2025AttentionSeg}. A variabilidade nas condições de iluminação, alternando entre luz solar direta, sombras profundas e iluminação artificial noturna, degrada o desempenho de algoritmos de visão computacional. A necessidade de operar tanto em ambientes internos quanto externos adiciona outra camada de complexidade, exigindo que o sistema de navegação se adapte a diferentes tipos de terreno, condições atmosféricas e características espaciais \cite{Alatise2020Review}. A presença de obstáculos fixos e potencialmente dinâmicos (veículos de manutenção, pessoal) também requer capacidades avançadas de detecção e desvio.
 Foi desse diagnóstico que partiu a proposta de qualificação desta pesquisa. Ali, o problema central foi formulado como a \textbf{limitação dos atuais \textit{frameworks} de navegação robótica para inspeção de subestações em lidar de forma adaptativa e reativa com a complexidade ambiental e a natureza dinâmica dos eventos de interesse}. Falta uma abordagem que use a saliência do que é percebido para guiar ativamente a navegação, permitindo que o robô seja ``atraído'' por anomalias relevantes e ``repelido'' por perigos, e que o faça de modo a permitir atribuir qual mecanismo entrega qual efeito. A formulação é ampla de propósito: abrange percepção, fusão, aprendizado e controle. A Seção~\ref{sec:intro-escopo} mostra como os primeiros resultados a estreitaram até o recorte que esta tese efetivamente ataca --- a \emph{lógica de decisão} que arbitra entre inspecionar e se afastar, e não a cadeia de percepção que a alimenta.
 
@@ -73,7 +73,7 @@ Cabe dizer quais resultados, e com que consequências.
 
     \item \textbf{A tabela de valor não seleciona as ações executadas.} As transições
     da máquina de estados leem o campo bruto $\Phi$, e não o peso afetivo $\eta$ da
-    atualização de valor; o movimento provém das metas enviadas ao Nav2/MPPI. Em
+    atualização de valor; o movimento provém das metas enviadas ao \ac{Nav2}/MPPI. Em
     consequência, uma varredura sobre $\eta$ não mede sensibilidade comportamental,
     e nenhum experimento conduzido atribuiu efeito observável à atualização. Treinar
     uma política sobre essa tabela exigiria política de exploração, mapeamento de
@@ -116,7 +116,7 @@ troca não reduziu a exigência experimental; aumentou-a. Onde a proposta previa
 comparação contra métodos de rotas pré-definidas, a avaliação do
 Capítulo~\ref{cap:avaliacao} acrescenta um controlador de campo potencial artificial,
 uma heurística genérica de detectar--selecionar--desviar--retornar executada sobre o
-\emph{mesmo} controlador Nav2/MPPI, variantes de um único fator e ablações da
+\emph{mesmo} controlador \ac{Nav2}/MPPI, variantes de um único fator e ablações da
 resposta de segurança, com tamanhos de efeito, intervalos de confiança, testes
 livres de distribuição e de equivalência, correção de Holm e denominadores
 explícitos.
@@ -233,7 +233,7 @@ Ela se desdobra em seis subperguntas, cada uma amarrada a um contraste executado
     decaimento por detecção bruta altera o desfecho de segurança quando um risco está
     colocalizado com uma anomalia mais saliente? \emph{Contraste:} heurística genérica
     de detectar--selecionar--desviar--retornar sobre o \emph{mesmo} controlador
-    Nav2/MPPI (Seção~\ref{sec:res-heu}), com a ressalva de que disparo e persistência
+    \ac{Nav2}/MPPI (Seção~\ref{sec:res-heu}), com a ressalva de que disparo e persistência
     variam em conjunto (Seção~\ref{sec:res-ameacas}).
 
     \item \textbf{Custo da precedência.} Qual é o preço, em inspeções perdidas e em
@@ -356,8 +356,8 @@ seguintes fases:
     memória, da regra de precedência e da máquina de estados, bem como da expressão
     deliberativa da repulsão (Capítulo~\ref{cap:proposta}).
 
-    \item \textbf{Implementação.} Implementação como pacotes ROS~2 Humble, com
-    navegação pela pilha Nav2 (planejador global NavfnPlanner e controlador MPPI) e
+    \item \textbf{Implementação.} Implementação como pacotes \ac{ROS}~2 Humble, com
+    navegação pela pilha \ac{Nav2} (planejador global NavfnPlanner e controlador \ac{MPPI}) e
     simulação física em Gazebo Fortress. A saída da cadeia de percepção foi
     abstraída como eventos --- modalidade, intensidade e posição ---, simplificação
     deliberada e delimitada, discutida na Seção~\ref{sec:prop-nao-abordado}.
@@ -417,7 +417,7 @@ proposta.
     é elegível --- e carrega memória própria, com limiar de elegibilidade e decaimento
     (Seção~\ref{sec:prop-campo}). \emph{Evidência:} contraste contra uma heurística
     genérica de detectar--selecionar--desviar--retornar executada sobre o mesmo
-    controlador Nav2/MPPI, e varreduras de limiar e de histerese
+    controlador \ac{Nav2}/MPPI, e varreduras de limiar e de histerese
     (Seções~\ref{sec:res-heu}, \ref{sec:res-sens-limiar} e~\ref{sec:res-histerese}).
 %% Corrigido em 14/11/2026: o "conhecimento novo" atribuia a separacao a
 %% persistencia, embora a limitacao da mesma alinea reconheca que ela nao foi separada
@@ -454,7 +454,7 @@ proposta.
 %% move eventos, controle e orcamento. O titulo tambem deixa de dizer "isola".
     \item \textbf{Desenho de avaliação que compartilha o controlador.} \emph{Herdado:}
     protocolos de comparação por simulação em navegação autônoma. \emph{Modificação:} a
-    heurística comparada roda sobre o \emph{mesmo} controlador Nav2/MPPI e a mesma
+    heurística comparada roda sobre o \emph{mesmo} controlador \ac{Nav2}/MPPI e a mesma
     camada de eventos, o que remove o controlador como confundidor, e cada variante
     altera um único \emph{parâmetro} de configuração (Capítulo~\ref{cap:avaliacao}).
     Um parâmetro, porém, não é sempre um fator: o contraste em que um único fator é de
@@ -532,7 +532,7 @@ proposta.
     maior afastamento mínimo, pior em \texttt{adverse}. \emph{Limitação:} a comparação
     é entre as duas implementações efetivamente testadas --- a política atua em
     velocidade e foi treinada em simulador cinemático, enquanto o método envia metas ao
-    Nav2/MPPI ---, e não entre os paradigmas de decisão em geral. Os resultados não
+    \ac{Nav2}/MPPI ---, e não entre os paradigmas de decisão em geral. Os resultados não
     isolam o efeito do aprendizado, e \emph{não} avaliam uma política aprendida de
     arbitragem entre risco e inspeção: o estado observado pela política contém um único
     evento, de sorte que ela decide como mover-se até um alvo já selecionado, e não
@@ -580,7 +580,7 @@ uma com a evidência que a sustenta e válida nas condições aqui avaliadas:
     resolve.} A máquina de estados igualou a política aprendida em completude, gastou
     menos tempo e pode ser auditada no código (Seção~\ref{sec:res-qdriven}).
     \item \textbf{Reaproveite o navegador maduro e interrompa-o por fora.} Preemptar o
-    Nav2 pela interface de metas mantém o controlador intacto, o que torna a
+    \ac{Nav2} pela interface de metas mantém o controlador intacto, o que torna a
     arquitetura portável e os mecanismos comparáveis entre si.
     \item \textbf{Avalie por ablação sobre o mesmo controlador.} Comparar contra uma
     ronda fixa é vencer por construção; o pacote desta tese permite repetir o desenho
@@ -609,7 +609,7 @@ O documento segue a forma de um funil: parte do contexto amplo e da proposta qua
     \item \textbf{Capítulo~\ref{cap:fundamentacao} --- Fundamentação Teórica.}
     Apresenta os fundamentos de fusão sensorial heterogênea, aprendizado por reforço,
     características operacionais de subestações elétricas, sistemas robóticos e
-    ROS/ROS2, e navegação reativa em robótica móvel.
+    \ac{ROS}/ROS~2, e navegação reativa em robótica móvel.
 
 %% Renomeado em 13/11/2026 junto com o Capitulo~\ref{cap:revisao}: nao ha protocolo
     %% de revisao sistematica executado, e o capitulo agora declara seu criterio de

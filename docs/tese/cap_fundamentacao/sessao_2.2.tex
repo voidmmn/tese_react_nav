@@ -11,7 +11,7 @@
 \section{Aprendizado por Reforço}
 \label{sec:fund-rl}
 
-O Aprendizado por Reforço (\textit{Reinforcement Learning}, RL) aprende uma política por interação com o ambiente, sem exemplos rotulados de ação correta. Esta seção percorre seus elementos formais, os algoritmos relevantes para controle robótico e as razões pelas quais a camada principal desta tese não adota uma política aprendida. 
+O Aprendizado por Reforço (\textit{Reinforcement Learning}, \ac{RL}) aprende uma política por interação com o ambiente, sem exemplos rotulados de ação correta. Esta seção percorre seus elementos formais, os algoritmos relevantes para controle robótico e as razões pelas quais a camada principal desta tese não adota uma política aprendida. 
 
 \subsection{Fundamentos do Aprendizado por Reforço}
 
@@ -42,7 +42,7 @@ executada. Toda a dificuldade do paradigma está nesse último elemento, porque 
 por passo é um canal estreito para comunicar o que se quer de um comportamento.
 
 
-O aprendizado por reforço é frequentemente formalizado como um Processo de Decisão de Markov (MDP), definido pela tupla $(S, A, P, R, \gamma)$ \cite{Puterman2014}:
+O aprendizado por reforço é frequentemente formalizado como um Processo de Decisão de Markov (\acs{MDP})\acused{MDP}, definido pela tupla $(S, A, P, R, \gamma)$ \cite{Puterman2014}:
 
 \begin{itemize}
     \item $S$ é o conjunto de estados possíveis.
@@ -128,13 +128,13 @@ Uma característica importante do Q-Learning é o dilema exploração-explotaç�
 
 \paragraph{SARSA}
 
-SARSA (State-Action-Reward-State-Action) é uma variante do Q-Learning que utiliza a política atual para atualizar os valores Q \cite{Rummery1994}. A regra de atualização é:
+\ac{SARSA} (State-Action-Reward-State-Action) é uma variante do Q-Learning que utiliza a política atual para atualizar os valores Q \cite{Rummery1994}. A regra de atualização é:
 
 \begin{equation}
 Q(s_t, a_t) \leftarrow Q(s_t, a_t) + \alpha [r_{t+1} + \gamma Q(s_{t+1}, a_{t+1}) - Q(s_t, a_t)]
 \end{equation}
 
-A principal diferença entre Q-Learning e SARSA é que o Q-Learning é um algoritmo \textit{off-policy} (aprende a política ótima independentemente da política de exploração), enquanto SARSA é \textit{on-policy} (aprende a política que está sendo seguida).
+A principal diferença entre Q-Learning e \ac{SARSA} é que o Q-Learning é um algoritmo \textit{off-policy} (aprende a política ótima independentemente da política de exploração), enquanto \ac{SARSA} é \textit{on-policy} (aprende a política que está sendo seguida).
 
 \paragraph{Double Q-Learning}
 
@@ -224,7 +224,7 @@ O aprendizado por reforço tem sido aplicado em robótica autônoma sobretudo em
 
 A navegação autônoma é uma das aplicações mais relevantes do aprendizado por reforço em robótica, especialmente em ambientes dinâmicos e não estruturados como subestações elétricas \cite{Faria2002}.
 
-Para um robô móvel, o problema de navegação pode ser formulado como um MDP em que os
+Para um robô móvel, o problema de navegação pode ser formulado como um \ac{MDP} em que os
 estados são representações da posição, da orientação e da percepção sensorial do robô, as
 ações são comandos de movimento, tipicamente velocidades linear e angular, e as
 recompensas são positivas na aproximação ao objetivo e negativas em colisões e em
@@ -235,7 +235,7 @@ aceitável de uma inaceitável.
 As abordagens de aprendizado por reforço aplicadas à navegação robótica distinguem-se
 pelo que supõem sobre o mapa. A navegação \emph{baseada em mapas} aprende a se deslocar
 sobre uma representação do ambiente, frequentemente combinando aprendizado com técnicas
-de SLAM. A navegação \emph{reativa} dispensa o mapa explícito e aprende a responder
+de \ac{SLAM}. A navegação \emph{reativa} dispensa o mapa explícito e aprende a responder
 diretamente às percepções sensoriais \cite{Zhu2017,Tai2017}.
 %% Corrigido em 14/11/2026 (auditoria bibliografica): Tai2017 sustentava o item de
 %% navegacao baseada em mapas, mas o proprio titulo do trabalho e "continuous control

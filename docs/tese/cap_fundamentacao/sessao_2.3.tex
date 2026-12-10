@@ -23,7 +23,7 @@ A subestação transforma, distribui e controla a energia elétrica, e uma falha
 %% aterramento no meio da propria linha principal -- eletricamente, um curto.
     \includegraphics[width=0.8\textwidth]{figuras/fig_subestacao_tipica.pdf}
     \caption{Diagrama unifilar simplificado de uma subestação elétrica típica, da linha
-    de transmissão aos alimentadores de saída, com o vão de medição (TC e TP) e o vão de
+    de transmissão aos alimentadores de saída, com o vão de medição (\acs{TC} e \acs{TP}) e o vão de
     transformação derivados do barramento de alta tensão.}
     \legend{Fonte: Adaptado de \citeonline{Muzy2012}.}
     \label{fig:subestacao_tipica}
@@ -46,9 +46,9 @@ alta tensão, a céu aberto, que é o caso em que a ronda terrestre faz sentido.
 Entre os componentes principais de uma subestação \cite{Frontin2013} estão os
 transformadores de potência, que realizam a transformação dos níveis de tensão; os
 equipamentos de manobra, disjuntores e chaves seccionadoras; os transformadores de
-instrumentação, TCs e TPs para medição e proteção; os equipamentos de proteção,
+instrumentação, \acp{TC} e \acp{TP} para medição e proteção; os equipamentos de proteção,
 para-raios, relés e sistemas de aterramento; e os sistemas de controle e supervisão,
-SCADA e dispositivos eletrônicos inteligentes (IEDs). Os dois primeiros grupos concentram
+\ac{SCADA} e dispositivos eletrônicos inteligentes (\acp{IED}). Os dois primeiros grupos concentram
 as anomalias que a inspeção térmica e acústica procura, e é a eles que correspondem os
 alvos do mundo simulado.
 
@@ -63,11 +63,11 @@ O arranjo de barramentos define a configuração física e elétrica da subesta�
 \subsection{Normas Técnicas e Regulamentação}
 
 A operação de subestações é regida por normas que fixam requisitos de segurança e de
-padronização da instalação: no Brasil, a ABNT NBR 14039 para média tensão, a NBR 5410
-para baixa tensão e a NBR 5419 para proteção contra descargas atmosféricas
-\cite{ABNT2021}; no plano internacional, a série IEC 61936-1, 62271, 60076 e 61850 para
+padronização da instalação: no Brasil, a \ac{ABNT} \ac{NBR} 14039 para média tensão, a \ac{NBR} 5410
+para baixa tensão e a \ac{NBR} 5419 para proteção contra descargas atmosféricas
+\cite{ABNT2021}; no plano internacional, a série \ac{IEC} 61936-1, 62271, 60076 e 61850 para
 instalações de alta tensão, manobra, transformadores e comunicação. O setor é regulado
-pela ANEEL, e os Procedimentos de Rede do ONS estabelecem requisitos mínimos para as
+pela \ac{ANEEL}, e os Procedimentos de Rede do \ac{ONS} estabelecem requisitos mínimos para as
 instalações \cite{ONS2020}.
 
 Esse arcabouço delimita o ambiente em que o robô opera, mas não fornece os limiares
@@ -91,7 +91,7 @@ físico-químicas} avaliam o óleo isolante, os gases nele dissolvidos e os comp
 furânicos \cite{Inovarum2017}. A \emph{termografia} identifica aquecimento anormal por
 câmera termográfica, indício de mau contato ou de sobrecarga \cite{Pixforce2024}. E a
 \emph{medição de descargas parciais} detecta falha incipiente de isolação por via
-acústica, elétrica ou UHF \cite{Frontin2013}. Os dois últimos são os que esta tese modela
+acústica, elétrica ou \ac{UHF} \cite{Frontin2013}. Os dois últimos são os que esta tese modela
 como evento sensorial, porque são os que um robô em movimento consegue amostrar sem
 contato.
 
@@ -112,13 +112,13 @@ Para superar as limitações dos métodos tradicionais, têm sido desenvolvidas 
 
 O monitoramento online permite a avaliação contínua do estado dos equipamentos sem necessidade de desligamento, utilizando sensores para gases dissolvidos em óleo, descargas parciais, temperatura, vibração e sinais acústicos \cite{Clouglobal2024}.
 
-Sistemas de monitoramento integrados combinam diversos sensores e técnicas de análise, frequentemente utilizando comunicação baseada no padrão IEC 61850, que define protocolos e modelos de dados para automação de subestações \cite{Selinc2024}.
+Sistemas de monitoramento integrados combinam diversos sensores e técnicas de análise, frequentemente utilizando comunicação baseada no padrão \ac{IEC} 61850, que define protocolos e modelos de dados para automação de subestações \cite{Selinc2024}.
 
 
 O uso de drones para inspeção de subestações altera o alcance e o custo da coleta
 \cite{Pixforce2023}: alcança áreas de difícil acesso, reduz a exposição de técnicos a
 riscos, cobre grandes áreas em pouco tempo, embarca múltiplos sensores, visuais,
-térmicos, UV e LiDAR, e produz documentação visual detalhada. O que o drone não resolve é
+térmicos, \ac{UV} e \ac{LiDAR}, e produz documentação visual detalhada. O que o drone não resolve é
 a permanência, porque a autonomia de voo limita o tempo sobre o alvo.
 
 
@@ -138,17 +138,17 @@ trata do primeiro caso, o robô terrestre em ronda, que é o único em que a dec
 deixar a rota tem o sentido estudado aqui.
 
 Os robôs de inspeção são equipados com sensores de cinco naturezas
-\cite{Lactec2022, Iberdrola2022}: sistemas de visão, com câmeras RGB, termográficas, UV,
-estereoscópicas e $360^\circ$; sensores de distância, LiDAR, ultrassônicos e
+\cite{Lactec2022, Iberdrola2022}: sistemas de visão, com câmeras \ac{RGB}, termográficas, \ac{UV},
+estereoscópicas e $360^\circ$; sensores de distância, \ac{LiDAR}, ultrassônicos e
 infravermelhos; sensores acústicos, para sons anormais como os de descarga parcial;
 sensores de campo eletromagnético, para medir campos elétricos e magnéticos; e sensores
-inerciais e de posicionamento, IMU, GPS/GNSS, RTK e sistemas internos. As modalidades
+inerciais e de posicionamento, \ac{IMU}, \ac{GPS}/GNSS, \ac{RTK} e sistemas internos. As modalidades
 térmica e acústica são as que, nesta tese, originam eventos de interesse.
 
 
 Os sistemas de navegação e controle permitem que os robôs se desloquem de forma segura e
 eficiente no ambiente da subestação \cite{Lactec2022, Eletrobras2024} por três vias que
-coexistem: a navegação autônoma, com SLAM, planejamento de trajetória e desvio de
+coexistem: a navegação autônoma, com \ac{SLAM}, planejamento de trajetória e desvio de
 obstáculos; o controle remoto, por teleoperação ou operação supervisionada; e os sistemas
 de comunicação, em redes sem fio e com redundância. O grau de autonomia efetivo de uma
 instalação está no quanto a primeira via dispensa a segunda.

@@ -44,7 +44,7 @@ O sistema separa a inspeção em duas camadas cooperantes
 (Figura~\ref{fig:prop-arquitetura}).
 
 Uma camada \emph{deliberativa} executa a patrulha de inspeção: visita uma sequência
-de \textit{waypoints} ao redor dos equipamentos usando uma pilha de navegação padrão: Nav2 com controlador \textit{Model Predictive Path Integral} (MPPI), descrito na Seção~\ref{sec:fund-nav2}. Interpreta-se
+de \textit{waypoints} ao redor dos equipamentos usando uma pilha de navegação padrão: \ac{Nav2} com controlador \textit{Model Predictive Path Integral} (\acs{MPPI})\acused{MPPI}, descrito na Seção~\ref{sec:fund-nav2}. Interpreta-se
 essa camada como \emph{sensoriamento ativo}: já que um agente puramente reativo só
 responde a estímulos dentro do alcance, é necessário um mecanismo \emph{anterior} que
 leve os sensores até onde os eventos possam ocorrer. A patrulha provê exatamente esse
@@ -73,7 +73,7 @@ neutro o robô segue a patrulha; quando um evento se torna saliente, \textsc{Sta
 Alert} preempta o \textit{waypoint} corrente, emite uma meta de navegação focada ---
 uma pose de aproximação ou de recuo --- e devolve o controle à patrulha uma vez
 tratado o evento. O que esse desacoplamento preserva é concreto e verificável: o
-Nav2 permanece o único produtor de \texttt{/cmd\_vel}, e portanto o planejamento
+\ac{Nav2} permanece o único produtor de \texttt{/cmd\_vel}, e portanto o planejamento
 global, a checagem de colisão contra o mapa de custos e a geração de trajetória
 continuam inteiramente a cargo da pilha de navegação. A camada reativa altera
 \emph{qual} meta é perseguida e \emph{quando}, nunca os comandos de velocidade.
@@ -84,7 +84,7 @@ continuam inteiramente a cargo da pilha de navegação. A camada reativa altera
 %% razao e metodologica e esta confrontada na Secao 3.6.
 A preempção é feita \emph{por fora} da pilha, pelo cliente de ação
 \texttt{NavigateToPose}: o supervisor emite e cancela metas pela mesma interface que
-qualquer cliente do Nav2 usaria, e a árvore de comportamento do \texttt{bt\_navigator}
+qualquer cliente do \ac{Nav2} usaria, e a árvore de comportamento do \texttt{bt\_navigator}
 não é modificada. Haveria a alternativa de inserir na própria árvore um nó de condição
 que consultasse o canal de risco, caminho que a Seção~\ref{sec:rev-proximos} confronta
 diretamente; a opção por não seguir esse caminho é metodológica, e não de conveniência:
@@ -92,7 +92,7 @@ diretamente; a opção por não seguir esse caminho é metodológica, e não de 
 Capítulo~\ref{cap:avaliacao}, de modo que o que varia entre dois grupos é o supervisor,
 e não a pilha que executa as suas metas. Não
 se alega, com isso, qualquer garantia formal de evitação de colisão, de
-\textit{liveness} ou de otimalidade: o Nav2/MPPI não as oferece, e trocar a meta em
+\textit{liveness} ou de otimalidade: o \ac{Nav2}/MPPI não as oferece, e trocar a meta em
 tempo de execução não as criaria. A propriedade reivindicada é de arquitetura ---
 a resposta reativa é acrescentada sem substituir a camada que dirige o robô ---,
 e seu preço em afastamento e em completude está medido no
@@ -109,7 +109,7 @@ movimento nesta arquitetura:
 eventos percebidos $\;\rightarrow\;$ canais com limiar, memória e decaimento
 $\;\rightarrow\;$ leitura de $\Phi$ por precedência categórica $\;\rightarrow\;$
 guardas do supervisor $\;\rightarrow\;$ meta de aproximação ou de recuo
-$\;\rightarrow\;$ Nav2/MPPI $\;\rightarrow\;$ \texttt{/cmd\_vel}.
+$\;\rightarrow\;$ \ac{Nav2}/MPPI $\;\rightarrow\;$ \texttt{/cmd\_vel}.
 \end{quote}
 
 A atualização de valor da Seção~\ref{sec:prop-atualizacao} \emph{não} pertence a esse
@@ -150,13 +150,13 @@ classificação são abstraídas e não são contribuição deste trabalho. A ca
 reativa (base) compõe o campo $\Phi$, cuja série aparece como escalar no tempo
 pela razão exposta na Seção~\ref{sec:prop-campo}, e resolve o conflito por
 \emph{precedência categórica}: risco acima do limiar domina qualquer atração, sem
-soma de magnitudes. A camada deliberativa (topo) conduz a ronda pelo Nav2. As três
+soma de magnitudes. A camada deliberativa (topo) conduz a ronda pelo \acs{Nav2}. As três
 setas entre as camadas são, da esquerda para a direita, a pausa e retomada da
 ronda, a preempção do navegador e a zona de exclusão, que é a repulsão projetada
 no \textit{costmap}. Dois pontos que a figura torna visíveis e o texto sustenta:
 o \texttt{mission\_node} e o supervisor emitem metas pela \emph{mesma} interface
 \texttt{NavigateToPose}, marcada pelo nó em cheio --- é aí que a arbitragem
-ocorre ---, e uma única seta chega ao ambiente, saindo do Nav2, porque ele é o
+ocorre ---, e uma única seta chega ao ambiente, saindo do \acs{Nav2}, porque ele é o
 único produtor de \texttt{/cmd\_vel}. A tabela $Q$ aparece destacada e em cinza
 por ser passiva, e o decaimento de $\Phi$ aparece marcado por ser a única
 temporização governada pelo relógio de parede
@@ -573,7 +573,7 @@ Leitura e publicação de $\Phi$ & $1$~Hz & simulado\\
 \hline
 Ciclo do supervisor (avaliação das guardas) & $5$~Hz & simulado\\
 \hline
-Controlador MPPI do Nav2 & $20$~Hz & simulado\\
+Controlador \ac{MPPI} do \ac{Nav2} & $20$~Hz & simulado\\
 \hline
 \textit{Costmap} local / global & $5$~Hz / $1$~Hz & simulado\\
 \hline
@@ -1049,7 +1049,7 @@ normativa, e é dela que se deve partir para reimplementar o supervisor.
 origens são mutuamente exclusivas e no máximo uma transição ocorre por ciclo.
 $t_{\text{avoid}}$ é o instante de liberação do refratário. \emph{Falho} e
 \emph{esgotado} distinguem o motivo da desistência --- falha de navegação relatada
-pelo Nav2 e estouro de $t_{\max}$, respectivamente ---; em ambos o alvo segue
+pelo \acs{Nav2} e estouro de $t_{\max}$, respectivamente ---; em ambos o alvo segue
 comprometido, e a falha de navegação não aguarda $t_{\max}$.}
 \label{tab:prop-transicoes}
 \scriptsize
@@ -1154,7 +1154,7 @@ enquanto a inspeção abandonada persiste nos dois casos
 
 A patrulha realiza o sensoriamento ativo ao conduzir os sensores ao longo da rota; a
 pose do robô usada pela camada reativa é tomada no referencial do \emph{mapa} (via a
-árvore TF), de modo que eventos, poses e o mapa estático sejam mutuamente
+árvore \ac{TF}), de modo que eventos, poses e o mapa estático sejam mutuamente
 consistentes.
 
 Dado um evento na posição $\bm{e}$ e o robô em $\bm{p}$, com direção unitária
@@ -1183,7 +1183,7 @@ $\eta$ o peso do termo afetivo.
 É preciso ser inequívoco quanto ao estatuto dessa formulação neste trabalho. A tabela
 de valor \emph{não} seleciona as ações executadas: o comportamento imediato é
 governado pelos limiares sobre o campo bruto $\Phi$ e pela máquina de estados do
-Algoritmo~\ref{alg:stayalert}, e o movimento provém das metas enviadas ao Nav2/MPPI.
+Algoritmo~\ref{alg:stayalert}, e o movimento provém das metas enviadas ao \ac{Nav2}/MPPI.
 Em consequência, a varredura sobre $\eta$ relatada na literatura associada a este
 trabalho constitui análise \emph{numérica da tabela de valor}, e não demonstração de
 robustez comportamental, e é assim que ela é apresentada.

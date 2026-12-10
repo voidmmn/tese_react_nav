@@ -34,13 +34,13 @@ Esta revisão analisa criticamente o estado da arte na integração de Aprendiza
 
 É uma \emph{revisão crítica}, e não uma revisão sistemática: não se executou protocolo prospectivo com bases, consultas, datas de busca, critérios de inclusão e exclusão, número de registros recuperados e processo de seleção documentado. A seleção foi feita por amostragem orientada ao problema: trabalhos recuperados em busca temática nas três áreas e, dentro delas, os que (i) tratam navegação ou inspeção robótica autônoma, (ii) são citáveis por identificador verificável e (iii) sustentam ou contradizem alguma afirmação feita nesta tese. O alcance dessa seleção é, portanto, limitado: ela não autoriza alegação de cobertura exaustiva da literatura, e as lacunas apontadas adiante devem ser lidas como lacunas \emph{nesta amostra}, não como ausências demonstradas no campo.
 
-Os trabalhos citados ao longo do capítulo foram conferidos individualmente por identificador (DOI ou endereço resolvível) quanto a autoria, título, veículo e ano, e as afirmações atribuídas a cada um foram confrontadas com o conteúdo do trabalho.
+Os trabalhos citados ao longo do capítulo foram conferidos individualmente por identificador (\ac{DOI} ou endereço resolvível) quanto a autoria, título, veículo e ano, e as afirmações atribuídas a cada um foram confrontadas com o conteúdo do trabalho.
 
-\section{Aprendizado por Reforço (RL) e Aprendizado por Reforço Profundo (DRL)}
+\section{Aprendizado por Reforço (\acs{RL}) e Aprendizado por Reforço Profundo (\acs{DRL})}
 
 Enquanto o Capítulo 2 apresentou os fundamentos teóricos do Aprendizado por Reforço, esta seção analisa criticamente sua evolução e aplicações específicas em navegação autônoma de \ac{UGV} no período 2015-2025, com foco em ambientes industriais complexos como subestações elétricas.
 
-\subsection{Evolução dos Algoritmos DRL para Navegação Robótica}
+\subsection{Evolução dos Algoritmos \acs{DRL} para Navegação Robótica}
 
 A trajetória dos algoritmos de \ac{DRL} para navegação robótica responde a uma limitação precisa dos métodos clássicos, a de exigir um modelo do ambiente que o robô raramente possui. %% Corrigido em 14/11/2026 (auditoria bibliografica, duas correcoes nesta frase):
 %% (i) Tai2017 era descrito como uso de DQN. O trabalho e de CONTROLE CONTINUO,
@@ -121,7 +121,7 @@ A aplicação de \ac{DRL} para navegação de \ac{UGV} em subestações elétric
 %% trata de fusao DGPS/dead reckoning para estimacao de pose, e nao de integracao
 %% entre DRL e navegacao classica. As duas frases foram refeitas sobre o que os
 %% trabalhos efetivamente publicados dizem.
-\citeonline{Ou2024SensorFusionDRL} combinaram \ac{DRL} com fusão de sensores para navegação autônoma de robô móvel, ilustrando a frente em que a política de movimento é aprendida a partir de observações já fundidas. Em subestações, os sistemas descritos em operação seguem via distinta: \citeonline{Yan2024CombinedNav} relatam navegação combinada por fusão DGPS/\textit{dead reckoning} para robô de inspeção, na qual o objeto da fusão é a estimação de pose, e não a política de decisão.
+\citeonline{Ou2024SensorFusionDRL} combinaram \ac{DRL} com fusão de sensores para navegação autônoma de robô móvel, ilustrando a frente em que a política de movimento é aprendida a partir de observações já fundidas. Em subestações, os sistemas descritos em operação seguem via distinta: \citeonline{Yan2024CombinedNav} relatam navegação combinada por fusão \ac{DGPS}/\textit{dead reckoning} para robô de inspeção, na qual o objeto da fusão é a estimação de pose, e não a política de decisão.
 
 Estudos de caso conduzidos por \cite{Lactec2022} e \cite{Iberdrola2022} em subestações reais demonstraram a viabilidade prática destas abordagens, e relatam ganho de eficiência e de cobertura de inspeção sobre os métodos tradicionais, sem decompor esse ganho por mecanismo.
 
@@ -238,7 +238,7 @@ Para aplicações em ambientes industriais, \citeonline{Kahn2021} propuseram uma
 %% para robo de inspecao de subestacao -- posicionamento, nao decisao.
 Para subestações especificamente, o que a literatura revisada reporta é sobretudo
 integração voltada ao \emph{posicionamento}: \citeonline{Yan2024CombinedNav} combinam
-DGPS e odometria por \textit{dead reckoning} em um sistema de navegação para robô de
+\ac{DGPS} e odometria por \textit{dead reckoning} em um sistema de navegação para robô de
 inspeção de subestação, e \citeonline{Fan2024MultiSensorSubstation} aplicam fusão
 multissensorial ao posicionamento preciso do mesmo tipo de plataforma. Nenhum dos dois
 trata a decisão de \emph{deixar a rota} em resposta ao que se percebe, que é o objeto
@@ -293,7 +293,7 @@ prática.
 A integração entre inspeção robótica e plataformas de gerenciamento de ativos é
 apontada como caminho natural de aplicação, mas a documentação disponível é
 predominantemente industrial, e não científica. A automação da subestação digital e a
-padronização de comunicação que a sustenta --- da qual a IEC~61850 é o exemplo
+padronização de comunicação que a sustenta --- da qual a \ac{IEC}~61850 é o exemplo
 corrente --- são descritas em material de fornecedores e de integradores
 \cite{Clouglobal2024,Selinc2024}, enquanto a inspeção remota e autônoma em subestação
 de alta tensão com robôs terrestres aparece formulada como \emph{desafio} de pesquisa
@@ -528,7 +528,7 @@ Demonstração do sistema\\
 \textbf{Esta tese} &
 Precedência \emph{categórica} de segurança, e não disputa de magnitude &
 Memória de canal com limiar e decaimento &
-Sim: Nav2/MPPI permanece o único produtor de \texttt{/cmd\_vel} &
+Sim: \ac{Nav2}/MPPI permanece o único produtor de \texttt{/cmd\_vel} &
 Sim, por ablação sobre controlador compartilhado\\
 \hline
 \end{tabular}
@@ -557,7 +557,7 @@ fazê-lo.
 Quarta, e a mais próxima de todas. A árvore de comportamento do \texttt{bt\_navigator}
 já oferece, dentro da pilha aqui reaproveitada, um lugar natural para a decisão de
 interromper: bastaria um nó de condição consultando o canal de risco. Esta tese não
-seguiu esse caminho, e a razão é metodológica. O supervisor preempta o Nav2 \emph{por
+seguiu esse caminho, e a razão é metodológica. O supervisor preempta o \ac{Nav2} \emph{por
 fora}, pelo cliente de ação \texttt{NavigateToPose}, de modo que a árvore permanece
 exatamente a mesma em todas as configurações comparadas --- inclusive nas que removem um
 mecanismo de supervisão. É isso que torna o controlador verdadeiramente compartilhado e a

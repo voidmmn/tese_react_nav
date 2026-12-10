@@ -71,7 +71,7 @@ uma mesma execução nunca são tratadas como ensaios independentes, e nenhuma a
 reamostra amostras em vez de execuções.
 
 Taxas de sucesso por missão são relatadas com intervalos de Wilson. Equivalência,
-quando alegada, é avaliada por dois testes unilaterais (TOST) com margem declarada
+quando alegada, é avaliada por dois testes unilaterais (\acs{TOST})\acused{TOST} com margem declarada
 antes do teste, conforme a Seção~\ref{sec:res-equivalencia}.
 
 \subsection{Execuções Válidas e Confiabilidade de Inicialização}
@@ -229,7 +229,7 @@ de quinze testes. Gerada por \texttt{gerar\_tabela\_familia.py} a partir de
 %% esta secao foi escrita depois das execucoes, entao as margens sao retrospectivas e
 %% passam a ser declaradas como tal.
 Ausência de diferença detectável não é equivalência. Onde a equivalência é alegada,
-ela é testada por dois testes unilaterais (TOST) sobre a \emph{diferença de médias},
+ela é testada por dois testes unilaterais (\acs{TOST})\acused{TOST} sobre a \emph{diferença de médias},
 na variante de Welch (variâncias desiguais, graus de liberdade por
 Welch--Satterthwaite), ao nível $\alpha=0{,}05$ em cada cauda; a equivalência é
 declarada quando $p_{\mathrm{TOST}}<0{,}05$. O procedimento não é calculado quando o erro-padrão da
@@ -265,14 +265,14 @@ Em contraste, sob ruído alto de percepção a equivalência \emph{não} se sust
 anomalias inspecionadas, N2 contra o método dá $\Delta=-0{,}67$ com
 $p_{\mathrm{TOST}}=0{,}750$, de sorte que a margem de meia inspeção não é excluída.
 Com ruído moderado (N1) os dois braços dão valores constantes idênticos, o erro-padrão
-da diferença é zero e o TOST não é calculado.
+da diferença é zero e o \ac{TOST} não é calculado.
 
 %% Acrescentado em 14/11/2026: a frase "nenhuma outra equivalencia e alegada"
 %% era verdadeira nesta secao, mas a contribuicao 5 e o quadro final importavam estes
 %% TOST para o critério de SELECAO, que nao foi testado por TOST algum. A delimitacao
 %% passa a ser explicita aqui, onde os contrastes estao nomeados.
 Nenhuma outra equivalência é alegada nesta tese. Em particular, os únicos contrastes
-submetidos a TOST são os desta seção: a ablação $\eta=0$ contra as calibrações de
+submetidos a \ac{TOST} são os desta seção: a ablação $\eta=0$ contra as calibrações de
 $\eta$, em duração de missão, e N2 contra o método, em anomalias inspecionadas. O
 critério de seleção (saliência contra proximidade, Seção~\ref{sec:res-heu})
 \emph{não} foi submetido a teste de equivalência: o que ali se afirma é ausência de
@@ -294,7 +294,7 @@ $p=1{,}1\times10^{-5}$ contra E1). Essa completude se degrada sob ruído alto de
 percepção (Seção~\ref{sec:res-ruido}) e sob aglomeração densa
 (Seção~\ref{sec:res-adverso}), ambas quantificadas adiante.
 
-Convém registrar que a linha de base de campo potencial artificial (APF) também
+Convém registrar que a linha de base de campo potencial artificial (\acs{APF})\acused{APF} também
 inspeciona as três ($3{,}0\pm0{,}0$), o que confirma que um esquema reativo de
 simplicidade comparável produz a resposta à anomalia. A diferença entre os métodos
 está em eficiência e segurança, discutidas adiante, e não na contagem bruta de
@@ -312,13 +312,13 @@ traça a ronda diretamente.
 \caption{Resultados por configuração (média\,$\pm$\,desvio padrão sobre execuções
 válidas). E1 é a patrulha fixa de referência; E0 é a ablação com \textsc{Stay Alert}
 ativa e peso de atualização de valor $\eta=0$; E2--E4 ativam \textsc{Stay Alert} com
-$\eta\in\{0{,}3;\,0{,}5;\,0{,}8\}$; E5 é o cenário adverso ($\eta=0{,}5$); APF é a
+$\eta\in\{0{,}3;\,0{,}5;\,0{,}8\}$; E5 é o cenário adverso ($\eta=0{,}5$); \acs{APF} é a
 linha de base de campo potencial artificial. As colunas são, pela ordem: anomalias
 inspecionadas, desvios de rota, esquivas de risco, distância mínima ao risco, duração
 da missão, distância percorrida e resíduo de atualização. O total de anomalias do
-cenário é $3$ (E0--E4, APF) e $5$ (E5). O resíduo de atualização é
+cenário é $3$ (E0--E4, \acs{APF}) e $5$ (E5). O resíduo de atualização é
 $|\alpha\delta+\eta\Phi|$ completo, identicamente nulo quando a atualização de valor
-está inativa (E1, APF). O APF, sendo um controlador contínuo de forças, não possui
+está inativa (E1, \acs{APF}). O \acs{APF}, sendo um controlador contínuo de forças, não possui
 contagem discreta de desvios de rota.}
 \label{tab:res-principal}
 \footnotesize
@@ -340,7 +340,7 @@ E2                & $3{,}0\pm0{,}0$ & $4{,}0\pm0{,}0$ & $1{,}0\pm0{,}0$ & $4{,}8
 E3                & $3{,}0\pm0{,}0$ & $4{,}0\pm0{,}0$ & $1{,}0\pm0{,}0$ & $4{,}86\pm0{,}03$ & $364\pm1$ & $86{,}6\pm0{,}2$ & $0{,}020\pm0{,}010$\\
 E4                & $3{,}0\pm0{,}0$ & $4{,}0\pm0{,}0$ & $1{,}0\pm0{,}0$ & $4{,}87\pm0{,}03$ & $364\pm1$ & $86{,}5\pm0{,}1$ & $0{,}022\pm0{,}011$\\
 E5                & $4{,}9\pm0{,}3$ & $9{,}4\pm0{,}8$ & $1{,}0\pm0{,}0$ & $4{,}85\pm0{,}03$ & $397\pm4$ & $92{,}2\pm0{,}4$ & $0{,}022\pm0{,}008$\\
-APF               & $3{,}0\pm0{,}0$ & ---             & $1{,}0\pm0{,}0$ & $4{,}81\pm0{,}00$ & $404\pm5$ & $86{,}4\pm0{,}1$ & $0{,}000$\\
+\ac{APF}               & $3{,}0\pm0{,}0$ & ---             & $1{,}0\pm0{,}0$ & $4{,}81\pm0{,}00$ & $404\pm5$ & $86{,}4\pm0{,}1$ & $0{,}000$\\
 \hline
 \end{tabular}
 \end{table}
@@ -360,11 +360,11 @@ circuito sem desvio.}
 \includegraphics[width=0.95\textwidth]{figuras/box_panel}
 \caption{Distribuições por execução das métricas principais ($\triangle$ = média),
 todas no cenário \texttt{default}: a patrulha fixa, a linha de base de campo
-potencial (APF), o supervisor heurístico genérico (HEU), a variante de seleção de um
+potencial (\acs{APF}), o supervisor heurístico genérico (HEU), a variante de seleção de um
 fator (HEU-sel) e a camada proposta. A patrulha fixa nunca inspeciona nem recua; as
 quatro configurações reativas inspecionam as três anomalias, e nenhuma diferença
 estatisticamente detectável foi encontrada entre HEU-sel e a camada proposta em
-qualquer das métricas exibidas. O HEU executa um segundo recuo e o APF precisa de
+qualquer das métricas exibidas. O HEU executa um segundo recuo e o \acs{APF} precisa de
 missão mais longa para as mesmas inspeções.}
 \label{fig:res-box}
 \end{figure}
@@ -376,7 +376,7 @@ As comparações da seção anterior contrastam a camada reativa com linhas de b
 ou não podem desviar (a patrulha fixa) ou alteram o controlador além do supervisor
 (a linha de base de campo potencial). Nenhuma delas isola o \emph{campo} do ato de
 desviar. Acrescentam-se, portanto, duas configurações que rodam sobre o \emph{mesmo}
-controlador Nav2/MPPI, com a mesma percepção, o mesmo \textit{keep-out}, as mesmas
+controlador \ac{Nav2}/MPPI, com a mesma percepção, o mesmo \textit{keep-out}, as mesmas
 poses de aproximação, o mesmo critério de confirmação e a mesma lógica de retorno à
 patrulha:
 
@@ -425,7 +425,7 @@ preempta, mas não mantém o canal de risco aberto. O HEU inspeciona a anomalia
 colocalizada (mediana $4$ de $4$ contra $3$ da camada proposta) e paga por isso: o
 afastamento mínimo cai de $4{,}84$ para $2{,}23$~m ($\delta$ de Cliff $-1{,}00$ na
 convenção uniforme da tese: o braço comparado é o menor,
-separação completa; IC \textit{bootstrap} da diferença $[+2{,}60;+2{,}63]$~m;
+separação completa; \ac{IC} \textit{bootstrap} da diferença $[+2{,}60;+2{,}63]$~m;
 $p<0{,}0001$), os recuos sobem de $1$ para $4$ conforme o supervisor oscila, a
 duração da missão cresce cerca de $106$~s, e o tempo até inspecionar o alvo
 prioritário atrasa cerca de $105$~s em ambas as modalidades ($345{,}0$ contra
@@ -455,7 +455,7 @@ afastamento são da ordem de centímetros.
 \centering
 \caption{Camada proposta contra supervisor genérico de
 detectar--selecionar--desviar--retornar (HEU) e contra variante de seleção de um
-fator (HEU-sel), todos sobre o mesmo controlador Nav2/MPPI. Medianas sobre execuções
+fator (HEU-sel), todos sobre o mesmo controlador \acs{Nav2}/MPPI. Medianas sobre execuções
 válidas. O $\delta$ de Cliff segue a convenção uniforme da tese --- braço comparado
 menos método, positivo quando o HEU apresenta o valor maior. O bloco \texttt{default}
 pertence à família de comparação primária e traz $p$ corrigido por Holm, marcado com
@@ -631,7 +631,7 @@ evento, faixa de distância e setor de rumo, com ações em
 $\{$avançar, esquerda, direita, parar$\}$. Durante o episódio reativo é essa tabela
 que escolhe a ação, em modo \textit{greedy}, comandando diretamente a velocidade do
 robô: enquanto no método proposto a tabela é passiva e o disparo por limiar emite
-uma meta ao Nav2/MPPI. A formulação completa, o orçamento de treinamento e o
+uma meta ao \ac{Nav2}/MPPI. A formulação completa, o orçamento de treinamento e o
 \textit{checkpoint} estão na Seção~\ref{sec:setup-qdriven}.
 
 %% Corrigido em 13/11/2026. A redacao anterior dizia "tudo o mais e compartilhado"
@@ -678,7 +678,7 @@ pacote de reprodutibilidade (Seção~\ref{sec:setup-repro}).
 \caption{Método proposto contra o baseline \textsc{Q-driven} de aprendizado por
 reforço comportamental, nos três cenários. Medianas sobre execuções válidas,
 $n=10$ por configuração. $\delta$ é o Cliff's delta (positivo quando o
-\textsc{Q-driven} apresenta valor maior) e o intervalo é o IC~$95\%$
+\textsc{Q-driven} apresenta valor maior) e o intervalo é o \acs{IC}~$95\%$
 \textit{bootstrap} da diferença de médias. Contrastes exploratórios; a correção de
 Holm é interna à família de vinte e quatro testes descrita no texto, da qual esta
 tabela exibe quinze linhas; as outras nove são nulas nos dois braços. $\delta$ e o intervalo seguem a convenção
@@ -687,7 +687,7 @@ objetos distintos: o $p$ é de um teste de \emph{postos} e o intervalo é da
 \emph{diferença de médias}, de modo que um $p$ pequeno com intervalo contendo zero ---
 como em duração da missão no cenário \texttt{conflict} --- não é inconsistência, e o
 $p$ não deve ser lido como evidência sobre a diferença de médias. Não se compara o
-número de desvios de rota: a métrica conta metas enviadas ao Nav2 e o
+número de desvios de rota: a métrica conta metas enviadas ao \acs{Nav2} e o
 \textsc{Q-driven} comanda velocidade diretamente, de modo que seu zero é artefato de
 definição e não desempenho.}
 \label{tab:res-qdriven}
@@ -741,7 +741,7 @@ maduros.
 Terceiro, \emph{esse custo só se manifesta na missão quando a densidade de eventos o
 impede de ser absorvido}. Em \texttt{default} e \texttt{conflict} a missão do baseline
 até termina cerca de três segundos mais cedo, porque ele dispensa as idas e voltas de
-meta do Nav2 e percorre pouco menos de um metro a menos; o acréscimo em investigação
+meta do \ac{Nav2} e percorre pouco menos de um metro a menos; o acréscimo em investigação
 cabe nas folgas da ronda. No cenário adverso --- cinco anomalias aglomeradas sobre o
 mesmo risco único do cenário padrão --- ele deixa de caber: a missão passa de $397{,}7$ para $502{,}8$~s, um
 acréscimo de $105$~s ou $26\%$, com $\delta=+1{,}00$ e intervalo de confiança
@@ -980,11 +980,11 @@ Os valores de afastamento e de tempo radial até a colisão abaixo são mínimos
 \emph{de missão inteira} relativos à localização do risco, incluindo o período
 anterior à ativação: o coletor não reinicia essas métricas na ativação. Esses
 resultados comparam, portanto, margens de nível de missão no cenário de risco
-emergente, e não estimam efeito de TTC pós-ativação separado. O tempo de simulação
+emergente, e não estimam efeito de \ac{TTC} pós-ativação separado. O tempo de simulação
 preservado na auditoria permite localizar o mínimo de \emph{distância}: ele é
 atingido após a ativação em todas as $18$ execuções dinâmicas válidas. Não se estende
-isso ao mínimo de TTC --- que, sendo uma razão envolvendo velocidade radial, pode já
-carregar valor anterior à ativação ---, de modo que a diferença de TTC é relatada
+isso ao mínimo de \ac{TTC} --- que, sendo uma razão envolvendo velocidade radial, pode já
+carregar valor anterior à ativação ---, de modo que a diferença de \ac{TTC} é relatada
 estritamente como margem de missão inteira.
 
 Com o recuo reativo ativo (DHa) a preempção dispara em \emph{toda execução válida}
@@ -1000,7 +1000,7 @@ inspeção, aproximando-se a $2{,}22\pm0{,}01$~m ($4{,}72\pm0{,}21$~s).
 %% abortada e a margem apareceu de todo modo, o que mostra que o deslocamento nao e
 %% condicao necessaria do efeito.
 A intervenção comparada, portanto, compra margem contra um risco emergente. Em
-afastamento mínimo, \textbf{DHa supera DHb em $0{,}33$~m} (IC $95\%$ de
+afastamento mínimo, \textbf{DHa supera DHb em $0{,}33$~m} (\ac{IC} $95\%$ de
 $[0{,}23;0{,}42]$ para a diferença DHa menos DHb; $|\delta|$ de Cliff igual a $1$, isto
 é, \emph{separação completa} entre os dois conjuntos de execuções, no sentido favorável
 a DHa; $p=4{,}6\times10^{-5}$). Em margem de tempo radial até a colisão,
@@ -1202,7 +1202,7 @@ longo de todo o trabalho.
 Baixá-lo para $0{,}20$ não produziu diferença estatisticamente detectável
 (afastamento $4{,}85$ contra $4{,}83$~m, $p=0{,}39$; inspeções e recuos idênticos).
 Elevá-lo para $0{,}40$ \emph{degrada} a segurança: o afastamento mínimo cai para
-$3{,}78$~m ($\delta$ de Cliff $+1{,}00$, IC \textit{bootstrap} da diferença
+$3{,}78$~m ($\delta$ de Cliff $+1{,}00$, \ac{IC} \textit{bootstrap} da diferença
 $[+0{,}99;+1{,}10]$~m, $p<0{,}0001$) e a missão se alonga em $9{,}1$~s, porque limiar
 de elegibilidade mais alto significa que o risco é reconhecido mais tarde e, portanto,
 mais perto. Relatam-se esses dois contrastes sem inferir curva de resposta geral a
@@ -1273,10 +1273,10 @@ $404\pm5$~s) sobre comprimento de caminho essencialmente igual ($86{,}6$ contra
 $86{,}4$~m, diferença de $0{,}2$~m que não se lê como vantagem em direção alguma).
 
 É preciso ser explícito quanto ao que essa comparação \emph{não} isola: a linha de
-base APF substitui o supervisor reativo \emph{e} o controlador --- ela comanda
-velocidades diretamente, em vez de emitir metas ao Nav2/MPPI ---, de modo que a
+base \ac{APF} substitui o supervisor reativo \emph{e} o controlador --- ela comanda
+velocidades diretamente, em vez de emitir metas ao \ac{Nav2}/MPPI ---, de modo que a
 diferença confunde supervisor com controlador. Quanto ao ajuste, declaram-se
-procedimento e valores. Os ganhos do APF foram calibrados para que a linha de base
+procedimento e valores. Os ganhos do \ac{APF} foram calibrados para que a linha de base
 dispare dentro do mesmo raio de sensoriamento da camada proposta --- atração cruzando
 seu limiar em cerca de $4$ a $5$~m para \textit{waypoints} e repulsão na passagem a
 cerca de $4{,}7$~m do risco lateral ---, critério de comparabilidade que foi o
@@ -1334,7 +1334,7 @@ estimativa ruidosa de posição conduz o robô a um ponto a partir do qual o ava
 não consegue confirmar a chegada à anomalia \emph{verdadeira}, de modo que $6$ das
 $27$ inspeções comprometidas (ao longo das $9$ execuções válidas) são
 \emph{rejeições na confirmação}, e não esgotamentos de tempo ou abortos de
-navegação, dos quais os arquivos CSV não registram nenhum. A inspeção completa
+navegação, dos quais os arquivos \ac{CSV} não registram nenhum. A inspeção completa
 sucede, portanto, em $4$ de $9$ execuções válidas ($2{,}3\pm0{,}7$ anomalias;
 intervalo de Wilson de $95\%$ $[0{,}19;\,0{,}73]$ para a taxa de conclusão por
 missão).
@@ -1822,7 +1822,7 @@ está desligado, de modo que a semente não altera nada: \textbf{não há aleato
 planejada nessas repetições}. A variabilidade observada entre elas vem da
 não-determinação da simulação e do \textit{middleware} --- passo de integração física,
 instantes de chegada de mensagem, ordem de atendimento de \textit{callbacks}, tempo de
-planejamento do Nav2 ---, e não de um fator sorteado. É também a razão pela qual
+planejamento do \ac{Nav2} ---, e não de um fator sorteado. É também a razão pela qual
 tantos desfechos discretos aparecem como constantes ao longo das dez execuções.
 Somente nas duas configurações de ruído a semente produz realizações distintas, e
 nessas ela é a semente da execução, de modo que as realizações são independentes entre

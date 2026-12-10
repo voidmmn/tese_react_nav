@@ -8,21 +8,21 @@ Os resultados obtidos são relatados no Capítulo~\ref{cap:resultados}.
 \section{Ambiente de Simulação e Pilha de \textit{Software}}
 \label{sec:setup-ambiente}
 
-Os experimentos rodam sobre ROS~2 Humble com Gazebo Fortress (Ignition Gazebo~6)
+Os experimentos rodam sobre \ac{ROS}~2 Humble com Gazebo Fortress (Ignition Gazebo~6)
 como simulador de física, interligados por \texttt{ros\_gz}. O robô é uma plataforma
 de tração diferencial (\emph{inspector\_bot}) com sensor planar de distância de
 $360^\circ$.
 
-O planejamento global de caminho usa a pilha Nav2 com o planejador global
-\emph{NavfnPlanner} e um controlador \textit{Model Predictive Path Integral} (MPPI)
+O planejamento global de caminho usa a pilha \ac{Nav2} com o planejador global
+\emph{NavfnPlanner} e um controlador \textit{Model Predictive Path Integral} (\acs{MPPI})\acused{MPPI}
 para seguimento de caminho (modelo de movimento diferencial, frequência de controle
-de $20$~Hz) sobre um mapa de ocupação \emph{estático}. A pilha Nav2 é configurada com
-\textit{Adaptive Monte Carlo Localization} (AMCL), cujo princípio é descrito na
+de $20$~Hz) sobre um mapa de ocupação \emph{estático}. A pilha \ac{Nav2} é configurada com
+\textit{Adaptive Monte Carlo Localization} (\acs{AMCL})\acused{AMCL}, cujo princípio é descrito na
 Seção~\ref{sec:fund-localizacao}, mas nestes experimentos a
 transformada \texttt{map}$\rightarrow$\texttt{odom} é mantida fixa, de modo que a
 pose do robô é exata e a deriva de localização não é modelada; a pose usada pelos nós
 de percepção e de métricas é, portanto, a transformada verdadeira no referencial do
-mapa, e não uma estimativa do AMCL.
+mapa, e não uma estimativa do \ac{AMCL}.
 
 Os \textit{costmaps} usam raio do robô de $0{,}25$~m, raio de inflação de $0{,}55$~m
 e fator de escala de custo de $3{,}0$; a tolerância de meta é de $0{,}25$~m.
@@ -149,7 +149,7 @@ E2  & Stay Alert                   & 0,3   & \checkmark & ---        & \texttt{d
 E3  & Stay Alert                   & 0,5   & \checkmark & ---        & \texttt{default} (3/1)\\
 E4  & Stay Alert                   & 0,8   & \checkmark & ---        & \texttt{default} (3/1)\\
 E5  & Stay Alert                   & 0,5   & \checkmark & ---        & \texttt{adverse} (5/1)\\
-APF & campo potencial              & ---   & \checkmark & ---        & \texttt{default} (3/1)\\
+\ac{APF} & campo potencial              & ---   & \checkmark & ---        & \texttt{default} (3/1)\\
 RHM & Stay Alert                   & 0,5   & \checkmark & \checkmark & \texttt{route\_hazard} (3/1)\\
 RHB & nenhuma                      & ---   & ---        & ---        & \texttt{route\_hazard} (3/1)\\
 N1  & Stay Alert (ruído moderado)  & 0,5   & \checkmark & ---        & \texttt{default} (3/1)\\
@@ -240,7 +240,7 @@ variabilidade observada provém da não-determinação da simulação e do
 realizações distintas. A Seção~\ref{sec:res-ameacas} discute o que isso permite
 generalizar.
 
-As nove execuções imóveis distribuem-se por oito configurações --- APF, HEUc, HEUd,
+As nove execuções imóveis distribuem-se por oito configurações --- \ac{APF}, HEUc, HEUd,
 HYSoff, KOb, N2 e RHM com uma cada, DHa com duas ---, de modo que nenhuma configuração
 fica com menos de oito execuções válidas. As nove execuções interrompidas pelo limite
 são \emph{todas} da configuração KOb, que não concluiu a missão em nenhuma delas dentro
@@ -295,14 +295,14 @@ execuções da matriz:
         contador de aplicações, acrescentado ao campo, que as denunciou. A bateria foi
         relançada somente após um ensaio de uma execução confirmar a contagem esperada.
         \item \textbf{Bateria noturna de 01/09/2026}: substituída, e com os
-        \textit{logs} de lançamento não preservados: restam os CSVs. É a única
+        \textit{logs} de lançamento não preservados: restam os \acp{CSV}. É a única
         lacuna de registro entre os descartes, e fica declarada como tal.
     \end{itemize}
 
     A reconciliação acompanha o pacote de reprodutibilidade em dois níveis, ambos
     gerados por \texttt{gerar\_reconciliacao.py}. O agregado, em
     \texttt{reconciliacao\_lancamentos.csv}, traz diretório por diretório e rótulo
-    por rótulo, com lançamentos, CSVs, origem e critério de exclusão. O
+    por rótulo, com lançamentos, \acp{CSV}, origem e critério de exclusão. O
     \emph{inventário individual}, em
     %% Quebra permitida em 17/11/2026: o nome inteiro nao cabia na largura reduzida
     %% pelo recuo do itemize e estourava a margem em 69,76pt.
@@ -312,7 +312,7 @@ execuções da matriz:
     conferir \emph{qual} execução foi descartada e por quê. A lacuna do lote de
     $01/09/2026$ aparece ali como linha própria, declarando que seus \textit{logs}
     não foram preservados, em vez de ser preenchida por estimativa a partir da
-    contagem de CSVs. Nenhum diretório fica sem classificação. Uma execução
+    contagem de \acp{CSV}. Nenhum diretório fica sem classificação. Uma execução
     descartada não é uma execução da matriz, e nenhuma delas entra em qualquer tabela
     de resultados.
 
@@ -485,7 +485,7 @@ Campo $\Phi$ & pesos (térm./acúst./risco) & 1,0 / 1,2 / $-1{,}5$\\
           & refratário $t_{\text{ref}}$ & 8~s\\
 Avaliador & distância de confirmação (métrica) & 3,3~m\\
 Zona de exclusão & raio de projeção; raio do disco & 5~m; 1,2~m\\
-Base APF  & distância de parada; orçamento & 1,8~m; 30~s\\
+Base \ac{APF}  & distância de parada; orçamento & 1,8~m; 30~s\\
           & ganhos $k_{\text{att}}$/$k_{\text{rep}}$/$k_{\text{obs}}$ & 1,5 / 4,0 / 0,6\\
           & disparo; saída (magnitude de força) & 0,15; 0,08\\
           & refratário pós-recuo & 12~s\\
@@ -575,7 +575,7 @@ da distribuição de treino.
 No Gazebo, o nó \textsc{Q-driven} roda a $10$~Hz, escolhe a ação pela tabela em modo
 guloso ($\varepsilon=0$) e publica velocidade diretamente, com distância de parada de
 $2{,}0$~m, afastamento seguro de $6{,}5$~m, permanência de $3$~s, orçamento de $30$~s e
-refratário de $12$~s. Durante um episódio reativo é ele, e não o Nav2, que comanda o
+refratário de $12$~s. Durante um episódio reativo é ele, e não o \ac{Nav2}, que comanda o
 robô; a patrulha deliberativa por baixo e o avaliador independente de inspeção são os
 mesmos do método.
 
@@ -597,8 +597,8 @@ delimitam o que o contraste sustenta:
     Sem esse veto a política colidiria com a geometria do mundo, que o simulador de
     treino não representa. Ele é parte da implementação comparada, e não da política.
     \item \textbf{O controlador não é compartilhado.} O método envia metas ao
-    Nav2/MPPI; o baseline comanda velocidade. É a diferença que o contraste quer medir,
-    mas implica que planejamento, suavização de trajetória e recuperação do Nav2 estão
+    \ac{Nav2}/MPPI; o baseline comanda velocidade. É a diferença que o contraste quer medir,
+    mas implica que planejamento, suavização de trajetória e recuperação do \ac{Nav2} estão
     presentes em um braço e ausentes no outro.
 \end{enumerate}
 
@@ -614,8 +614,8 @@ inferência mais forte.
 O código completo, o mundo simulado, os arquivos de lançamento, o executor de
 bateria e os \textit{scripts} de análise estão publicamente
 disponíveis\footnote{\texttt{github.com/voidmmn/tese\_react\_nav}}. \textit{Scripts}
-de instalação configuram ROS~2 Humble, Gazebo Fortress e Nav2; um \textit{script} de
-lote executa a matriz completa e grava um arquivo CSV por execução, e os
+de instalação configuram \ac{ROS}~2 Humble, Gazebo Fortress e \ac{Nav2}; um \textit{script} de
+lote executa a matriz completa e grava um arquivo \ac{CSV} por execução, e os
 \textit{scripts} de análise produzem as tabelas e os testes estatísticos relatados no
 Capítulo~\ref{cap:resultados}.
 
@@ -642,8 +642,8 @@ versão \texttt{tese-defesa-v6}. Trata-se de etiqueta anotada, de modo que ela r
 para um \textit{commit} único, recuperável por
 \texttt{git rev-parse tese-defesa-v6\textasciicircum\{commit\}}: não é preciso confiar em
 anotação à parte, nem em recurso do serviço de hospedagem. A anotação da etiqueta
-registra o \textit{commit} de origem, a contagem de páginas e a soma SHA-256 do PDF
-efetivamente entregue --- que por isso não precisa constar do próprio PDF. Quem for
+registra o \textit{commit} de origem, a contagem de páginas e a soma \ac{SHA}-256 do \ac{PDF}
+efetivamente entregue --- que por isso não precisa constar do próprio \ac{PDF}. Quem for
 conferir deve usar essa etiqueta, e não o ramo principal, que continua a receber
 trabalho posterior: o estado corrente do ramo principal \emph{não} é o estado avaliado
 aqui.
@@ -674,10 +674,10 @@ sobre qualquer uma das seis encontra o estado que existia quando ela foi criada.
 %% \allowbreak apos cada separador resolve sem alterar o texto impresso.
 A integridade dos dados é conferível sem depender do histórico de versionamento, e as
 duas baterias têm cobertura separada. O arquivo \texttt{results/CHECKSUMS.sha256} traz a
-soma SHA-256 de cada um dos $320$ arquivos CSV da matriz histórica, mais a trilha de
+soma \ac{SHA}-256 de cada um dos $320$ arquivos \ac{CSV} da matriz histórica, mais a trilha de
 auditoria por episódio, a tabela da família de comparação primária e o manifesto:
 $323$ registros, que devem fechar em $323/323$. O arquivo
-\texttt{results/\allowbreak CHECKSUMS\_\allowbreak verificacao\_\allowbreak decaimento.sha256} cobre, à parte, os $60$ CSVs
+\texttt{results/\allowbreak CHECKSUMS\_\allowbreak verificacao\_\allowbreak decaimento.sha256} cobre, à parte, os $60$ \acp{CSV}
 da verificação do relógio e o seu manifesto próprio: $61$ registros. Um arquivo
 corrompido, substituído ou ausente não passa nessas verificações, e é esse o teste que
 torna os números desta tese conferíveis em vez de aceitos por confiança.
@@ -729,7 +729,7 @@ tabela das vinte e cinco configurações com estimativa e nomeia as sete sem ela
     \item \texttt{analise\_estatistica.py} produz os testes, tamanhos de efeito,
     intervalos \textit{bootstrap} e correções de Holm do
     Capítulo~\ref{cap:resultados}, gravando \texttt{familia\_confirmatoria.csv};
-    \item \texttt{gerar\_tabela\_familia.py} converte esse CSV na
+    \item \texttt{gerar\_tabela\_familia.py} converte esse \ac{CSV} na
     Tabela~\ref{tab:res-familia}, e falha se os testes não forem exatamente quinze;
     \item \texttt{rescore\_confirmacao.py} produz o repontuamento retrospectivo da
     Tabela~\ref{tab:res-confirmacao} sobre a trilha de auditoria, sem executar nada;
@@ -784,7 +784,7 @@ especificadas e comparadas, e as condições da bateria desta tese estão regist
 no manifesto.
 
 O que é reproduzível por construção é a \emph{análise}:
-dados os mesmos CSVs, todo número relatado é regenerado pelos \textit{scripts} acima,
+dados os mesmos \acp{CSV}, todo número relatado é regenerado pelos \textit{scripts} acima,
 bit a bit.
 
 O desenho fica assim completo: um controlador compartilhado, cenários fixados por
