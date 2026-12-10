@@ -46,7 +46,138 @@ As soluções de inspeção robótica hoje implantadas em subestações operam, 
 A ronda pré-programada cobre o pátio de forma sistemática e não prevê resposta ao evento que surge fora da rota \cite{TJH2b2023Trends}. É uma restrição de projeto, não de implementação: um robô que executa uma sequência fixa de poses não dispõe de mecanismo para deixá-la, por mais saliente que seja o que ele detecte no caminho \cite{Wei2024Advancements}. Uma inspeção investigativa exige o oposto, que a trajetória e o foco se alterem em função do que se observa em tempo real.
 A navegação autônoma robusta neste ambiente é particularmente desafiadora devido a uma confluência de fatores ambientais e operacionais. Primeiramente, a presença de altos níveis de interferência eletromagnética ou \ac{EMI}, inerente às operações de alta tensão, pode afetar severamente o funcionamento de sensores eletrônicos e sistemas de comunicação do robô, comprometendo a aquisição de dados e a própria capacidade de navegação \cite{He2007EMCSubstation,tdworld2024Challenges}. Sensores de localização como GPS podem ser indisponíveis ou imprecisos, a ponto de os sistemas de navegação relatados para inspeção de subestação recorrerem à combinação de DGPS com odometria \cite{Yan2024CombinedNav}, e até mesmo sensores como \ac{LiDAR} e câmeras podem sofrer interferências ou degradação de desempenho.
 Adicionalmente, o ambiente físico das subestações impõe obstáculos consideráveis. A abundância de estruturas metálicas (equipamentos, grades, postes) pode causar múltiplas reflexões e oclusões para sensores baseados em ondas, como \ac{LiDAR} e radar, além de dificultar a interpretação de dados visuais \cite{Wijayathunga2023Challenges, Cai2025AttentionSeg}. A variabilidade nas condições de iluminação, alternando entre luz solar direta, sombras profundas e iluminação artificial noturna, degrada o desempenho de algoritmos de visão computacional. A necessidade de operar tanto em ambientes internos quanto externos adiciona outra camada de complexidade, exigindo que o sistema de navegação se adapte a diferentes tipos de terreno, condições atmosféricas e características espaciais \cite{Alatise2020Review}. A presença de obstáculos fixos e potencialmente dinâmicos (veículos de manutenção, pessoal) também requer capacidades avançadas de detecção e desvio.
-Portanto, o problema central de pesquisa abordado nesta tese reside na \textbf{limitação dos atuais \textit{frameworks} de navegação robótica para inspeção de subestações em lidar de forma adaptativa e reativa com a complexidade ambiental e a natureza dinâmica dos eventos de interesse}. Falta uma abordagem que use a saliência do que é percebido para guiar ativamente a navegação, permitindo que o robô seja ``atraído'' por anomalias relevantes e ``repelido'' por perigos, e que o faça de modo a permitir atribuir qual mecanismo entrega qual efeito. É esse recorte --- a \emph{lógica de decisão} que arbitra entre inspecionar e se afastar, e não a cadeia de percepção que a alimenta --- que esta tese ataca.
+Foi desse diagnóstico que partiu a proposta de qualificação desta pesquisa. Ali, o problema central foi formulado como a \textbf{limitação dos atuais \textit{frameworks} de navegação robótica para inspeção de subestações em lidar de forma adaptativa e reativa com a complexidade ambiental e a natureza dinâmica dos eventos de interesse}. Falta uma abordagem que use a saliência do que é percebido para guiar ativamente a navegação, permitindo que o robô seja ``atraído'' por anomalias relevantes e ``repelido'' por perigos, e que o faça de modo a permitir atribuir qual mecanismo entrega qual efeito. A formulação é ampla de propósito: abrange percepção, fusão, aprendizado e controle. A Seção~\ref{sec:intro-escopo} mostra como os primeiros resultados a estreitaram até o recorte que esta tese efetivamente ataca --- a \emph{lógica de decisão} que arbitra entre inspecionar e se afastar, e não a cadeia de percepção que a alimenta.
+
+\section{Da Proposta Qualificada ao Problema desta Tese}
+\label{sec:intro-escopo}
+
+A proposta qualificada previa um \textit{framework} de cinco módulos --- aquisição
+multissensorial, fusão sensorial heterogênea, detecção de eventos, decisão por
+aprendizado por reforço e controle reativo integrado a \ac{SLAM} e a modelos
+tridimensionais ---, no qual a decisão de aproximar-se de uma anomalia ou afastar-se
+de um risco seria \emph{aprendida}. O que esta tese entrega é mais estreito e mais
+fundo: a arquitetura de duas camadas do Capítulo~\ref{cap:proposta}, submetida a um
+desenho experimental que atribui a cada mecanismo o efeito que ele de fato produz. O
+estreitamento foi decidido ao longo do desenvolvimento, e decidido pelos resultados.
+Cabe dizer quais resultados, e com que consequências.
+
+\begin{enumerate}
+    \item \textbf{O ganho de segurança não vem da ponderação reativa.} Uma patrulha
+    fixa portando a mesma zona de exclusão disparada por detecção, e sem qualquer
+    supervisor reativo, alcançou afastamento mínimo mediano de $1{,}73$~m, contra
+    $1{,}71$~m da ablação que retém a inspeção reativa: sem diferença
+    estatisticamente detectável ($p_{\mathrm{Holm}}=0{,}4194$). O que a camada
+    reativa acrescenta sobre a patrulha fixa são as inspeções ($3$ contra $0$ de
+    $3$), não o afastamento. Um \textit{framework} organizado em torno da modulação
+    do sinal de resposta estaria, portanto, organizado em torno do componente errado.
+
+    \item \textbf{A tabela de valor não seleciona as ações executadas.} As transições
+    da máquina de estados leem o campo bruto $\Phi$, e não o peso afetivo $\eta$ da
+    atualização de valor; o movimento provém das metas enviadas ao Nav2/MPPI. Em
+    consequência, uma varredura sobre $\eta$ não mede sensibilidade comportamental,
+    e nenhum experimento conduzido atribuiu efeito observável à atualização. Treinar
+    uma política sobre essa tabela exigiria política de exploração, mapeamento de
+    ação para velocidade e comparação contra \textit{Q-learning} tabular comum: um estudo próprio, e não um módulo a mais. Esse estudo foi posteriormente
+    conduzido em sua forma executada e é relatado na Seção~\ref{sec:res-qdriven}:
+    uma política tabular aprendida, selecionando a ação executada, não altera a
+    completude de inspeção nem a segurança, e custa tempo na subtarefa reativa.
+
+%% Reescrito em 13/11/2026. A versao anterior afirmava que percepcao e localizacao
+    %% realistas "impediriam a atribuicao". Isso e forte demais: elas poderiam ser
+    %% compartilhadas e controladas entre bracos. A justificativa suficiente e de
+    %% custo e de isolamento, nao de impossibilidade.
+    \item \textbf{Percepção e localização realistas elevam o custo do isolamento.} Com
+    uma cadeia de percepção real e localização estimada em tempo de execução, o erro de
+    detecção e o erro de localização passam a contribuir para a variância dos desfechos
+    medidos, de sorte que separar o efeito da regra de arbitragem exigiria mais
+    execuções por braço e um controle explícito dessas fontes. Isso \emph{não} as torna
+    incompatíveis com atribuição: elas poderiam ser compartilhadas entre os braços e
+    controladas pelo desenho, como de fato se faz na varredura de ruído de percepção
+    (Seção~\ref{sec:res-ruido}), em que as duas realizações de ruído entram em todos os
+    braços comparados. A justificativa desta tese é mais modesta e é a suficiente: o
+    estudo \emph{isola o supervisor sob condições idealizadas} e deixa expressamente
+    aberta a sua validade externa, em vez de alegar que condições realistas seriam
+    inviáveis.
+\end{enumerate}
+
+Diante disso, três decisões de projeto foram tomadas, e são declaradas aqui como
+\emph{controles de confundimento}, não como omissões. A saída da cadeia de percepção
+foi abstraída em eventos --- modalidade, intensidade e posição ---, conforme a
+Seção~\ref{sec:prop-sensoriamento}. A transformada de localização foi mantida fixa.
+E a atualização de valor foi registrada como nota de projeto na
+Seção~\ref{sec:prop-atualizacao}, com a ressalva explícita de que não governa o
+comportamento avaliado. O preço dessas três escolhas é a validade externa: os
+resultados falam da lógica de decisão da arquitetura, e não de um sistema pronto para
+implantação, como a Seção~\ref{sec:prop-nao-abordado} delimita. O que elas compram é
+a validade interna que torna a atribuição possível.
+
+O objeto da tese, portanto, deslocou-se de \emph{integrar} para \emph{atribuir}. Essa
+troca não reduziu a exigência experimental; aumentou-a. Onde a proposta previa
+comparação contra métodos de rotas pré-definidas, a avaliação do
+Capítulo~\ref{cap:avaliacao} acrescenta um controlador de campo potencial artificial,
+uma heurística genérica de detectar--selecionar--desviar--retornar executada sobre o
+\emph{mesmo} controlador Nav2/MPPI, variantes de um único fator e ablações da
+resposta de segurança, com tamanhos de efeito, intervalos de confiança, testes
+livres de distribuição e de equivalência, correção de Holm e denominadores
+explícitos.
+
+Nada do que a proposta reuniu foi descartado do documento. A fundamentação sobre
+fusão sensorial heterogênea e aprendizado por reforço permanece nos
+Capítulos~\ref{cap:fundamentacao} e~\ref{cap:revisao}, porque é o contexto que
+motivou a investigação e que situa a arquitetura entre as alternativas. A
+heterogeneidade sensorial permanece no modelo de eventos, que distingue as
+modalidades térmica, acústica e de risco com parâmetros próprios. A formulação de
+valor permanece como nota de projeto, com o resíduo completo reportado no
+Capítulo~\ref{cap:resultados}. O que mudou foi o que se \emph{reivindica} como
+entregue e demonstrado. A Tabela~\ref{tab:intro-escopo} faz essa correspondência,
+objetivo por objetivo.
+
+\begin{table}[htb]
+\centering
+\caption{Correspondência entre os objetivos específicos da proposta de qualificação e
+o que esta tese entrega.}
+\label{tab:intro-escopo}
+\footnotesize
+\begin{tabular}{p{0.30\textwidth}p{0.17\textwidth}p{0.42\textwidth}}
+\hline
+\textbf{Objetivo da proposta} & \textbf{Situação} & \textbf{Onde está nesta tese}\\
+\hline
+Propor arquitetura modular (fusão, detecção, decisão aprendida, controle integrado a
+\ac{SLAM} e modelos 3D) &
+Entregue em forma modificada &
+Arquitetura de duas camadas do Capítulo~\ref{cap:proposta}, com abstração de eventos
+no lugar do módulo de fusão e acionamento por limiar no lugar da decisão aprendida\\
+\hline
+Investigar e implementar técnicas de fusão sensorial &
+Não entregue &
+Tratada como fundamentação (Capítulos~\ref{cap:fundamentacao}
+e~\ref{cap:revisao}); substituída pela abstração de eventos
+(Seção~\ref{sec:prop-sensoriamento}) e nomeada em trabalhos futuros
+(Seção~\ref{sec:conc-futuro})\\
+\hline
+Desenvolver e treinar modelo de aprendizado por reforço &
+Entregue como formulação, análise e comparação executada &
+Seção~\ref{sec:prop-atualizacao}; resíduo completo
+$|\alpha\delta+\eta\Phi|$ no Capítulo~\ref{cap:resultados}; e baseline
+\textsc{Q-driven} --- tabela $Q$ treinada com recompensa aumentada por $\Phi$,
+selecionando a ação executada --- medido contra o método nos três cenários
+(Seção~\ref{sec:res-qdriven})\\
+\hline
+Integrar com \ac{SLAM} e modelos tridimensionais &
+Não entregue como proposto &
+Transformada de localização mantida fixa, por controle de confundimento
+(Seção~\ref{sec:prop-nao-abordado})\\
+\hline
+Validar por simulação contra métodos de rotas pré-definidas &
+Entregue e ampliado &
+Capítulo~\ref{cap:avaliacao}: além da patrulha fixa, campo potencial artificial,
+heurística genérica sobre o mesmo controlador, variantes de um fator e ablações,
+com tratamento estatístico completo\\
+\hline
+\end{tabular}
+\end{table}
+
+O funil, portanto, vai do \textit{framework} de cinco módulos da qualificação a uma única camada de decisão, e da pergunta \emph{funciona?} à pergunta \emph{o que cada mecanismo entrega, e a que custo?}. É essa pergunta que a próxima seção formula.
 
 \section{Problema de Pesquisa}
 \label{sec:intro-problema}
@@ -55,7 +186,7 @@ Portanto, o problema central de pesquisa abordado nesta tese reside na \textbf{l
 %% que a pergunta de pesquisa nao estava enunciada em lugar algum do documento. As
 %% subperguntas abaixo sao, uma a uma, o contraste experimental que as responde.
 
-Robôs de inspeção de subestações em operação seguem rondas pré-programadas: o percurso
+Delimitado o objeto, o problema pode ser dito com precisão. Robôs de inspeção de subestações em operação seguem rondas pré-programadas: o percurso
 é fixo e não se altera em função do que o robô percebe no caminho
 \cite{TJH2b2023Trends,Liu2016VisualNavSubstation}. A literatura que propõe superar essa
 limitação acopla percepção e reação em sistemas que percebem, decidem e se desviam ao
@@ -207,6 +338,65 @@ experimentalmente a cada mecanismo o efeito que ele de fato produz.
 %% metodologia e conclusao, o que deixava o leitor sem saber o que e herdado, o que e
 %% modificacao e qual evidencia sustenta cada uma. Cada item declara os cinco campos
 %% na mesma ordem, e nenhum deles omite a limitacao.
+\section{Metodologia}
+
+A abordagem adotada foi construtiva e experimental. A pesquisa foi conduzida nas
+seguintes fases:
+
+\begin{enumerate}
+    \item \textbf{Revisão da literatura.} Revisão crítica da
+    literatura em robótica móvel autônoma, navegação em ambientes complexos, fusão
+    de sensores heterogêneos, aprendizado por reforço aplicado à robótica e inspeção
+    de subestações elétricas, consolidando o estado da arte e identificando as
+    lacunas que o trabalho ataca (Capítulos~\ref{cap:fundamentacao}
+    e~\ref{cap:revisao}).
+
+    \item \textbf{Projeto da arquitetura.} Definição da separação em camada
+    deliberativa e camada reativa, da formulação do campo com seus dois canais de
+    memória, da regra de precedência e da máquina de estados, bem como da expressão
+    deliberativa da repulsão (Capítulo~\ref{cap:proposta}).
+
+    \item \textbf{Implementação.} Implementação como pacotes ROS~2 Humble, com
+    navegação pela pilha Nav2 (planejador global NavfnPlanner e controlador MPPI) e
+    simulação física em Gazebo Fortress. A saída da cadeia de percepção foi
+    abstraída como eventos --- modalidade, intensidade e posição ---, simplificação
+    deliberada e delimitada, discutida na Seção~\ref{sec:prop-nao-abordado}.
+
+%% Corrigido em 13/11/2026: a contagem anterior ("vinte configuracoes") nao fechava
+    %% com a matriz nem com os dados em disco. O censo da Tabela~\ref{tab:setup-censo} da
+    %% 32 pares configuracao-cenario e 320 execucoes tentadas.
+    \item \textbf{Avaliação experimental.} Execução de uma matriz de $32$ pares
+    configuração--cenário sobre seis cenários, com dez execuções tentadas por par ---
+    $320$ ao todo, das quais $311$ válidas ---, abrangendo linhas de base, ablações,
+    cenários de conflito e de risco emergente, varreduras de limiar e de histerese e
+    perturbações de ruído de percepção (Capítulo~\ref{cap:avaliacao}, com o censo na
+    Seção~\ref{sec:setup-censo}).
+
+    \item \textbf{Análise estatística.} Comparações por testes livres de
+    distribuição, com tamanhos de efeito, intervalos \textit{bootstrap} e correção
+    de multiplicidade dentro de uma família de comparação declarada, mantendo
+    explícita a fronteira entre alegações primárias e exploratórias
+    (Capítulo~\ref{cap:resultados}).
+\end{enumerate}
+
+A \autoref{fig:metodologia} apresenta um fluxograma da metodologia geral.
+
+\begin{figure}[h]
+    \centering
+%% Figura refeita em 12/11/2026. A versao anterior (fig_metodologia.jpg, ainda em
+%% figuras/ mas nao mais referenciada) trazia "PROJETO E DESENVOLVIMENTO DO
+%% FRAMEWORK" e "IMPLEMENTACAO E TREINAMENTO DOS COMPONENTES CHAVE" -- vocabulario
+%% da proposta de qualificacao. Nao houve treinamento, e as fases agora sao as
+%% efetivamente executadas, na mesma ordem do texto desta secao.
+    \includegraphics[width=0.8\textwidth]{figuras/fig_metodologia.pdf}
+%% Legenda ampliada em 14/11/2026: a figura passou a registrar, por fase, o capitulo
+%% correspondente e o produto entregue, e nao apenas o nome da fase.
+    \caption{Fluxograma da metodologia adotada. Para cada fase, a figura registra o
+    capítulo em que ela é desenvolvida e o produto que dela resultou.}
+    \legend{Fonte: Elaborada pelo autor.}
+    \label{fig:metodologia}
+\end{figure}
+
 \section{Contribuições}
 \label{sec:intro-contribuicoes}
 
@@ -361,202 +551,16 @@ sufixo que assinala árvore alterada atesta a alteração sem reconstruir o seu 
 %% de escopo em relacao a proposta qualificada em 12/09/2026. O enquadramento e
 %% deliberado: a decisao e do autor e a justificativa e a evidencia das proprias
 %% simulacoes. A Secao~\ref{sec:conc-escopo} faz a retrospectiva e remete a esta.
-\section{Delimitação de Escopo}
-\label{sec:intro-escopo}
-
-A proposta qualificada previa um \textit{framework} de cinco módulos --- aquisição
-multissensorial, fusão sensorial heterogênea, detecção de eventos, decisão por
-aprendizado por reforço e controle reativo integrado a \ac{SLAM} e a modelos
-tridimensionais ---, no qual a decisão de aproximar-se de uma anomalia ou afastar-se
-de um risco seria \emph{aprendida}. O que esta tese entrega é mais estreito e mais
-fundo: a arquitetura de duas camadas do Capítulo~\ref{cap:proposta}, submetida a um
-desenho experimental que atribui a cada mecanismo o efeito que ele de fato produz. O
-estreitamento foi decidido ao longo do desenvolvimento, e decidido pelos resultados.
-Cabe dizer quais resultados, e com que consequências.
-
-\begin{enumerate}
-    \item \textbf{O ganho de segurança não vem da ponderação reativa.} Uma patrulha
-    fixa portando a mesma zona de exclusão disparada por detecção, e sem qualquer
-    supervisor reativo, alcançou afastamento mínimo mediano de $1{,}73$~m, contra
-    $1{,}71$~m da ablação que retém a inspeção reativa: sem diferença
-    estatisticamente detectável ($p_{\mathrm{Holm}}=0{,}4194$). O que a camada
-    reativa acrescenta sobre a patrulha fixa são as inspeções ($3$ contra $0$ de
-    $3$), não o afastamento. Um \textit{framework} organizado em torno da modulação
-    do sinal de resposta estaria, portanto, organizado em torno do componente errado.
-
-    \item \textbf{A tabela de valor não seleciona as ações executadas.} As transições
-    da máquina de estados leem o campo bruto $\Phi$, e não o peso afetivo $\eta$ da
-    atualização de valor; o movimento provém das metas enviadas ao Nav2/MPPI. Em
-    consequência, uma varredura sobre $\eta$ não mede sensibilidade comportamental,
-    e nenhum experimento conduzido atribuiu efeito observável à atualização. Treinar
-    uma política sobre essa tabela exigiria política de exploração, mapeamento de
-    ação para velocidade e comparação contra \textit{Q-learning} tabular comum: um estudo próprio, e não um módulo a mais. Esse estudo foi posteriormente
-    conduzido em sua forma executada e é relatado na Seção~\ref{sec:res-qdriven}:
-    uma política tabular aprendida, selecionando a ação executada, não altera a
-    completude de inspeção nem a segurança, e custa tempo na subtarefa reativa.
-
-%% Reescrito em 13/11/2026. A versao anterior afirmava que percepcao e localizacao
-    %% realistas "impediriam a atribuicao". Isso e forte demais: elas poderiam ser
-    %% compartilhadas e controladas entre bracos. A justificativa suficiente e de
-    %% custo e de isolamento, nao de impossibilidade.
-    \item \textbf{Percepção e localização realistas elevam o custo do isolamento.} Com
-    uma cadeia de percepção real e localização estimada em tempo de execução, o erro de
-    detecção e o erro de localização passam a contribuir para a variância dos desfechos
-    medidos, de sorte que separar o efeito da regra de arbitragem exigiria mais
-    execuções por braço e um controle explícito dessas fontes. Isso \emph{não} as torna
-    incompatíveis com atribuição: elas poderiam ser compartilhadas entre os braços e
-    controladas pelo desenho, como de fato se faz na varredura de ruído de percepção
-    (Seção~\ref{sec:res-ruido}), em que as duas realizações de ruído entram em todos os
-    braços comparados. A justificativa desta tese é mais modesta e é a suficiente: o
-    estudo \emph{isola o supervisor sob condições idealizadas} e deixa expressamente
-    aberta a sua validade externa, em vez de alegar que condições realistas seriam
-    inviáveis.
-\end{enumerate}
-
-Diante disso, três decisões de projeto foram tomadas, e são declaradas aqui como
-\emph{controles de confundimento}, não como omissões. A saída da cadeia de percepção
-foi abstraída em eventos --- modalidade, intensidade e posição ---, conforme a
-Seção~\ref{sec:prop-sensoriamento}. A transformada de localização foi mantida fixa.
-E a atualização de valor foi registrada como nota de projeto na
-Seção~\ref{sec:prop-atualizacao}, com a ressalva explícita de que não governa o
-comportamento avaliado. O preço dessas três escolhas é a validade externa: os
-resultados falam da lógica de decisão da arquitetura, e não de um sistema pronto para
-implantação, como a Seção~\ref{sec:prop-nao-abordado} delimita. O que elas compram é
-a validade interna que torna a atribuição possível.
-
-O objeto da tese, portanto, deslocou-se de \emph{integrar} para \emph{atribuir}. Essa
-troca não reduziu a exigência experimental; aumentou-a. Onde a proposta previa
-comparação contra métodos de rotas pré-definidas, a avaliação do
-Capítulo~\ref{cap:avaliacao} acrescenta um controlador de campo potencial artificial,
-uma heurística genérica de detectar--selecionar--desviar--retornar executada sobre o
-\emph{mesmo} controlador Nav2/MPPI, variantes de um único fator e ablações da
-resposta de segurança, com tamanhos de efeito, intervalos de confiança, testes
-livres de distribuição e de equivalência, correção de Holm e denominadores
-explícitos.
-
-Nada do que a proposta reuniu foi descartado do documento. A fundamentação sobre
-fusão sensorial heterogênea e aprendizado por reforço permanece nos
-Capítulos~\ref{cap:fundamentacao} e~\ref{cap:revisao}, porque é o contexto que
-motivou a investigação e que situa a arquitetura entre as alternativas. A
-heterogeneidade sensorial permanece no modelo de eventos, que distingue as
-modalidades térmica, acústica e de risco com parâmetros próprios. A formulação de
-valor permanece como nota de projeto, com o resíduo completo reportado no
-Capítulo~\ref{cap:resultados}. O que mudou foi o que se \emph{reivindica} como
-entregue e demonstrado. A Tabela~\ref{tab:intro-escopo} faz essa correspondência,
-objetivo por objetivo.
-
-\begin{table}[htb]
-\centering
-\caption{Correspondência entre os objetivos específicos da proposta de qualificação e
-o que esta tese entrega.}
-\label{tab:intro-escopo}
-\footnotesize
-\begin{tabular}{p{0.30\textwidth}p{0.17\textwidth}p{0.42\textwidth}}
-\hline
-\textbf{Objetivo da proposta} & \textbf{Situação} & \textbf{Onde está nesta tese}\\
-\hline
-Propor arquitetura modular (fusão, detecção, decisão aprendida, controle integrado a
-\ac{SLAM} e modelos 3D) &
-Entregue em forma modificada &
-Arquitetura de duas camadas do Capítulo~\ref{cap:proposta}, com abstração de eventos
-no lugar do módulo de fusão e acionamento por limiar no lugar da decisão aprendida\\
-\hline
-Investigar e implementar técnicas de fusão sensorial &
-Não entregue &
-Tratada como fundamentação (Capítulos~\ref{cap:fundamentacao}
-e~\ref{cap:revisao}); substituída pela abstração de eventos
-(Seção~\ref{sec:prop-sensoriamento}) e nomeada em trabalhos futuros
-(Seção~\ref{sec:conc-futuro})\\
-\hline
-Desenvolver e treinar modelo de aprendizado por reforço &
-Entregue como formulação, análise e comparação executada &
-Seção~\ref{sec:prop-atualizacao}; resíduo completo
-$|\alpha\delta+\eta\Phi|$ no Capítulo~\ref{cap:resultados}; e baseline
-\textsc{Q-driven} --- tabela $Q$ treinada com recompensa aumentada por $\Phi$,
-selecionando a ação executada --- medido contra o método nos três cenários
-(Seção~\ref{sec:res-qdriven})\\
-\hline
-Integrar com \ac{SLAM} e modelos tridimensionais &
-Não entregue como proposto &
-Transformada de localização mantida fixa, por controle de confundimento
-(Seção~\ref{sec:prop-nao-abordado})\\
-\hline
-Validar por simulação contra métodos de rotas pré-definidas &
-Entregue e ampliado &
-Capítulo~\ref{cap:avaliacao}: além da patrulha fixa, campo potencial artificial,
-heurística genérica sobre o mesmo controlador, variantes de um fator e ablações,
-com tratamento estatístico completo\\
-\hline
-\end{tabular}
-\end{table}
-
-\section{Metodologia}
-
-A abordagem adotada foi construtiva e experimental. A pesquisa foi conduzida nas
-seguintes fases:
-
-\begin{enumerate}
-    \item \textbf{Revisão da literatura.} Revisão crítica da
-    literatura em robótica móvel autônoma, navegação em ambientes complexos, fusão
-    de sensores heterogêneos, aprendizado por reforço aplicado à robótica e inspeção
-    de subestações elétricas, consolidando o estado da arte e identificando as
-    lacunas que o trabalho ataca (Capítulos~\ref{cap:fundamentacao}
-    e~\ref{cap:revisao}).
-
-    \item \textbf{Projeto da arquitetura.} Definição da separação em camada
-    deliberativa e camada reativa, da formulação do campo com seus dois canais de
-    memória, da regra de precedência e da máquina de estados, bem como da expressão
-    deliberativa da repulsão (Capítulo~\ref{cap:proposta}).
-
-    \item \textbf{Implementação.} Implementação como pacotes ROS~2 Humble, com
-    navegação pela pilha Nav2 (planejador global NavfnPlanner e controlador MPPI) e
-    simulação física em Gazebo Fortress. A saída da cadeia de percepção foi
-    abstraída como eventos --- modalidade, intensidade e posição ---, simplificação
-    deliberada e delimitada, discutida na Seção~\ref{sec:prop-nao-abordado}.
-
-%% Corrigido em 13/11/2026: a contagem anterior ("vinte configuracoes") nao fechava
-    %% com a matriz nem com os dados em disco. O censo da Tabela~\ref{tab:setup-censo} da
-    %% 32 pares configuracao-cenario e 320 execucoes tentadas.
-    \item \textbf{Avaliação experimental.} Execução de uma matriz de $32$ pares
-    configuração--cenário sobre seis cenários, com dez execuções tentadas por par ---
-    $320$ ao todo, das quais $311$ válidas ---, abrangendo linhas de base, ablações,
-    cenários de conflito e de risco emergente, varreduras de limiar e de histerese e
-    perturbações de ruído de percepção (Capítulo~\ref{cap:avaliacao}, com o censo na
-    Seção~\ref{sec:setup-censo}).
-
-    \item \textbf{Análise estatística.} Comparações por testes livres de
-    distribuição, com tamanhos de efeito, intervalos \textit{bootstrap} e correção
-    de multiplicidade dentro de uma família de comparação declarada, mantendo
-    explícita a fronteira entre alegações primárias e exploratórias
-    (Capítulo~\ref{cap:resultados}).
-\end{enumerate}
-
-A \autoref{fig:metodologia} apresenta um fluxograma da metodologia geral.
-
-\begin{figure}[h]
-    \centering
-%% Figura refeita em 12/11/2026. A versao anterior (fig_metodologia.jpg, ainda em
-%% figuras/ mas nao mais referenciada) trazia "PROJETO E DESENVOLVIMENTO DO
-%% FRAMEWORK" e "IMPLEMENTACAO E TREINAMENTO DOS COMPONENTES CHAVE" -- vocabulario
-%% da proposta de qualificacao. Nao houve treinamento, e as fases agora sao as
-%% efetivamente executadas, na mesma ordem do texto desta secao.
-    \includegraphics[width=0.8\textwidth]{figuras/fig_metodologia.pdf}
-%% Legenda ampliada em 14/11/2026: a figura passou a registrar, por fase, o capitulo
-%% correspondente e o produto entregue, e nao apenas o nome da fase.
-    \caption{Fluxograma da metodologia adotada. Para cada fase, a figura registra o
-    capítulo em que ela é desenvolvida e o produto que dela resultou.}
-    \legend{Fonte: Elaborada pelo autor.}
-    \label{fig:metodologia}
-\end{figure}
-
 \section{Organização do Documento}
+
+O documento segue a forma de um funil: parte do contexto amplo e da proposta qualificada, estreita-se até a lacuna e o problema, implementa e avalia a solução e termina na contribuição para quem projeta sistemas de inspeção. Cada capítulo fecha dizendo o que entrega ao seguinte.
 
 \begin{itemize}
     \item \textbf{Capítulo~\ref{cap:introducao} --- Introdução.} Contextualiza a
-    inspeção robótica em subestações, define o problema de pesquisa, justifica a
-    relevância do trabalho, estabelece os objetivos, delimita o escopo em relação à
-    proposta de qualificação (Seção~\ref{sec:intro-escopo}) e descreve a metodologia
-    adotada.
+    inspeção robótica em subestações, parte da proposta de qualificação e mostra como os
+    resultados a estreitaram (Seção~\ref{sec:intro-escopo}), define o problema de
+    pesquisa, justifica a relevância, estabelece os objetivos, descreve a metodologia e
+    declara as contribuições.
 
     \item \textbf{Capítulo~\ref{cap:fundamentacao} --- Fundamentação Teórica.}
     Apresenta os fundamentos de fusão sensorial heterogênea, aprendizado por reforço,
