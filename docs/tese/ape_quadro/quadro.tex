@@ -1,0 +1,100 @@
+\chapter{Quadro de Afirmações}
+\label{ape:quadro}
+\label{sec:conc-quadro}
+
+A \autoref{tab:conc-quadro} reúne cada afirmação desta tese com a evidência que a
+sustenta, as condições em que foi obtida e o limite que ela não ultrapassa. Nenhuma
+linha contém resultado que não esteja no Capítulo~\ref{cap:resultados}.
+
+\begin{table}[htb]
+\centering
+\caption{Afirmação, evidência, condições e limite. Os ponteiros remetem às seções de
+resultados correspondentes.}
+\label{tab:conc-quadro}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.215\textwidth}p{0.215\textwidth}p{0.195\textwidth}p{0.225\textwidth}}
+\hline
+\textbf{Afirmação} & \textbf{Evidência} & \textbf{Condições} & \textbf{Limite}\\
+\hline
+O afastamento diante de risco estático na rota vem da zona de exclusão deliberativa &
+KOF e KOa com afastamentos medianos de $1{,}73$ e $1{,}71$~m, sem diferença detectável
+($p_{\mathrm{Holm}}=0{,}4194$); §\ref{sec:res-ablacao} &
+Cenário de risco estático sobre a rota; $8$--$10$ execuções por braço &
+Não demonstra equivalência geral de componentes; não se transfere a risco emergente\\
+\hline
+Sem a zona de exclusão, o recuo reativo sozinho não resolve o risco na rota &
+Nenhuma das nove trajetórias válidas de KOb concluiu a missão no orçamento; uma décima
+tentativa permaneceu imóvel e foi excluída; interrupção em $627\pm6$~s;
+§\ref{sec:res-ablacao} &
+Mesmo cenário; orçamento de parede de $600$~s &
+$627\pm6$~s são instantes de interrupção, não tempos de conclusão; a duração de conclusão
+é censurada à direita e não tem limiar comum entre trajetórias\\
+\hline
+A camada reativa acrescenta as inspeções que a patrulha com zona de exclusão não faz &
+$3$ de $3$ contra $0$ de $3$; custo de $\approx 31$~s; §\ref{sec:res-ablacao} &
+Mesmo cenário &
+Inspeção é proxy de chegada creditada (§\ref{sec:setup-metricas})\\
+\hline
+O critério de seleção não teve efeito detectável &
+Desfechos discretos idênticos em dez execuções; §\ref{sec:res-heu} &
+Três cenários; sem ruído de percepção &
+Ausência de efeito detectado; nenhum teste de equivalência aplicado a este contraste\\
+\hline
+O modo de disparo altera o desfecho de segurança &
+$4{,}84$ contra $2{,}23$~m de afastamento mínimo, $\delta=-1{,}00$; atraso de
+$\approx 105$~s; §\ref{sec:res-heu} &
+Cenário de conflito, risco colocalizado com anomalia mais saliente &
+Disparo e persistência variam em conjunto; não são fatores separáveis
+(§\ref{sec:res-ameacas})\\
+\hline
+Em CM, as duas implementações temporais terminaram com $3$ de $4$ inspeções &
+Uma de quatro inspeções abandonada em $10/10$ sob cada relógio ($20/20$);
+§\ref{sec:res-custo-precedencia} &
+Cenário de risco marginalmente elegível, nas duas implementações temporais testadas
+(§\ref{sec:res-relogio-consistente}) &
+Mecanismos observados e \emph{não} isolados: sob o relógio de parede, supressão da
+atração após o recuo; sob o especificado, aborto de navegação em duas investigações. O
+desfecho se repete; a causa não foi identificada\\
+\hline
+A supressão de $\approx 70$~s e o recuo que a abre são da implementação &
+Janela de $69{,}5$~s e um recuo sob o relógio executado; $0{,}00$ recuos
+($\delta=-1{,}00$) sob o especificado; §\ref{sec:res-relogio-consistente} &
+Configuração marginal, $10$ execuções por relógio &
+Afirmação sobre o código avaliado, \emph{não} sobre a precedência categórica em si\\
+\hline
+A preempção e o recuo compram margem contra risco emergente &
+DHa supera DHb em $0{,}33$~m e $0{,}51$~s, com separação completa ($|\delta|=1$) no
+afastamento; §\ref{sec:res-emergente} &
+Risco que ativa a $3$~m durante investigação; $8$ execuções válidas &
+Efeito do \emph{conjunto} de ações, não do deslocamento isolado; métricas de missão
+inteira\\
+\hline
+Controlar o movimento por tabela de valor não melhorou a subtarefa reativa &
+Mesma completude; tempo em investigação maior com $\delta=+1{,}00$ nos três cenários;
+demais métricas mistas; §\ref{sec:res-qdriven} &
+Três cenários; política treinada em simulador cinemático &
+Comparação entre as duas implementações testadas; camada de eventos e controlador não
+compartilhados (§\ref{sec:setup-qdriven}); não testa arbitragem aprendida entre risco
+e inspeção nem isola o efeito do aprendizado\\
+\hline
+A completude se degrada sob ruído alto de percepção &
+$4/9$ execuções completas; seis rejeições na confirmação;
+§\ref{sec:res-ruido} &
+Duas realizações de ruído; $9$ execuções válidas &
+Mistura sensibilidade do critério e piora da aproximação, ambas quantificadas
+(§\ref{sec:res-confirmacao})\\
+\hline
+Nenhuma entrada na região de contato foi observada &
+Zero entradas em todas as configurações; §\ref{sec:res-seguranca} &
+$8$--$10$ execuções por grupo &
+Limite superior de $95\%$ entre $25{,}9\%$ e $31{,}2\%$; não é colisão física medida\\
+\hline
+Os incrementos da atualização permanecem limitados &
+Resíduo completo $|\alpha\delta+\eta\Phi|$ tabulado;
+Tabela~\ref{tab:res-principal} &
+Todas as configurações com atualização ativa &
+Estabilidade dos incrementos, não convergência; a tabela não governa o comportamento\\
+\hline
+\end{tabular}
+\end{table}
