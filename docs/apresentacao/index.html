@@ -97,32 +97,100 @@
     <div class="col" style="flex:.7"><div class="fig"><img src="img/contextualizacao.jpg" alt="Robô quadrúpede em subestação"></div>
       <div class="cap">Cenário de aplicação. A plataforma da foto não é a avaliada nesta tese.</div></div>
   </div>
-  <aside class="notes"><b>1:30</b> Problema em 3 frases. Ainda sem arquitetura. Terminar na necessidade de coordenar as três demandas; o slide 3 mostra o que a literatura deixa em aberto.</aside>
+  <aside class="notes"><b>1:30</b> Problema em 3 frases. Ainda sem arquitetura. Terminar na necessidade de coordenar as três demandas; os slides 3 a 6 mostram o que a literatura deixa em aberto.</aside>
 </section>
 
 <!-- ============ 3 ============ -->
-<section class="slide" data-id="3" data-min="1.3">
-  <p class="kick">Trabalhos correlatos e lacuna</p>
-  <h2>A literatura relata ganhos agregados; raramente diz qual mecanismo os produz</h2>
-  <div class="cols" style="margin-top:14px">
-    <div class="col" style="justify-content:center">
-      <ul style="font-size:23px">
-        <li><b>Fusão de sensores heterogêneos</b> (LiDAR, visão, térmica, áudio) para percepção robusta sob oclusão <span class="cap">(Alatise 2020; Ou 2024)</span>.</li>
-        <li><b>Políticas aprendidas</b> para decidir como reagir ao que se percebe <span class="cap">(Zhu 2017; Kahn 2021)</span>.</li>
-        <li><b>Planejamento puro × controle puramente reativo</b>, as duas pontas que uma arquitetura de duas camadas procura combinar <span class="cap">(Wijayathunga 2023)</span>.</li>
+<section class="slide" data-id="3" data-min="1">
+  <p class="kick">Revisão da literatura · 1 de 4</p>
+  <h2>Aprendizado por reforço para navegação</h2>
+  <div class="cols" style="margin-top:10px">
+    <div class="col" style="flex:1.25;justify-content:center">
+      <ul style="font-size:20px;line-height:1.35">
+        <li><b>Navegação sem mapa:</b> Tai 2017 (laser, controle contínuo, simulação → robô real); Zhu 2017 (alvo visual).</li>
+        <li><b>Algoritmos de referência:</b> PPO (Schulman 2017); SAC (Haarnoja 2018).</li>
+        <li><b>RL seguro:</b> CPO (Achiam 2017); CMDP (Chow 2018); crítico de recuperação (Thananjeyan 2021); controladores de segurança (Brunke 2022).</li>
+        <li><b>Em subestações:</b> DRL com fusão de sensores (Ou 2024); casos Lactec 2022 e Iberdrola 2022.</li>
       </ul>
     </div>
-    <div class="col" style="justify-content:center">
-      <div class="box alert"><p class="kick">Lacuna: atribuição</p>
-        <p style="font-size:24px;margin:0;line-height:1.4">Um sistema que percebe, decide e desvia melhora a inspeção por <b>várias razões simultâneas</b>. Qual mecanismo produz cada ganho raramente se estabelece.</p></div>
-      <p class="lead" style="margin-top:18px">Contra uma ronda fixa, o ganho é vencido por construção: ela não tem mecanismo para deixar a rota.</p>
+    <div class="col" style="flex:.85;justify-content:center;gap:16px">
+      <div class="box alert"><p class="kick" style="margin:0 0 6px">O que fica em aberto</p><p style="font-size:21px;margin:0;line-height:1.4">Os casos relatam ganho de eficiência e cobertura <b>sem decompor por mecanismo</b>. Políticas opacas, áreas pequenas e retreinamento a cada mudança de <i>layout</i>.</p></div>
+      <div class="box"><p class="kick" style="margin:0 0 6px;color:var(--mut)">Consequência para a tese</p><p style="font-size:21px;margin:0;line-height:1.4">A arbitragem é por <b>regra determinística</b>, verificável no código; o aprendizado entra só como comparação (Q-driven). Não se reivindica garantia formal.</p></div>
     </div>
   </div>
-  <aside class="notes"><b>1:30</b> Tese, Cap. 1, Justificativa. Correlatos em duas frentes (fusão sensorial e políticas aprendidas) mais a tensão entre planejar e reagir. A lacuna é de atribuição, não de desempenho.</aside>
+  <aside class="notes">Cap. 3, seção 3.1. Destacar: os casos em subestação relatam ganho sem decompor por mecanismo.</aside>
 </section>
 
 <!-- ============ 4 ============ -->
-<section class="slide" data-id="4" data-min="0.9">
+<section class="slide" data-id="4" data-min="1">
+  <p class="kick">Revisão da literatura · 2 de 4</p>
+  <h2>Visão computacional e fusão sensorial</h2>
+  <div class="cols" style="margin-top:10px">
+    <div class="col" style="flex:1.25;justify-content:center">
+      <ul style="font-size:20px;line-height:1.35">
+        <li><b>Detecção:</b> CNN residuais (He 2016) e <i>Transformers</i> de visão (Carion 2020; Liu 2021).</li>
+        <li><b>Em subestação:</b> defeitos (Ullah 2020); anomalia sem rotulagem (Bergmann 2020); fusão infravermelho–visível (Chi 2024); alvos pequenos (Wang 2024).</li>
+        <li><b>Fusão:</b> pontos de fusão (Chen 2017; Jaritz 2019); atenção cruzada aprende <i>onde</i> fundir (Prakash 2021); revisão (Alatise 2020).</li>
+        <li><b>Navegação e diagnóstico:</b> navegação combinada (Yan 2024); descarga parcial (Monzon 2025).</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.85;justify-content:center;gap:16px">
+      <div class="box alert"><p class="kick" style="margin:0 0 6px">O que fica em aberto</p><p style="font-size:21px;margin:0;line-height:1.4">A resposta a falha sensorial é <b>afirmada mais do que medida</b>, e quase nenhum trabalho separa o mecanismo de detecção do de recuperação.</p></div>
+      <div class="box"><p class="kick" style="margin:0 0 6px;color:var(--mut)">Consequência para a tese</p><p style="font-size:21px;margin:0;line-height:1.4">A percepção é <b>abstraída em eventos-oráculo</b>: o objeto é a decisão, isolada da qualidade do detector. É o custo declarado da atribuição.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Cap. 3, seções 3.2 e 3.3. A percepção é contribuição da literatura, não desta tese.</aside>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="slide" data-id="5" data-min="1">
+  <p class="kick">Revisão da literatura · 3 de 4</p>
+  <h2>Sistemas integrados e plataformas de avaliação</h2>
+  <div class="cols" style="margin-top:10px">
+    <div class="col" style="flex:1.25;justify-content:center">
+      <ul style="font-size:20px;line-height:1.35">
+        <li><b>Hierárquicas aprendidas:</b> política global, planejador analítico e política local (Chaplot 2020; Ramakrishnan 2020).</li>
+        <li><b>Integração para ambientes industriais:</b> percepção, fusão e RL com segurança (Kahn 2021).</li>
+        <li><b>Inspeção de subestação:</b> rota fixa, esforço no posicionamento (Yan 2024; Fan 2024).</li>
+        <li><b>Plataformas de referência:</b> Habitat (Savva 2019), RoboTHOR (Deitke 2020), métricas de navegação (Anderson 2018).</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.85;justify-content:center;gap:16px">
+      <div class="box alert"><p class="kick" style="margin:0 0 6px">O que fica em aberto</p><p style="font-size:21px;margin:0;line-height:1.4">Cada trabalho relata ganho agregado sobre uma linha de base própria. As plataformas fixam cena e métrica, mas para navegação visual guiada por objetivo, <b>não para a camada que decide quando interromper</b> a tarefa.</p></div>
+      <div class="box"><p class="kick" style="margin:0 0 6px;color:var(--mut)">Consequência para a tese</p><p style="font-size:21px;margin:0;line-height:1.4">A atribuição por componente precisa ser <b>produzida, e não consultada</b>: mesmo controlador, mesmo ambiente, um mecanismo por vez.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Cap. 3, seções 3.4 a 3.6. Ressalva da tese: base comum existe para navegação visual; não para a supervisão.</aside>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="slide" data-id="6" data-min="1.5">
+  <p class="kick">Revisão da literatura · 4 de 4 · lacuna</p>
+  <h2 style="font-size:34px">A lacuna: atribuir efeito entre mecanismos de supervisão</h2>
+  <style>
+    .rev{font-size:13px;line-height:1.2} .rev th,.rev td{padding:3px 7px;text-align:left;vertical-align:top}
+    .rev th{font-size:12px} .rev td.g,.rev th.g{background:#e3eef1}
+    .rev tr.eu td{background:#d6e6ea;border-top:2px solid var(--navy);color:var(--navy)}
+  </style>
+  <table class="rev" style="margin-top:2px">
+<tr><th style="width:20%">Trabalho / classe</th><th style="width:21%">Conflito entre reagir e prosseguir</th><th style="width:21%">Acumulador do sinal, com decaimento</th><th style="width:16%">Deliberativa reaproveitada</th><th class="g" style="width:22%">Atribuição entre mecanismos</th></tr>
+<tr><td><b>Brooks 1986</b><br><span style="color:var(--mut)">camadas (subsunção)</span></td><td>Supressão e inibição por prioridade fixa</td><td>Outro: estado interno, constantes de tempo</td><td>Não</td><td class="g">Demonstração</td></tr>
+<tr><td><b>Arkin 1989, 1998</b><br><span style="color:var(--mut)">esquemas motores</span></td><td>Soma vetorial ponderada</td><td>Não possui</td><td>Não</td><td class="g">Demonstração</td></tr>
+<tr><td><b>Koren 1991; Barraquand 1992</b><br><span style="color:var(--mut)">campos potenciais</span></td><td>Gradiente do campo somado</td><td>Não possui</td><td>Sim (numérico)</td><td class="g">Análise do método</td></tr>
+<tr><td><b>Bonasso 1997</b><br><span style="color:var(--mut)">três camadas</span></td><td>Sequenciador reativo entre planejador e habilidades</td><td>Temporizadores</td><td>Sim</td><td class="g">Demonstração</td></tr>
+<tr><td><b>Konolige 1997</b><br><span style="color:var(--mut)">Saphira</span></td><td>Arbitragem difusa</td><td>Não documentado</td><td>Sim</td><td class="g">Demonstração</td></tr>
+<tr><td><b>Zhu 2017; Tai 2017; Kahn 2021</b><br><span style="color:var(--mut)">políticas aprendidas</span></td><td>Implícito na política</td><td>Implícito no estado</td><td>Não</td><td class="g">Comparação agregada</td></tr>
+<tr><td><b>Chaplot 2020; Ramakrishnan 2020</b><br><span style="color:var(--mut)">hierárquicas aprendidas</span></td><td>Política global escolhe a meta</td><td>Mapa acumulado</td><td>Sim</td><td class="g">Agregada em <i>benchmark</i></td></tr>
+<tr><td><b>Liu 2016; Yan 2024; Fan 2024</b><br><span style="color:var(--mut)">inspeção de subestação</span></td><td>Não tratado: rota fixa</td><td>Não aplicável</td><td>Sim</td><td class="g">Demonstração em plataforma</td></tr>
+<tr><td><b>Colledanchise 2018; Macenski 2020</b><br><span style="color:var(--mut)">árvores de comportamento</span></td><td>Prioridade entre filhos de um nó</td><td>Outro: <i>blackboard</i>, sem decaimento</td><td>Sim</td><td class="g">Demonstração</td></tr>
+<tr class="eu"><td><b>Esta tese</b></td><td>Precedência <b>categórica</b> de segurança</td><td><b>Memória de canal com limiar e decaimento</b></td><td>Sim: Nav2/MPPI é o único produtor de <code>/cmd_vel</code></td><td class="g"><b>Sim, por ablação sobre controlador compartilhado</b></td></tr>
+  </table>
+  <p class="cap" style="text-align:left;margin-top:6px">Tabela 2 da tese (Cap. 3). Em nenhuma das classes revisadas a atribuição de efeito <b>entre</b> mecanismos de supervisão é o objeto do estudo. A precedência fixa tem precedentes (Brooks; Bonasso); o que não se encontra é a <b>medida do seu preço</b>, o <b>acumulador com decaimento</b> e a <b>atribuição por ablação</b>.</p>
+  <aside class="notes"><b>2:00</b> Três áreas revisadas (fusão sensorial, políticas aprendidas, arquiteturas de supervisão); a tabela confronta os mais próximos pelos quatro atributos que a tese manipula. Lacuna: em nenhuma classe a atribuição entre mecanismos de supervisão é objeto do estudo. Não dizer que a precedência é novidade.</aside>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="slide" data-id="7" data-min="0.9">
   <p class="kick">Objetivos</p>
   <h2>Uma arquitetura de duas camadas, e a atribuição de efeitos a mecanismos</h2>
   <div class="cols" style="margin-top:14px">
@@ -141,8 +209,8 @@
   <aside class="notes"><b>1:00</b> Objetivo geral e escopo. A trajetória desde a qualificação está na reserva R8.</aside>
 </section>
 
-<!-- ============ 5 ============ -->
-<section class="slide" data-id="5" data-min="0.8">
+<!-- ============ 8 ============ -->
+<section class="slide" data-id="8" data-min="0.8">
   <p class="kick">Metodologia</p>
   <h2>Ablações e comparações controladas, em simulação</h2>
   <div class="cols">
@@ -157,11 +225,11 @@
     </div>
     <div class="col" style="flex:.9"><div class="fig"><img src="img/world_map_pt.png" alt="Mapa do cenário"></div></div>
   </div>
-  <aside class="notes"><b>1:30</b> Contagem: 32 configurações, 320 tentativas, 311 válidas (302 concluídas). Dizer logo que "repetição não é amostra de instalações" (slide 14). Detalhe do censo está na reserva R3.</aside>
+  <aside class="notes"><b>1:30</b> Contagem: 32 configurações, 320 tentativas, 311 válidas (302 concluídas). Dizer logo que "repetição não é amostra de instalações" (slide 17). Detalhe do censo está na reserva R3.</aside>
 </section>
 
-<!-- ============ 6 ============ -->
-<section class="slide" data-id="6" data-min="1.1">
+<!-- ============ 9 ============ -->
+<section class="slide" data-id="9" data-min="1.1">
   <p class="kick">Hipóteses de trabalho</p>
   <h2>Seis perguntas, cada uma amarrada a um contraste executado</h2>
   <table style="font-size:19px;margin-top:6px">
@@ -177,8 +245,8 @@
   <aside class="notes"><b>1:12</b> As hipóteses são as seis subperguntas da tese, na ordem em que os resultados as respondem. Não anunciar o resultado aqui. H6 fica na reserva R5.</aside>
 </section>
 
-<!-- ============ 7 ============ -->
-<section class="slide" data-id="7" data-min="0.8">
+<!-- ============ 10 ============ -->
+<section class="slide" data-id="10" data-min="0.8">
   <p class="kick">Método</p>
   <h2>Arquitetura de duas camadas</h2>
   <div class="cols">
@@ -194,8 +262,8 @@
   <aside class="notes"><b>1:30</b> Apontar as setas "FSM → patrol" e "FSM → Nav2 (preempt)". A pilha é madura (ROS 2, Nav2/MPPI, Gazebo Fortress); a novidade está no que a camada reativa acrescenta e no que se mediu dela.</aside>
 </section>
 
-<!-- ============ 8 ============ -->
-<section class="slide" data-id="8" data-min="1.1">
+<!-- ============ 11 ============ -->
+<section class="slide" data-id="11" data-min="1.1">
   <p class="kick">Demonstração</p>
   <h2>Patrulha, investigação e recuo</h2>
   <div class="cols">
@@ -205,8 +273,8 @@
   <aside class="notes"><b>1:30</b> Deixar o clipe rodar em loop e narrar: ronda → Φ cruza o limiar → investiga → volta à patrulha. Antes de explicar o mecanismo, mostrar o comportamento. O vídeo é um episódio típico (3 de 3 anomalias, 1 recuo; colisão física não é medida).</aside>
 </section>
 
-<!-- ============ 9 ============ -->
-<section class="slide" data-id="9" data-min="1.1">
+<!-- ============ 12 ============ -->
+<section class="slide" data-id="12" data-min="1.1">
   <p class="kick">Método</p>
   <h2>Campo Φ, acionamento por limiar e precedência de segurança</h2>
   <div class="cols">
@@ -221,11 +289,11 @@
     </div>
     <div class="col" style="flex:1.15"><div class="fig"><img src="img/stay_alert_fsm_pt.png" alt="Máquina de estados Stay Alert"></div></div>
   </div>
-  <aside class="notes"><b>1:30</b> Os limiares 0,45/0,25 vêm do log do nó stay_alert (enter/exit). Não se toma o gradiente de Φ: não é campo potencial espacial (§4.2). O custo dessa precedência aparece no slide 12.</aside>
+  <aside class="notes"><b>1:30</b> Os limiares 0,45/0,25 vêm do log do nó stay_alert (enter/exit). Não se toma o gradiente de Φ: não é campo potencial espacial (§4.2). O custo dessa precedência aparece no slide 15.</aside>
 </section>
 
-<!-- ============ 10 ============ -->
-<section class="slide" data-id="10" data-min="1.1">
+<!-- ============ 13 ============ -->
+<section class="slide" data-id="13" data-min="1.1">
   <p class="kick">Atribuição 1</p>
   <h2>O ganho de segurança no risco estático vem da zona de exclusão</h2>
   <div class="cols" style="margin-top:12px">
@@ -248,8 +316,8 @@
   <aside class="notes"><b>1:30</b> Vale para o cenário e as configurações estudadas; para risco emergente a resposta reativa acrescenta margem (Seção do risco emergente). Ausência de diferença detectável não é equivalência.</aside>
 </section>
 
-<!-- ============ 11 ============ -->
-<section class="slide" data-id="11" data-min="1.7">
+<!-- ============ 14 ============ -->
+<section class="slide" data-id="14" data-min="1.7">
   <p class="kick">Atribuição 2</p>
   <h2>Sem diferença detectável na seleção; disparo e persistência mudaram o desfecho</h2>
   <div class="cols" style="margin-top:10px">
@@ -265,8 +333,8 @@
   <aside class="notes"><b>2:00</b> Não falar "4 de 4 inspeções": no episódio gravado a heurística adiou a anomalia colocalizada 3 vezes por causa do risco e não a inspecionou. A margem de 2,2 m, os 4 recuos e +105 s reproduzem a tese. Sinal e persistência mudam juntos: não são separáveis com as 32 configurações.</aside>
 </section>
 
-<!-- ============ 12 ============ -->
-<section class="slide" data-id="12" data-min="1.2">
+<!-- ============ 15 ============ -->
+<section class="slide" data-id="15" data-min="1.2">
   <p class="kick">O resultado que não favorece a proposta</p>
   <h2>A precedência de segurança tem custo medido</h2>
   <div class="cols" style="margin-top:10px">
@@ -281,8 +349,8 @@
   <aside class="notes"><b>1:30</b> A janela de ~70 s de supressão e o recuo que a abre pertencem ao relógio histórico; sob o período especificado o recuo não dispara. O desfecho se repete, a causa não é a mesma. Detalhe na reserva R1.</aside>
 </section>
 
-<!-- ============ 13 ============ -->
-<section class="slide" data-id="13" data-min="0.9">
+<!-- ============ 16 ============ -->
+<section class="slide" data-id="16" data-min="0.9">
   <p class="kick">Aprendizado</p>
   <h2>O que aprende no sistema avaliado?</h2>
   <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:22px;flex:1;min-height:0;margin-top:16px">
@@ -310,8 +378,8 @@
   <aside class="notes"><b>1:00</b> Dizer a frase "a tabela Q não seleciona as ações" logo no início. A contribuição está na supervisão e na análise de atribuição. Contrastes exploratórios (família própria de 24 testes, Holm interno). Detalhe na reserva R6.</aside>
 </section>
 
-<!-- ============ 14 ============ -->
-<section class="slide" data-id="14" data-min="1.1">
+<!-- ============ 17 ============ -->
+<section class="slide" data-id="17" data-min="1.1">
   <p class="kick">Limites da evidência</p>
   <h2>O que os resultados não permitem afirmar</h2>
   <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:22px;flex:1;min-height:0;margin-top:16px">
@@ -339,8 +407,8 @@
   <aside class="notes"><b>1:30</b> Uma frase sobre o relógio e passar adiante; o slide R1 está pronto. Se perguntarem: houve erro, foi medido, foi corrigido, e a reexecução está no pacote.</aside>
 </section>
 
-<!-- ============ 15 ============ -->
-<section class="slide" data-id="15" data-min="1.1">
+<!-- ============ 18 ============ -->
+<section class="slide" data-id="18" data-min="1.1">
   <p class="kick">Conclusões</p>
   <h2>O que a tese entrega</h2>
   <div class="cols" style="margin-top:12px">
