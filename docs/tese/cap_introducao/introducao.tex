@@ -551,6 +551,50 @@ sufixo que assinala árvore alterada atesta a alteração sem reconstruir o seu 
 %% de escopo em relacao a proposta qualificada em 12/09/2026. O enquadramento e
 %% deliberado: a decisao e do autor e a justificativa e a evidencia das proprias
 %% simulacoes. A Secao~\ref{sec:conc-escopo} faz a retrospectiva e remete a esta.
+\paragraph*{O que um engenheiro aproveita.} Traduzidas para quem vai projetar ou
+especificar um robô de inspeção, as contribuições acima viram regras de projeto, cada
+uma com a evidência que a sustenta e válida nas condições aqui avaliadas:
+
+\begin{enumerate}
+    \item \textbf{Para risco fixo sobre a rota, ponha o risco no mapa.} A zona de
+    exclusão no \textit{costmap} entrega, sozinha, o afastamento ($1{,}73$ contra
+    $1{,}71$~m do método completo); uma camada reativa não é necessária para isso
+    (Seção~\ref{sec:res-ablacao}).
+    \item \textbf{Acrescente a camada reativa pelas inspeções e pelo risco que surge
+    de repente.} É ela que faz o robô inspecionar ($3$ contra $0$ de $3$, a cerca de
+    $31$~s a mais) e que acrescenta margem diante de risco emergente
+    (Seções~\ref{sec:res-inspecao} e~\ref{sec:res-emergente}).
+    \item \textbf{Dê memória ao canal de risco.} Sem limiar e persistência, um
+    supervisor que reage à detecção bruta chega à metade da distância do risco quando
+    ele está junto de uma anomalia ($4{,}84\rightarrow2{,}23$~m) e oscila
+    ($1\rightarrow4$ recuos) (Seção~\ref{sec:res-heu}).
+    \item \textbf{Não gaste esforço na regra de escolha entre anomalias.} Saliência e
+    proximidade não produziram diferença detectável; o investimento rende no limiar e
+    na persistência (Seção~\ref{sec:res-heu}).
+    \item \textbf{Orce o preço da precedência e calibre o limiar de risco.} Um risco
+    apenas elegível custa uma inspeção em cada quatro, sempre; um limiar de
+    elegibilidade alto demais ($0{,}40$) reconhece o risco tarde e reduz o
+    afastamento ($4{,}83\rightarrow3{,}78$~m) (Seções~\ref{sec:res-custo-precedencia}
+    e~\ref{sec:res-sens-limiar}).
+    \item \textbf{Arbitre por regra, e reserve o aprendizado para o que a regra não
+    resolve.} A máquina de estados igualou a política aprendida em completude, gastou
+    menos tempo e pode ser auditada no código (Seção~\ref{sec:res-qdriven}).
+    \item \textbf{Reaproveite o navegador maduro e interrompa-o por fora.} Preemptar o
+    Nav2 pela interface de metas mantém o controlador intacto, o que torna a
+    arquitetura portável e os mecanismos comparáveis entre si.
+    \item \textbf{Avalie por ablação sobre o mesmo controlador.} Comparar contra uma
+    ronda fixa é vencer por construção; o pacote desta tese permite repetir o desenho
+    com outros mecanismos.
+\end{enumerate}
+
+Nenhuma dessas regras depende de a instalação ser uma subestação. Elas se aplicam a
+qualquer robô que precise cumprir uma ronda e interrompê-la por evento, com prioridade
+de segurança: inspeção de minas subterrâneas, plantas industriais e nucleares,
+túneis, e exploração planetária, em que o robô também precisa decidir quando deixar
+a rota para examinar algo e quando se afastar de um perigo, sem operador a postos. O
+que se transfere é a arquitetura e o método de atribuição; os números são deste
+cenário e precisam ser medidos de novo em cada domínio.
+
 \section{Organização do Documento}
 
 O documento segue a forma de um funil: parte do contexto amplo e da proposta qualificada, estreita-se até a lacuna e o problema, implementa e avalia a solução e termina na contribuição para quem projeta sistemas de inspeção. Cada capítulo fecha dizendo o que entrega ao seguinte.
