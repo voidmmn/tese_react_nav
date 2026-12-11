@@ -150,7 +150,7 @@
 	\ifthenelse{\not\equal{\arquivofolhaaprovacao}{}}
 	{
 		\begin{folhadeaprovacao}
-		 	\includepdf[pages={1}]{\arquivofolhaaprovacao}
+		 	\includepdf[pages=-]{\arquivofolhaaprovacao}
 		\end{folhadeaprovacao}
 	}
 	{
