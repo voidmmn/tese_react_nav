@@ -190,7 +190,7 @@
 
 \preambulo{
 	\@tipotrabalho~apresentada ao Programa de Pós-graduação 
-	da Faculdade de Engenharia Elétrica da Universidade Federal de Uberlândia como parte dos requisitos para a obtenção do título de \@nivelPos~em Engenharia Elétrica.
+	da Faculdade de Engenharia Elétrica da Universidade Federal de Uberlândia como parte dos requisitos para a obtenção do título de \@nivelPos~em Ciências.
 }
 
 % ---
